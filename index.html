@@ -1,305 +1,1289 @@
-[19.12.2026 12:25] -: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sviatti-clicker</title>
-  <style>
-    * { box-sizing: border-box; user-select: none; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #12121e;
-      color: #f8f8f2;
-      font-family: "Courier New", monospace;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      text-align: center;
-    }
-    h1 {
-      margin: 10px 0 6px;
-      font-size: 28px;
-      letter-spacing: 2px;
-      color: #ffdd57;
-      text-shadow: 3px 3px 0 #7a1c1c;
-    }
-    .records {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 14px;
-      font-size: 14px;
-    }
-    .badge {
-      background: #1f1f33;
-      border: 3px solid #3c3c63;
-      padding: 6px 12px;
-      box-shadow: 3px 3px 0 #090910;
-    }
-    .score {
-      font-size: 46px;
-      font-weight: bold;
-      color: #50fa7b;
-      text-shadow: 3px 3px 0 #0b3d1e;
-      margin: 8px 0;
-    }
-    .sub {
-      font-size: 14px;
-      color: #a6accd;
-      margin-bottom: 16px;
-    }
-    .fever-bar-wrap {
-      width: 260px;
-      height: 16px;
-      background: #23233a;
-      border: 3px solid #585b70;
-      margin-bottom: 20px;
-      position: relative;
-    }
-    .fever-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ff9f43, #ff3838);
-      transition: width 0.08s linear;
-    }
-    .btn-area {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 10px 0 24px;
-    }
-    #clickBtn {
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      border: 6px solid #7a0e0e;
-      background: radial-gradient(circle at 35% 30%, #ff6b6b, #d91e18 65%, #96100c);
-      color: #fff;
-      font-family: "Courier New", monospace;
-      font-size: 20px;
-      font-weight: bold;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 0 #5c0909, 0 16px 24px rgba(0, 0, 0, 0.5);
-      transition: transform 0.05s, box-shadow 0.05s;
-      text-shadow: 2px 2px 0 #5c0909;
-    }
-    #clickBtn:active {
-      transform: translateY(7px) scale(0.96);
-      box-shadow: 0 3px 0 #5c0909, 0 6px 10px rgba(0, 0, 0, 0.5);
-    }
-    #clickBtn.fever {
-      border-color: #ffdd57;
-      box-shadow: 0 10px 0 #8a5a00, 0 0 30px rgba(255, 200, 50, 0.8);
-    }
-    .float {
-      position: fixed;
-      pointer-events: none;
-      font-weight: bold;
-      font-size: 20px;
-      color: #ffdd57;
-      text-shadow: 2px 2px 0 #000;
-      animation: flyUp 0.7s ease-out forwards;
-    }
-    @keyframes flyUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -65px) scale(1.3); }
-    }
-    .shop {
-      width: 100%;
-      max-width: 480px;
-      display: grid;
-      gap: 10px;
-    }
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #1f1f33;
-      border: 3px solid #3c3c63;
-      padding: 10px 14px;
-      box-shadow: 4px 4px 0 #090910;
-      text-align: left;
-    }
-    .item button {
-      background: #4caf50;
-      color: #0b1f0d;
-      border: 3px solid #1b5e20;
-      font-family: "Courier New", monospace;
-      font-weight: bold;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-    .item button:disabled {
-      background: #44475a;
-      border-color: #282a36;
-      color: #888;
-      cursor: not-allowed;
-    }
-    .reset {
-      margin-top: 24px;
-      background: transparent;
-      border: 2px solid #555;
-      color: #aaa;
-      padding: 6px 12px;
-      cursor: pointer;
-      font-family: "Courier New", monospace;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>КРИСТАЛЬНАЯ ШАХТА</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg-dark: #14121d;
+    --bg-panel: #1f1b2e;
+    --bg-card: #2b2540;
+    --bg-card-hover: #362e50;
+    --border-light: #e09f3e;
+    --border-dark: #6b4423;
+    --accent-cyan: #4cc9f0;
+    --accent-gold: #ffd166;
+    --accent-pink: #f72585;
+    --accent-green: #06d6a0;
+    --text-main: #f4f1de;
+    --text-muted: #9e96b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Press Start 2P', monospace;
+    overflow: hidden;
+    image-rendering: pixelated;
+  }
+
+  /* 8-bit beveled pixel borders */
+  .pixel-box {
+    background-color: var(--bg-panel);
+    border: 4px solid var(--border-dark);
+    box-shadow:
+      inset 0 0 0 2px var(--bg-dark),
+      inset 3px 3px 0 0 rgba(255,255,255,0.08),
+      inset -3px -3px 0 0 rgba(0,0,0,0.45),
+      0 4px 0 0 #0a0810;
+  }
+
+  .pixel-box-gold {
+    background-color: var(--bg-panel);
+    border: 4px solid var(--border-light);
+    box-shadow:
+      inset 3px 3px 0 0 rgba(255,220,120,0.2),
+      inset -3px -3px 0 0 rgba(0,0,0,0.5),
+      0 4px 0 0 #0a0810;
+  }
+
+  .pixel-btn {
+    background-color: var(--bg-card);
+    border: 3px solid var(--border-light);
+    color: var(--text-main);
+    box-shadow:
+      inset 2px 2px 0 0 rgba(255,255,255,0.18),
+      inset -2px -2px 0 0 rgba(0,0,0,0.45),
+      0 3px 0 0 #0a0810;
+    transition: transform 0.05s, background-color 0.1s;
+    cursor: pointer;
+  }
+
+  .pixel-btn:hover:not(:disabled) {
+    background-color: var(--bg-card-hover);
+  }
+
+  .pixel-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+      inset 2px 2px 0 0 rgba(0,0,0,0.45),
+      inset -2px -2px 0 0 rgba(255,255,255,0.1),
+      0 1px 0 0 #0a0810;
+  }
+
+  .pixel-btn:disabled {
+    opacity: 0.45;
+    border-color: #4b4363;
+    cursor: not-allowed;
+  }
+
+  .pixel-btn-active {
+    background-color: #3d2c59;
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  /* Custom scrollbar for pixel feel */
+  .pixel-scroll::-webkit-scrollbar {
+    width: 10px;
+  }
+  .pixel-scroll::-webkit-scrollbar-track {
+    background: #14121d;
+    border-left: 2px solid #2b2540;
+  }
+  .pixel-scroll::-webkit-scrollbar-thumb {
+    background: #6b4423;
+    border: 2px solid #e09f3e;
+  }
+
+  /* Fever glow animation */
+  @keyframes feverPulse {
+    0%, 100% { box-shadow: inset 0 0 25px rgba(255, 209, 102, 0.25), 0 0 15px rgba(255, 209, 102, 0.3); }
+    50% { box-shadow: inset 0 0 55px rgba(255, 107, 107, 0.45), 0 0 30px rgba(255, 209, 102, 0.6); }
+  }
+  .fever-active {
+    animation: feverPulse 0.6s infinite alternate;
+  }
+
+  /* Toast notification animation */
+  @keyframes toastSlide {
+    0% { transform: translate(-50%, -120%); opacity: 0; }
+    12% { transform: translate(-50%, 0); opacity: 1; }
+    88% { transform: translate(-50%, 0); opacity: 1; }
+    100% { transform: translate(-50%, -120%); opacity: 0; }
+  }
+  .toast-anim {
+    animation: toastSlide 3.6s ease-in-out forwards;
+  }
+
+  canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+</style>
 </head>
-<body>
-  <h1>SVIATTI-CLICKER</h1>
-  <div class="records">
-    <div class="badge">Рекорд: <span id="best">0</span></div>
-    <div class="badge">Кликов: <span id="clicks">0</span></div>
-    <div class="badge">Комбо: <span id="combo">x1</span></div>
-  </div>
-[19.12.2026 12:25] -: <div class="score" id="score">0</div>
-  <div class="sub">
-    За клик: +<span id="cpc">1</span> | В сек: +<span id="cps">0</span>
-  </div>
+<body class="flex flex-col h-screen w-screen overflow-hidden text-[10px] sm:text-[11px] leading-relaxed">
 
-  <div class="fever-bar-wrap">
-    <div class="fever-bar" id="feverBar"></div>
-  </div>
+  <!-- Toast Achievement Notification -->
+  <div id="toast-container" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-[92%] max-w-md items-center"></div>
 
-  <div class="btn-area">
-    <button id="clickBtn">НАЖМИ<br>МЕНЯ</button>
-  </div>
+  <!-- Top Header -->
+  <header class="pixel-box-gold flex items-center justify-between px-3 py-2 shrink-0 z-20 m-2 mb-1">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-[#14121d] border-2 border-[#e09f3e]">
+        <svg viewBox="0 0 16 16" class="w-5 h-5" shape-rendering="crispEdges">
+          <rect x="6" y="1" width="4" height="2" fill="#4cc9f0"/>
+          <rect x="4" y="3" width="8" height="2" fill="#4cc9f0"/>
+          <rect x="2" y="5" width="12" height="4" fill="#00b4d8"/>
+          <rect x="4" y="9" width="8" height="3" fill="#0077b6"/>
+          <rect x="6" y="12" width="4" height="3" fill="#023e8a"/>
+          <rect x="5" y="4" width="2" height="4" fill="#caf0f8"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-[11px] sm:text-sm text-[#ffd166] tracking-wider">КРИСТАЛЬНАЯ ШАХТА</h1>
+        <div id="stage-label" class="text-[8px] sm:text-[9px] text-[#4cc9f0]">ЖИЛА: КАМЕННАЯ</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btn-sound" class="pixel-btn px-2 py-1.5 text-[9px]" title="Звук">🔊 ЗВУК</button>
+      <button id="btn-save" class="pixel-btn px-2 py-1.5 text-[9px] hidden sm:inline-block" title="Сохранить">💾</button>
+    </div>
+  </header>
 
-  <div class="shop" id="shop"></div>
-  <button class="reset" id="resetBtn">Сбросить прогресс</button>
+  <!-- Main Responsive Layout -->
+  <main class="flex-1 flex flex-col lg:flex-row gap-2 px-2 pb-2 overflow-hidden min-h-0">
 
-  <script>
-    const defaultState = {
-      score: 0,
-      best: 0,
-      clicks: 0,
-      cpc: 1,
-      cps: 0,
-      upgrades: [
-        { id: "c1", name: "Железный палец", desc: "+1 к клику", type: "cpc", val: 1, cost: 15, lvl: 0 },
-        { id: "c2", name: "Турбо-мышь", desc: "+5 к клику", type: "cpc", val: 5, cost: 120, lvl: 0 },
-        { id: "a1", name: "Авто-кликер", desc: "+1 в сек", type: "cps", val: 1, cost: 50, lvl: 0 },
-        { id: "a2", name: "Мини-бот", desc: "+10 в сек", type: "cps", val: 10, cost: 400, lvl: 0 },
-        { id: "a3", name: "Кликер-ферма", desc: "+50 в сек", type: "cps", val: 50, cost: 2000, lvl: 0 }
-      ]
-    };
+    <!-- Left / Center: Mining Arena -->
+    <section id="arena-wrapper" class="pixel-box relative flex flex-col w-full lg:w-[54%] h-[48%] lg:h-full overflow-hidden shrink-0">
 
-    let state = JSON.parse(localStorage.getItem("sviattiClicker")) || defaultState;
-    let fever = 0;
-    let isFever = false;
-    let audioCtx = null;
-
-    function playBeep(freq = 320, dur = 0.05) {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "square";
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
-    }
-
-    function save() {
-      if (state.score > state.best) state.best = Math.floor(state.score);
-      localStorage.setItem("sviattiClicker", JSON.stringify(state));
-    }
-
-    function spawnFloat(x, y, text) {
-      const el = document.createElement("div");
-      el.className = "float";
-      el.textContent = text;
-      el.style.left = x + "px";
-      el.style.top = y + "px";
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 700);
-    }
-
-    function render() {
-      document.getElementById("score").textContent = Math.floor(state.score);
-      document.getElementById("best").textContent = Math.floor(state.best);
-      document.getElementById("clicks").textContent = state.clicks;
-      document.getElementById("cpc").textContent = isFever ? state.cpc * 3 : state.cpc;
-      document.getElementById("cps").textContent = state.cps;
-      document.getElementById("combo").textContent = isFever ? "x3 FEVER!" : "x1";
-      document.getElementById("feverBar").style.width = Math.min(100, fever) + "%";
-      document.getElementById("clickBtn").classList.toggle("fever", isFever);
-
-      const shop = document.getElementById("shop");
-      shop.innerHTML = "";
-      state.upgrades.forEach(u => {
-        const div = document.createElement("div");
-        div.className = "item";
-        div.innerHTML = `
+      <!-- Top Stats Overlay -->
+      <div class="relative z-10 p-2 sm:p-3 flex flex-col gap-1.5 bg-gradient-to-b from-[#14121d]/90 to-transparent pointer-events-none">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <strong>${u.name} (ур. ${u.lvl})</strong><br>
-            <small style="color:#a6accd">${u.desc}</small>
+            <div class="text-[8px] text-[#9e96b8]">ОСКОЛКИ</div>
+            <div id="stat-shards" class="text-base sm:text-xl text-[#ffd166] drop-shadow-[2px_2px_0_#000]">0</div>
           </div>
-          <button ${state.score < u.cost ? "disabled" : ""}>${u.cost}</button>
-        `;
-        div.querySelector("button").onclick = () => {
-          if (state.score < u.cost) return;
-          state.score -= u.cost;
-          u.lvl++;
-          if (u.type === "cpc") state.cpc += u.val;
-          if (u.type === "cps") state.cps += u.val;
-          u.cost = Math.ceil(u.cost * 1.55);
-          playBeep(520, 0.08);
-          save();
-          render();
-        };
-        shop.appendChild(div);
+          <div class="flex gap-3 sm:gap-5 text-right">
+            <div>
+              <div class="text-[8px] text-[#9e96b8]">В СЕКУНДУ</div>
+              <div id="stat-cps" class="text-[10px] sm:text-xs text-[#06d6a0]">0.0</div>
+            </div>
+            <div>
+              <div class="text-[8px] text-[#9e96b8]">ЗА КЛИК</div>
+              <div id="stat-cpc" class="text-[10px] sm:text-xs text-[#4cc9f0]">1</div>
+            </div>
+            <div id="runes-badge" class="hidden">
+              <div class="text-[8px] text-[#f72585]">РУНЫ</div>
+              <div id="stat-runes" class="text-[10px] sm:text-xs text-[#f72585]">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Progress Bar -->
+        <div class="w-full">
+          <div class="flex justify-between text-[7px] sm:text-[8px] text-[#9e96b8] mb-0.5">
+            <span id="tier-current">ЭТАП 1: КАМЕННАЯ</span>
+            <span id="tier-next">СЛЕД: 150</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#14121d] border-2 border-[#6b4423] overflow-hidden">
+            <div id="tier-bar" class="h-full bg-[#4cc9f0] transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas Area -->
+      <div id="canvas-container" class="relative flex-1 w-full min-h-0 cursor-pointer">
+        <canvas id="game-canvas" class="w-full h-full"></canvas>
+      </div>
+
+      <!-- Bottom Fever Bar -->
+      <div class="relative z-10 p-2 sm:p-2.5 bg-[#14121d]/90 border-t-4 border-[#6b4423] shrink-0">
+        <div class="flex justify-between items-center text-[8px] sm:text-[9px] mb-1">
+          <span id="fever-label" class="text-[#ffd166]">ЛИХОРАДКА: 0%</span>
+          <span id="fever-mult" class="text-[#9e96b8]">БОНУС x1</span>
+        </div>
+        <div class="w-full h-3.5 bg-[#1f1b2e] border-2 border-[#e09f3e] overflow-hidden">
+          <div id="fever-bar" class="h-full bg-gradient-to-r from-[#f77f00] to-[#ffd166] transition-all duration-75" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Tabbed Panel -->
+    <section class="pixel-box flex flex-col w-full lg:w-[46%] flex-1 lg:h-full overflow-hidden min-h-0">
+      <!-- Tabs -->
+      <nav class="grid grid-cols-4 gap-1 p-2 bg-[#14121d] border-b-4 border-[#6b4423] shrink-0">
+        <button data-tab="pickaxes" class="tab-btn pixel-btn pixel-btn-active py-2 text-[8px] sm:text-[9px] text-center">⛏ КИРКИ</button>
+        <button data-tab="mine" class="tab-btn pixel-btn py-2 text-[8px] sm:text-[9px] text-center">⚙ ШАХТА</button>
+        <button data-tab="lab" class="tab-btn pixel-btn py-2 text-[8px] sm:text-[9px] text-center">🧪 ЛАБ.</button>
+        <button data-tab="goals" class="tab-btn pixel-btn py-2 text-[8px] sm:text-[9px] text-center">🏆 ЦЕЛИ</button>
+      </nav>
+
+      <!-- Tab Content Scrollable Area -->
+      <div id="tab-content" class="flex-1 overflow-y-auto pixel-scroll p-2 sm:p-3 flex flex-col gap-2"></div>
+
+      <!-- Footer Quick Info / Prestige Button -->
+      <div class="p-2 bg-[#14121d] border-t-4 border-[#6b4423] flex items-center justify-between gap-2 text-[8px] shrink-0">
+        <span id="ach-bonus-label" class="text-[#06d6a0]">БОНУС ЦЕЛЕЙ: +0%</span>
+        <button id="btn-prestige-tab" class="pixel-btn px-2 py-1 text-[8px] text-[#f72585] border-[#f72585]">✨ ПЕРЕРОЖДЕНИЕ</button>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+// ============================================================================
+// КРИСТАЛЬНАЯ ШАХТА — Pixel-Art Clicker Game
+// ============================================================================
+
+// --- Formatting Helper ---
+function fmt(n) {
+  if (!isFinite(n)) return '0';
+  if (n < 1000) return Math.floor(n).toString();
+  const units = ['K', 'M', 'B', 'T', 'Qa', 'Qi'];
+  let u = -1;
+  let val = n;
+  while (val >= 1000 && u < units.length - 1) {
+    val /= 1000;
+    u++;
+  }
+  return val.toFixed(val < 10 ? 2 : val < 100 ? 1 : 0) + units[u];
+}
+
+// --- Web Audio API Retro 8-Bit Synth ---
+class SoundFX {
+  constructor() {
+    this.ctx = null;
+    this.muted = false;
+  }
+  init() {
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    } catch (e) {}
+  }
+  playTone(freq, endFreq, duration, type = 'sine', vol = 0.08) {
+    if (this.muted || !this.ctx) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      const filter = this.ctx.createBiquadFilter();
+
+      osc.type = type;
+      const now = this.ctx.currentTime;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq !== freq) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+      }
+
+      // Soft lowpass filter to remove any harsh high frequencies
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, now);
+
+      // Smooth attack & exponential release to prevent clicking/clipping
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.01);
+    } catch (e) {}
+  }
+  click() {
+    this.init();
+    // Warm, soft pixel pop/click (240-340 Hz sine/triangle)
+    const startFreq = 240 + Math.random() * 100;
+    this.playTone(startFreq, startFreq * 0.55, 0.065, 'sine', 0.11);
+  }
+  crit() {
+    this.init();
+    // Gentle, melodic double chime instead of harsh high-pitched square wave
+    this.playTone(392, 523, 0.12, 'triangle', 0.1);
+    setTimeout(() => this.playTone(523, 659, 0.14, 'sine', 0.08), 45);
+  }
+  buy() {
+    this.init();
+    this.playTone(330, 440, 0.07, 'triangle', 0.08);
+    setTimeout(() => this.playTone(440, 587, 0.1, 'sine', 0.07), 55);
+  }
+  golden() {
+    this.init();
+    [440, 554, 659, 880].forEach((f, i) => {
+      setTimeout(() => this.playTone(f, f * 1.05, 0.14, 'sine', 0.08), i * 55);
+    });
+  }
+  achievement() {
+    this.init();
+    [392, 494, 587, 784].forEach((f, i) => {
+      setTimeout(() => this.playTone(f, f, 0.18, 'triangle', 0.07), i * 80);
+    });
+  }
+  fever() {
+    this.init();
+    this.playTone(260, 520, 0.28, 'triangle', 0.08);
+  }
+}
+
+const sfx = new SoundFX();
+
+// --- Crystal Stages (Visual Evolution) ---
+const STAGES = [
+  { name: 'КАМЕННАЯ',   threshold: 0,       bg1: '#1d1b29', bg2: '#2d293e', cMain: '#8d99ae', cDark: '#4a4e69', cLight: '#edf2f4', cGlow: '#9e96b8' },
+  { name: 'УГОЛЬНАЯ',   threshold: 150,     bg1: '#18141c', bg2: '#2a222f', cMain: '#4a4252', cDark: '#231f29', cLight: '#f4a261', cGlow: '#e76f51' },
+  { name: 'МЕДНАЯ',     threshold: 1500,    bg1: '#211613', bg2: '#3b241c', cMain: '#e07a5f', cDark: '#9c4221', cLight: '#ffd6ba', cGlow: '#f4a261' },
+  { name: 'ИЗУМРУДНАЯ', threshold: 12000,   bg1: '#0f1f1b', bg2: '#1a3830', cMain: '#06d6a0', cDark: '#048a66', cLight: '#b7f7e4', cGlow: '#06d6a0' },
+  { name: 'РУБИНОВАЯ',  threshold: 85000,   bg1: '#24111a', bg2: '#401a2c', cMain: '#f72585', cDark: '#9e0b4e', cLight: '#ffb3d6', cGlow: '#ff4d94' },
+  { name: 'АЛМАЗНАЯ',   threshold: 600000,  bg1: '#0e1d2b', bg2: '#18344d', cMain: '#4cc9f0', cDark: '#0077b6', cLight: '#e0fbff', cGlow: '#4cc9f0' },
+  { name: 'КВАНТОВАЯ',  threshold: 4500000, bg1: '#190f2b', bg2: '#2f1954', cMain: '#c77dff', cDark: '#5a189a', cLight: '#fff0f3', cGlow: '#ffd166' }
+];
+
+// --- Upgrades Definition ---
+const PICKAXE_UPGRADES = [
+  { id: 'handle',   name: 'Усиленная рукоять', desc: '+1 к силе клика', baseCost: 15, costMult: 1.5, icon: '🪵', type: 'click', val: 1 },
+  { id: 'iron',     name: 'Железная кирка',    desc: '+4 к силе клика', baseCost: 110, costMult: 1.55, icon: '⛏️', type: 'click', val: 4 },
+  { id: 'crit_ch',  name: 'Точный удар',       desc: '+3% шанс крита',  baseCost: 250, costMult: 1.85, maxLv: 20, icon: '🎯', type: 'critChance', val: 0.03 },
+  { id: 'crit_ml',  name: 'Острое лезвие',     desc: '+0.5x урон крита', baseCost: 420, costMult: 1.9, maxLv: 15, icon: '⚡', type: 'critMult', val: 0.5 },
+  { id: 'resonator',name: 'Кристал-резонатор', desc: '+18 к силе клика', baseCost: 1600, costMult: 1.6, icon: '🔮', type: 'click', val: 18 },
+  { id: 'magnet',   name: 'Магнит осколков',   desc: '+75 к силе клика', baseCost: 14000, costMult: 1.65, icon: '🧲', type: 'click', val: 75 }
+];
+
+const MINE_BUILDINGS = [
+  { id: 'miner',    name: 'Рудокоп-новичок',    desc: 'Добывает вручную',     baseCost: 40,      costMult: 1.15, cps: 1,     icon: '👷' },
+  { id: 'drill',    name: 'Паровой бур',        desc: 'Гулкий и надёжный',    baseCost: 300,     costMult: 1.15, cps: 6,     icon: '🔩' },
+  { id: 'cart',     name: 'Вагонетка',          desc: 'Возит полные кузова',  baseCost: 1800,    costMult: 1.15, cps: 28,    icon: '🛒' },
+  { id: 'furnace',  name: 'Алхим. печь',        desc: 'Плавит руду в крист.', baseCost: 11000,   costMult: 1.15, cps: 120,   icon: '🔥' },
+  { id: 'laser',    name: 'Лазер. экскаватор',  desc: 'Режет любые породы',   baseCost: 75000,   costMult: 1.15, cps: 600,   icon: '🔆' },
+  { id: 'portal',   name: 'Квантовый портал',   desc: 'Качает из иных миров', baseCost: 520000,  costMult: 1.15, cps: 3200,  icon: '🌀' }
+];
+
+const LAB_TECHS = [
+  { id: 'dbl_click',   name: 'Титановый сплав',     desc: 'x2 сила всех кликов',       cost: 1000,    icon: '🛡️', req: s => s.totalShards >= 500 },
+  { id: 'fever_boost', name: 'Пылающая жила',       desc: 'Лихорадка даёт x3 вместо x2',cost: 5000,    icon: '🔥', req: s => s.totalShards >= 2500 },
+  { id: 'cps_boost1',  name: 'Смазка шестерёнок',   desc: '+50% к доходу шахты',       cost: 15000,   icon: '⚙️', req: s => s.totalBuildings() >= 15 },
+  { id: 'gold_freq',   name: 'Золотое чутьё',       desc: 'Золотой кристалл чаще на 40%',cost: 45000, icon: '✨', req: s => s.goldenCaught >= 1 },
+  { id: 'dbl_cps',     name: 'Нейро-шахта',         desc: 'x2 к доходу всей шахты',    cost: 180000,  icon: '🧠', req: s => s.totalShards >= 80000 },
+  { id: 'mega_click',  name: 'Сингулярная кирка',   desc: '+1% от CPS к каждому клику',cost: 500000,  icon: '💫', req: s => s.totalShards >= 250000 }
+];
+
+const ACHIEVEMENTS = [
+  { id: 'hit1',    name: 'Первый удар',         desc: 'Сделать 1 клик',              tier: 'ЛЕГКО',  bonus: 5,  check: s => s.totalClicks >= 1 },
+  { id: 'pick1',   name: 'Первая кирка',        desc: 'Купить улучшение кирки',      tier: 'ЛЕГКО',  bonus: 5,  check: s => s.totalPickLevels() >= 1 },
+  { id: 'sh100',   name: 'Первая сотня',        desc: 'Добыть 100 осколков',         tier: 'ЛЕГКО',  bonus: 5,  check: s => s.totalShards >= 100 },
+  { id: 'fever1',  name: 'Лихорадка!',          desc: 'Войти в режим Лихорадки',     tier: 'СРЕДНЕ', bonus: 10, check: s => s.feverTriggered >= 1 },
+  { id: 'combo50', name: 'Комбо-мастер',        desc: '50 кликов за одну сессию',    tier: 'СРЕДНЕ', bonus: 10, check: s => s.totalClicks >= 50 },
+  { id: 'sh10k',   name: '10К осколков',        desc: 'Добыть 10 000 осколков',      tier: 'СРЕДНЕ', bonus: 12, check: s => s.totalShards >= 10000 },
+  { id: 'crit25',  name: 'Мастер критов',       desc: 'Нанести 25 крит. ударов',     tier: 'СРЕДНЕ', bonus: 12, check: s => s.totalCrits >= 25 },
+  { id: 'gold3',   name: 'Охотник за золотом',  desc: 'Поймать 3 золотых кристалла', tier: 'СРЕДНЕ', bonus: 15, check: s => s.goldenCaught >= 3 },
+  { id: 'sh1m',    name: 'Магнат',              desc: 'Добыть 1 000 000 осколков',   tier: 'СЛОЖНО', bonus: 25, check: s => s.totalShards >= 1000000 },
+  { id: 'bld100',  name: 'Империя',             desc: '100+ построек в шахте',       tier: 'СЛОЖНО', bonus: 25, check: s => s.totalBuildings() >= 100 },
+  { id: 'reb1',    name: 'Перерождение',        desc: 'Совершить 1 перерождение',    tier: 'СЛОЖНО', bonus: 30, check: s => s.prestiges >= 1 },
+  { id: 'clk500',  name: 'Эпоха Легенд',        desc: 'Сделать 500+ кликов',         tier: 'СЛОЖНО', bonus: 20, check: s => s.totalClicks >= 500 }
+];
+
+// --- Default Game State ---
+function createDefaultState() {
+  return {
+    shards: 0,
+    totalShards: 0,       // this run
+    lifetimeShards: 0,    // across prestiges
+    runes: 0,
+    prestiges: 0,
+    totalClicks: 0,
+    totalCrits: 0,
+    goldenCaught: 0,
+    feverTriggered: 0,
+    pickaxes: {},
+    buildings: {},
+    lab: {},
+    achievements: {},
+    totalPickLevels() {
+      return Object.values(this.pickaxes).reduce((a, b) => a + b, 0);
+    },
+    totalBuildings() {
+      return Object.values(this.buildings).reduce((a, b) => a + b, 0);
+    }
+  };
+}
+
+let state = createDefaultState();
+
+// --- Runtime Animation / Event Variables ---
+let activeTab = 'pickaxes';
+let feverValue = 0;         // 0 to 100
+let feverActive = false;
+let crystalScaleX = 1;
+let crystalScaleY = 1;
+let hitFlash = 0;           // 0 to 1
+let shakeX = 0;
+let shakeY = 0;
+let shakeMag = 0;
+let particles = [];
+let floatingTexts = [];
+let dust = [];
+let goldenCrystal = null;   // { x, y, life, maxLife, r }
+let nextGoldenTimer = 28;   // seconds
+let lastTime = performance.now();
+let saveTimer = 0;
+let uiDirty = true;
+
+// --- Calculations ---
+function getAchBonusMult() {
+  let pct = 0;
+  for (const a of ACHIEVEMENTS) {
+    if (state.achievements[a.id]) pct += a.bonus;
+  }
+  return 1 + pct / 100;
+}
+
+function getRuneMult() {
+  return 1 + state.runes * 0.25; // +25% per rune
+}
+
+function getGlobalMult() {
+  const feverMult = feverActive ? (state.lab['fever_boost'] ? 3 : 2) : 1;
+  return getAchBonusMult() * getRuneMult() * feverMult;
+}
+
+function getCPS() {
+  let base = 0;
+  for (const b of MINE_BUILDINGS) {
+    base += (state.buildings[b.id] || 0) * b.cps;
+  }
+  if (state.lab['cps_boost1']) base *= 1.5;
+  if (state.lab['dbl_cps']) base *= 2;
+  return base * getGlobalMult();
+}
+
+function getCritChance() {
+  return 0.05 + (state.pickaxes['crit_ch'] || 0) * 0.03;
+}
+
+function getCritMult() {
+  return 2.0 + (state.pickaxes['crit_ml'] || 0) * 0.5;
+}
+
+function getCPC() {
+  let base = 1;
+  for (const p of PICKAXE_UPGRADES) {
+    if (p.type === 'click') base += (state.pickaxes[p.id] || 0) * p.val;
+  }
+  if (state.lab['dbl_click']) base *= 2;
+  if (state.lab['mega_click']) base += getCPS() * 0.01;
+  return Math.max(1, base * getGlobalMult());
+}
+
+function getUpgradeCost(item, lv) {
+  return Math.floor(item.baseCost * Math.pow(item.costMult, lv));
+}
+
+function getStageIndex() {
+  let idx = 0;
+  for (let i = 0; i < STAGES.length; i++) {
+    if (state.totalShards >= STAGES[i].threshold) idx = i;
+  }
+  return idx;
+}
+
+function getPendingRunes() {
+  // Earn runes starting at 100,000 totalShards
+  if (state.totalShards < 100000) return 0;
+  return Math.floor(Math.sqrt(state.totalShards / 25000));
+}
+
+// --- Save / Load ---
+const SAVE_KEY = 'crystal_mine_pixel_v1';
+
+function saveGame() {
+  try {
+    const data = {
+      shards: state.shards,
+      totalShards: state.totalShards,
+      lifetimeShards: state.lifetimeShards,
+      runes: state.runes,
+      prestiges: state.prestiges,
+      totalClicks: state.totalClicks,
+      totalCrits: state.totalCrits,
+      goldenCaught: state.goldenCaught,
+      feverTriggered: state.feverTriggered,
+      pickaxes: state.pickaxes,
+      buildings: state.buildings,
+      lab: state.lab,
+      achievements: state.achievements
+    };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== 'object') return;
+    const safeNum = (v, def = 0) => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : def);
+    state.shards = safeNum(data.shards);
+    state.totalShards = safeNum(data.totalShards);
+    state.lifetimeShards = safeNum(data.lifetimeShards);
+    state.runes = safeNum(data.runes);
+    state.prestiges = safeNum(data.prestiges);
+    state.totalClicks = safeNum(data.totalClicks);
+    state.totalCrits = safeNum(data.totalCrits);
+    state.goldenCaught = safeNum(data.goldenCaught);
+    state.feverTriggered = safeNum(data.feverTriggered);
+    state.pickaxes = (data.pickaxes && typeof data.pickaxes === 'object') ? data.pickaxes : {};
+    state.buildings = (data.buildings && typeof data.buildings === 'object') ? data.buildings : {};
+    state.lab = (data.lab && typeof data.lab === 'object') ? data.lab : {};
+    state.achievements = (data.achievements && typeof data.achievements === 'object') ? data.achievements : {};
+  } catch (e) {}
+}
+
+// --- Toast Notifications ---
+function showToast(title, subtitle, color = '#ffd166') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'pixel-box-gold toast-anim px-3 py-2 w-full text-center pointer-events-none';
+  el.style.borderColor = color;
+  el.innerHTML = `<div class="text-[9px] sm:text-[10px]" style="color:${color}">★ ${title}</div><div class="text-[7px] sm:text-[8px] text-[#f4f1de] mt-0.5">${subtitle}</div>`;
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 3700);
+}
+
+// --- Achievements Check ---
+function checkAchievements() {
+  let unlockedAny = false;
+  for (const a of ACHIEVEMENTS) {
+    if (!state.achievements[a.id] && a.check(state)) {
+      state.achievements[a.id] = true;
+      unlockedAny = true;
+      sfx.achievement();
+      showToast(`ЦЕЛЬ: ${a.name}`, `+${a.bonus}% к доходу навсегда!`, '#06d6a0');
+    }
+  }
+  if (unlockedAny) uiDirty = true;
+}
+
+// --- Canvas Setup ---
+const canvas = document.getElementById('game-canvas');
+const ctx = canvas.getContext('2d');
+const container = document.getElementById('canvas-container');
+
+function resizeCanvas() {
+  const rect = container.getBoundingClientRect();
+  canvas.width = Math.max(100, Math.floor(rect.width));
+  canvas.height = Math.max(100, Math.floor(rect.height));
+  ctx.imageSmoothingEnabled = false;
+  // Init floating dust
+  if (dust.length === 0) {
+    for (let i = 0; i < 28; i++) {
+      dust.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() > 0.6 ? 3 : 2,
+        speedY: -8 - Math.random() * 14,
+        drift: (Math.random() - 0.5) * 10,
+        alpha: 0.2 + Math.random() * 0.5
       });
     }
+  }
+}
 
-    document.getElementById("clickBtn").addEventListener("click", (e) => {
-      const mult = isFever ? 3 : 1;
-      const gain = state.cpc * mult;
-      state.score += gain;
-      state.clicks++;
-[19.12.2026 12:25] -: if (!isFever) {
-        fever = Math.min(100, fever + 8);
-        if (fever >= 100) isFever = true;
-      }
-      playBeep(isFever ? 640 : 280 + Math.random() * 60, 0.05);
-      spawnFloat(e.clientX, e.clientY, "+" + gain);
-      save();
-      render();
+window.addEventListener('resize', resizeCanvas);
+
+// --- Spawn Particles & Floating Text ---
+const MAX_PARTICLES = 120;
+const MAX_FLOATING_TEXTS = 40;
+
+function spawnHitParticles(x, y, color, count = 8) {
+  for (let i = 0; i < count; i++) {
+    if (particles.length >= MAX_PARTICLES) particles.shift();
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 60 + Math.random() * 150;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 60,
+      size: Math.random() > 0.4 ? 5 : 3,
+      color,
+      life: 0.45 + Math.random() * 0.35,
+      maxLife: 0.8
+    });
+  }
+}
+
+function spawnFloatText(x, y, text, color, scale = 1) {
+  if (floatingTexts.length >= MAX_FLOATING_TEXTS) floatingTexts.shift();
+  floatingTexts.push({
+    x: x + (Math.random() - 0.5) * 32,
+    y: y - 10,
+    vy: -65 - Math.random() * 25,
+    text,
+    color,
+    scale,
+    life: 0.85,
+    maxLife: 0.85
+  });
+}
+
+// --- Crystal Click Handler ---
+let lastPointerTime = 0;
+
+function handleCanvasInput(clientX, clientY) {
+  sfx.init();
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const x = (clientX - rect.left) * scaleX;
+  const y = (clientY - rect.top) * scaleY;
+
+  // Check Golden Crystal click first!
+  if (goldenCrystal) {
+    const dx = x - goldenCrystal.x;
+    const dy = y - goldenCrystal.y;
+    if (Math.hypot(dx, dy) <= goldenCrystal.r + 22) {
+      const bonus = Math.max(50, Math.floor(getCPC() * 15 + getCPS() * 12));
+      state.shards += bonus;
+      state.totalShards += bonus;
+      state.lifetimeShards += bonus;
+      state.goldenCaught++;
+      sfx.golden();
+      spawnHitParticles(goldenCrystal.x, goldenCrystal.y, '#ffd166', 20);
+      spawnFloatText(goldenCrystal.x, goldenCrystal.y, `ЗОЛОТО! +${fmt(bonus)}`, '#ffd166', 1.25);
+      showToast('ЗОЛОТОЙ КРИСТАЛЛ!', `Получено +${fmt(bonus)} осколков`, '#ffd166');
+      goldenCrystal = null;
+      checkAchievements();
+      uiDirty = true;
+      return;
+    }
+  }
+
+  // Normal Main Crystal hit
+  const isCrit = Math.random() < getCritChance();
+  let gain = getCPC();
+  if (isCrit) {
+    gain *= getCritMult();
+    state.totalCrits++;
+    sfx.crit();
+    shakeMag = 7;
+  } else {
+    sfx.click();
+    shakeMag = 3.5;
+  }
+
+  state.shards += gain;
+  state.totalShards += gain;
+  state.lifetimeShards += gain;
+  state.totalClicks++;
+
+  // Squash and stretch + flash
+  crystalScaleX = 1.18;
+  crystalScaleY = 0.82;
+  hitFlash = 1;
+
+  // Fever meter
+  if (!feverActive) {
+    feverValue = Math.min(100, feverValue + 7.5);
+    if (feverValue >= 100) {
+      feverActive = true;
+      state.feverTriggered++;
+      sfx.fever();
+      showToast('ЛИХОРАДКА!', state.lab['fever_boost'] ? 'Доход x3!' : 'Доход x2!', '#ff9f1c');
+    }
+  }
+
+  const stage = STAGES[getStageIndex()];
+  spawnHitParticles(x, y, isCrit ? '#ffd166' : stage.cMain, isCrit ? 14 : 7);
+  spawnFloatText(x, y, isCrit ? `КРИТ! +${fmt(gain)}` : `+${fmt(gain)}`, isCrit ? '#ffd166' : '#f4f1de', isCrit ? 1.15 : 0.95);
+
+  checkAchievements();
+  uiDirty = true;
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  const now = performance.now();
+  if (now - lastPointerTime < 35) return; // prevent duplicate touch/mouse triggers
+  lastPointerTime = now;
+  handleCanvasInput(e.clientX, e.clientY);
+});
+
+// --- Drawing Procedural Pixel Art ---
+function drawCavernBackground(stage, t) {
+  const w = canvas.width;
+  const h = canvas.height;
+
+  // Sky / deep cavern gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, stage.bg1);
+  grad.addColorStop(1, stage.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Pixelated rock layers / walls on sides
+  const p = 10; // pixel block size
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  for (let y = 0; y < h; y += p) {
+    const leftW = Math.floor(24 + Math.sin(y * 0.04) * 14 + ((y / p) % 3) * 6);
+    const rightW = Math.floor(24 + Math.cos(y * 0.035) * 14 + ((y / p) % 2) * 8);
+    ctx.fillRect(0, y, leftW, p);
+    ctx.fillRect(w - rightW, y, rightW, p);
+  }
+
+  // Flickering torches on left & right walls
+  const drawTorch = (tx, ty, phase) => {
+    const flick = Math.sin(t * 14 + phase) * 3;
+    // Glow
+    const glow = ctx.createRadialGradient(tx, ty - 6, 4, tx, ty - 6, 65 + flick);
+    glow.addColorStop(0, 'rgba(255, 165, 50, 0.35)');
+    glow.addColorStop(1, 'rgba(255, 165, 50, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(tx - 70, ty - 70, 140, 140);
+    // Stick
+    ctx.fillStyle = '#6b4423';
+    ctx.fillRect(tx - 3, ty, 6, 18);
+    // Flame
+    ctx.fillStyle = '#e76f51';
+    ctx.fillRect(tx - 5, ty - 10, 10, 10);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(tx - 3, ty - 12 + (flick > 0 ? -2 : 0), 6, 8);
+  };
+
+  drawTorch(Math.max(36, w * 0.14), h * 0.38, 0);
+  drawTorch(Math.min(w - 36, w * 0.86), h * 0.38, 2.5);
+
+  // Ground pedestal
+  const floorY = h * 0.72;
+  ctx.fillStyle = '#14121d';
+  ctx.fillRect(0, floorY, w, h - floorY);
+  ctx.fillStyle = '#2b2540';
+  ctx.fillRect(0, floorY, w, 6);
+  ctx.fillStyle = '#3f365c';
+  for (let x = 0; x < w; x += 28) {
+    ctx.fillRect(x, floorY + 12, 16, 6);
+  }
+}
+
+function drawMainCrystal(cx, cy, stage, t) {
+  const bob = Math.sin(t * 2.5) * 3;
+  const baseSize = Math.min(canvas.width, canvas.height) * 0.28;
+  const u = Math.max(4, Math.floor(baseSize / 10)); // pixel unit
+
+  ctx.save();
+  ctx.translate(cx + shakeX, cy + bob + shakeY);
+  ctx.scale(crystalScaleX, crystalScaleY);
+
+  // Ambient aura behind crystal
+  const auraR = u * 12 + Math.sin(t * 4) * 8;
+  const aura = ctx.createRadialGradient(0, 0, u * 2, 0, 0, auraR);
+  aura.addColorStop(0, feverActive ? 'rgba(255,209,102,0.5)' : stage.cGlow + '55');
+  aura.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = aura;
+  ctx.fillRect(-auraR, -auraR, auraR * 2, auraR * 2);
+
+  // Pixel-grid crystal sprite (11x14 units)
+  const main = hitFlash > 0.2 ? '#ffffff' : stage.cMain;
+  const dark = hitFlash > 0.2 ? '#e0fbff' : stage.cDark;
+  const light = hitFlash > 0.2 ? '#ffffff' : stage.cLight;
+
+  const px = (gx, gy, gw, gh, col) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(Math.floor(gx * u), Math.floor(gy * u), Math.ceil(gw * u), Math.ceil(gh * u));
+  };
+
+  // Shadow underneath
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillRect(-5 * u, 6.2 * u, 10 * u, 1.2 * u);
+
+  // Main spire
+  px(-1, -7, 2, 1, light);
+  px(-2, -6, 4, 2, main);
+  px(-3, -4, 6, 3, main);
+  px(-4, -1, 8, 5, main);
+  px(-3, 4, 6, 2, dark);
+  px(-2, 6, 4, 1, dark);
+
+  // Right dark facet
+  px(1, -5, 1, 2, dark);
+  px(2, -3, 1, 3, dark);
+  px(2, 0, 2, 4, dark);
+  px(1, 4, 2, 2, dark);
+
+  // Left highlight facet
+  px(-2, -5, 1, 2, light);
+  px(-3, -3, 1, 4, light);
+  px(-2, 0, 1, 3, light);
+
+  // Side mini crystals
+  px(-6, 1, 2, 1, light);
+  px(-7, 2, 3, 4, main);
+  px(-6, 5, 2, 1, dark);
+
+  px(4, 2, 2, 1, main);
+  px(4, 3, 3, 3, dark);
+
+  // Sparkle dot
+  if (Math.sin(t * 7) > 0.2) {
+    px(-1, -4, 1, 1, '#ffffff');
+  }
+
+  ctx.restore();
+}
+
+function drawGoldenCrystal(t) {
+  if (!goldenCrystal) return;
+  const g = goldenCrystal;
+  const pulse = 1 + Math.sin(t * 10) * 0.12;
+  ctx.save();
+  ctx.translate(g.x, g.y + Math.sin(t * 6) * 5);
+  ctx.scale(pulse, pulse);
+
+  ctx.fillStyle = 'rgba(255, 209, 102, 0.35)';
+  ctx.beginPath();
+  ctx.arc(0, 0, g.r + 10, 0, Math.PI * 2);
+  ctx.fill();
+
+  const u = 5;
+  ctx.fillStyle = '#fff3b0';
+  ctx.fillRect(-1 * u, -3 * u, 2 * u, u);
+  ctx.fillStyle = '#ffd166';
+  ctx.fillRect(-2 * u, -2 * u, 4 * u, 4 * u);
+  ctx.fillStyle = '#f77f00';
+  ctx.fillRect(0, -1 * u, 2 * u, 3 * u);
+  ctx.fillRect(-1 * u, 2 * u, 2 * u, u);
+
+  ctx.restore();
+}
+
+// --- Main Game Loop ---
+function loop(now) {
+  const dt = Math.min(0.1, (now - lastTime) / 1000);
+  lastTime = now;
+  const t = now / 1000;
+
+  // Passive CPS income
+  const cps = getCPS();
+  if (cps > 0) {
+    const gain = cps * dt;
+    state.shards += gain;
+    state.totalShards += gain;
+    state.lifetimeShards += gain;
+  }
+
+  // Fever decay
+  if (feverActive) {
+    feverValue -= dt * 11; // ~9 seconds
+    if (feverValue <= 0) {
+      feverValue = 0;
+      feverActive = false;
+    }
+  } else if (feverValue > 0) {
+    feverValue = Math.max(0, feverValue - dt * 14);
+  }
+
+  // Golden crystal spawner
+  if (!goldenCrystal) {
+    nextGoldenTimer -= dt;
+    if (nextGoldenTimer <= 0) {
+      const margin = 55;
+      goldenCrystal = {
+        x: margin + Math.random() * Math.max(40, canvas.width - margin * 2),
+        y: margin + Math.random() * Math.max(40, canvas.height * 0.55 - margin),
+        r: 20,
+        life: 6.5
+      };
+      nextGoldenTimer = state.lab['gold_freq'] ? 22 + Math.random() * 14 : 36 + Math.random() * 20;
+    }
+  } else {
+    goldenCrystal.life -= dt;
+    if (goldenCrystal.life <= 0) goldenCrystal = null;
+  }
+
+  // Spring back squash/stretch & flash & shake
+  crystalScaleX += (1 - crystalScaleX) * Math.min(1, dt * 18);
+  crystalScaleY += (1 - crystalScaleY) * Math.min(1, dt * 18);
+  hitFlash = Math.max(0, hitFlash - dt * 6);
+  if (shakeMag > 0.1) {
+    shakeX = (Math.random() - 0.5) * shakeMag * 2;
+    shakeY = (Math.random() - 0.5) * shakeMag * 2;
+    shakeMag *= Math.pow(0.05, dt);
+  } else {
+    shakeX = 0; shakeY = 0; shakeMag = 0;
+  }
+
+  // Render scene
+  const stage = STAGES[getStageIndex()];
+  drawCavernBackground(stage, t);
+
+  // Dust particles
+  for (const d of dust) {
+    d.y += d.speedY * dt;
+    d.x += d.drift * dt;
+    if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
+    ctx.fillStyle = `rgba(255, 240, 200, ${d.alpha})`;
+    ctx.fillRect(Math.floor(d.x), Math.floor(d.y), d.size, d.size);
+  }
+
+  drawMainCrystal(canvas.width / 2, canvas.height * 0.46, stage, t);
+  drawGoldenCrystal(t);
+
+  // Debris particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 320 * dt;
+    p.life -= dt;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
+  }
+  ctx.globalAlpha = 1;
+
+  // Floating numbers
+  ctx.font = 'bold 12px "Press Start 2P", monospace';
+  ctx.textAlign = 'center';
+  for (let i = floatingTexts.length - 1; i >= 0; i--) {
+    const f = floatingTexts[i];
+    f.y += f.vy * dt;
+    f.life -= dt;
+    if (f.life <= 0) { floatingTexts.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
+    ctx.fillStyle = '#000';
+    ctx.fillText(f.text, Math.floor(f.x) + 2, Math.floor(f.y) + 2);
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.text, Math.floor(f.x), Math.floor(f.y));
+  }
+  ctx.globalAlpha = 1;
+
+  // Periodic UI & achievement updates
+  updateHUD(stage);
+  saveTimer += dt;
+  if (saveTimer >= 5) {
+    saveTimer = 0;
+    saveGame();
+    checkAchievements();
+  }
+  if (uiDirty) {
+    renderActiveTab();
+    uiDirty = false;
+  }
+
+  requestAnimationFrame(loop);
+}
+
+// --- HUD Updates ---
+function updateHUD(stage) {
+  document.getElementById('stat-shards').textContent = fmt(state.shards);
+  document.getElementById('stat-cps').textContent = fmt(getCPS());
+  document.getElementById('stat-cpc').textContent = fmt(getCPC());
+
+  if (state.runes > 0 || state.prestiges > 0) {
+    document.getElementById('runes-badge').classList.remove('hidden');
+    document.getElementById('stat-runes').textContent = fmt(state.runes);
+  }
+
+  const sIdx = getStageIndex();
+  document.getElementById('stage-label').textContent = `ЖИЛА: ${stage.name}`;
+  document.getElementById('tier-current').textContent = `ЭТАП ${sIdx + 1}: ${stage.name}`;
+
+  const nextStage = STAGES[sIdx + 1];
+  if (nextStage) {
+    const prevT = stage.threshold;
+    const pct = Math.min(100, Math.max(0, ((state.totalShards - prevT) / (nextStage.threshold - prevT)) * 100));
+    document.getElementById('tier-bar').style.width = `${pct}%`;
+    document.getElementById('tier-next').textContent = `СЛЕД: ${fmt(nextStage.threshold)}`;
+  } else {
+    document.getElementById('tier-bar').style.width = '100%';
+    document.getElementById('tier-next').textContent = 'МАКС. УРОВЕНЬ';
+  }
+
+  // Fever
+  const arena = document.getElementById('arena-wrapper');
+  const fLabel = document.getElementById('fever-label');
+  const fMult = document.getElementById('fever-mult');
+  const fBar = document.getElementById('fever-bar');
+  fBar.style.width = `${Math.floor(feverValue)}%`;
+  if (feverActive) {
+    const m = state.lab['fever_boost'] ? 3 : 2;
+    arena.classList.add('fever-active');
+    fLabel.textContent = '🔥 ЛИХОРАДКА АКТИВНА!';
+    fMult.textContent = `БОНУС x${m}`;
+    fMult.className = 'text-[#ffd166]';
+  } else {
+    arena.classList.remove('fever-active');
+    fLabel.textContent = `ЛИХОРАДКА: ${Math.floor(feverValue)}%`;
+    fMult.textContent = 'БОНУС x1';
+    fMult.className = 'text-[#9e96b8]';
+  }
+
+  const achPct = Math.round((getAchBonusMult() - 1) * 100);
+  document.getElementById('ach-bonus-label').textContent = `БОНУС ЦЕЛЕЙ: +${achPct}%`;
+}
+
+// --- Render Right Tab Panel ---
+function renderActiveTab() {
+  const el = document.getElementById('tab-content');
+  el.innerHTML = '';
+
+  if (activeTab === 'pickaxes') {
+    for (const item of PICKAXE_UPGRADES) {
+      const lv = state.pickaxes[item.id] || 0;
+      const isMax = item.maxLv && lv >= item.maxLv;
+      const cost = getUpgradeCost(item, lv);
+      const canBuy = !isMax && state.shards >= cost;
+
+      const card = document.createElement('button');
+      card.className = 'pixel-btn w-full p-2.5 flex items-center justify-between gap-2 text-left';
+      card.disabled = !canBuy;
+      card.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <div class="text-xl w-8 text-center">${item.icon}</div>
+          <div>
+            <div class="text-[9px] sm:text-[10px] text-[#ffd166]">${item.name} <span class="text-[#4cc9f0]">УР.${lv}</span></div>
+            <div class="text-[7px] sm:text-[8px] text-[#9e96b8] mt-1">${item.desc}</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-[9px] ${isMax ? 'text-[#06d6a0]' : canBuy ? 'text-[#ffd166]' : 'text-[#9e96b8]'}">${isMax ? 'МАКС.' : fmt(cost)}</div>
+          <div class="text-[7px] text-[#9e96b8]">${isMax ? '' : 'ОСК.'}</div>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        if (!canBuy) return;
+        state.shards -= cost;
+        state.pickaxes[item.id] = lv + 1;
+        sfx.buy();
+        checkAchievements();
+        uiDirty = true;
+      });
+      el.appendChild(card);
+    }
+  } else if (activeTab === 'mine') {
+    for (const item of MINE_BUILDINGS) {
+      const lv = state.buildings[item.id] || 0;
+      const cost = getUpgradeCost(item, lv);
+      const canBuy = state.shards >= cost;
+
+      const card = document.createElement('button');
+      card.className = 'pixel-btn w-full p-2.5 flex items-center justify-between gap-2 text-left';
+      card.disabled = !canBuy;
+      card.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <div class="text-xl w-8 text-center">${item.icon}</div>
+          <div>
+            <div class="text-[9px] sm:text-[10px] text-[#06d6a0]">${item.name} <span class="text-[#f4f1de]">x${lv}</span></div>
+            <div class="text-[7px] sm:text-[8px] text-[#9e96b8] mt-1">${item.desc} (+${fmt(item.cps)}/сек)</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-[9px] ${canBuy ? 'text-[#ffd166]' : 'text-[#9e96b8]'}">${fmt(cost)}</div>
+          <div class="text-[7px] text-[#9e96b8]">ОСК.</div>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        if (!canBuy) return;
+        state.shards -= cost;
+        state.buildings[item.id] = lv + 1;
+        sfx.buy();
+        checkAchievements();
+        uiDirty = true;
+      });
+      el.appendChild(card);
+    }
+  } else if (activeTab === 'lab') {
+    let anyShown = false;
+    for (const t of LAB_TECHS) {
+      const bought = !!state.lab[t.id];
+      const unlocked = bought || t.req(state);
+      if (!unlocked) continue;
+      anyShown = true;
+      const canBuy = !bought && state.shards >= t.cost;
+
+      const card = document.createElement('button');
+      card.className = 'pixel-btn w-full p-2.5 flex items-center justify-between gap-2 text-left';
+      card.disabled = !canBuy;
+      card.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <div class="text-xl w-8 text-center">${t.icon}</div>
+          <div>
+            <div class="text-[9px] sm:text-[10px] ${bought ? 'text-[#06d6a0]' : 'text-[#4cc9f0]'}">${t.name}</div>
+            <div class="text-[7px] sm:text-[8px] text-[#9e96b8] mt-1">${t.desc}</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-[9px] ${bought ? 'text-[#06d6a0]' : canBuy ? 'text-[#ffd166]' : 'text-[#9e96b8]'}">${bought ? 'ИЗУЧЕНО' : fmt(t.cost)}</div>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        if (!canBuy) return;
+        state.shards -= t.cost;
+        state.lab[t.id] = true;
+        sfx.buy();
+        showToast('ТЕХНОЛОГИЯ ИЗУЧЕНА', t.name, '#4cc9f0');
+        uiDirty = true;
+      });
+      el.appendChild(card);
+    }
+    if (!anyShown) {
+      el.innerHTML = `<div class="text-center text-[#9e96b8] text-[9px] py-6">ДОБЫВАЙ ОСКОЛКИ, ЧТОБЫ ОТКРЫТЬ ИССЛЕДОВАНИЯ ЛАБОРАТОРИИ (ОТ 500 ОСК.)</div>`;
+    }
+  } else if (activeTab === 'goals') {
+    for (const a of ACHIEVEMENTS) {
+      const done = !!state.achievements[a.id];
+      const tierCol = a.tier === 'ЛЕГКО' ? '#06d6a0' : a.tier === 'СРЕДНЕ' ? '#ffd166' : '#f72585';
+      const card = document.createElement('div');
+      card.className = `p-2.5 border-2 ${done ? 'border-[#06d6a0] bg-[#162925]' : 'border-[#3d3459] bg-[#1f1b2e]'}`;
+      card.innerHTML = `
+        <div class="flex justify-between items-start gap-2">
+          <div>
+            <div class="text-[9px] ${done ? 'text-[#06d6a0]' : 'text-[#f4f1de]'}">${done ? '✓ ' : '○ '}${a.name}</div>
+            <div class="text-[7px] text-[#9e96b8] mt-1">${a.desc}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-[7px]" style="color:${tierCol}">${a.tier}</div>
+            <div class="text-[8px] text-[#ffd166] mt-0.5">+${a.bonus}%</div>
+          </div>
+        </div>
+      `;
+      el.appendChild(card);
+    }
+  } else if (activeTab === 'prestige') {
+    const pending = getPendingRunes();
+    const box = document.createElement('div');
+    box.className = 'flex flex-col gap-3 p-1';
+    box.innerHTML = `
+      <div class="pixel-box p-3 text-center">
+        <div class="text-[10px] text-[#f72585] mb-2">✨ ПЕРЕРОЖДЕНИЕ</div>
+        <div class="text-[8px] text-[#f4f1de] leading-relaxed mb-3">
+          Сбросьте текущий прогресс (осколки, кирки, шахту и лаб.), чтобы получить <span class="text-[#ffd166]">Древние Руны</span>.<br>
+          Каждая Руна даёт <span class="text-[#06d6a0]">+25%</span> ко всему доходу навсегда!
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[8px] mb-3 bg-[#14121d] p-2 border-2 border-[#3d3459]">
+          <div>
+            <div class="text-[#9e96b8]">ТЕКУЩИЕ РУНЫ</div>
+            <div class="text-[#f72585] text-xs mt-1">${fmt(state.runes)}</div>
+          </div>
+          <div>
+            <div class="text-[#9e96b8]">ПОЛУЧИТЕ СЕЙЧАС</div>
+            <div class="text-[#ffd166] text-xs mt-1">+${fmt(pending)}</div>
+          </div>
+        </div>
+        <div class="text-[7px] text-[#9e96b8] mb-3">Нужно минимум 100K осколков за забег (сейчас: ${fmt(state.totalShards)})</div>
+        <button id="do-prestige" class="pixel-btn w-full py-2.5 text-[9px] text-[#f72585] border-[#f72585]" ${pending <= 0 ? 'disabled' : ''}>
+          ПЕРЕРОДИТЬСЯ (+${fmt(pending)} РУН)
+        </button>
+      </div>
+      <div class="pixel-box p-3 text-center">
+        <div class="text-[9px] text-[#9e96b8] mb-2">СТАТИСТИКА</div>
+        <div class="text-[8px] text-left flex flex-col gap-1.5 text-[#f4f1de]">
+          <div class="flex justify-between"><span>Всего кликов:</span><span class="text-[#4cc9f0]">${fmt(state.totalClicks)}</span></div>
+          <div class="flex justify-between"><span>Крит. ударов:</span><span class="text-[#ffd166]">${fmt(state.totalCrits)}</span></div>
+          <div class="flex justify-between"><span>Золотых крист.:</span><span class="text-[#ffd166]">${state.goldenCaught}</span></div>
+          <div class="flex justify-between"><span>Перерождений:</span><span class="text-[#f72585]">${state.prestiges}</span></div>
+        </div>
+        <button id="do-hard-reset" class="pixel-btn w-full py-2 text-[8px] text-[#e76f51] border-[#e76f51] mt-4">СБРОСИТЬ ВСЁ (HARD RESET)</button>
+      </div>
+    `;
+    el.appendChild(box);
+
+    box.querySelector('#do-prestige').addEventListener('click', () => {
+      if (pending <= 0) return;
+      state.runes += pending;
+      state.prestiges++;
+      state.shards = 0;
+      state.totalShards = 0;
+      state.pickaxes = {};
+      state.buildings = {};
+      state.lab = {};
+      feverValue = 0;
+      feverActive = false;
+      sfx.achievement();
+      showToast('ПЕРЕРОЖДЕНИЕ!', `Получено +${fmt(pending)} Древних Рун!`, '#f72585');
+      checkAchievements();
+      saveGame();
+      uiDirty = true;
     });
 
-    setInterval(() => {
-      if (state.cps > 0) state.score += state.cps / 10;
-      if (isFever) {
-        fever -= 2.2;
-        if (fever <= 0) { fever = 0; isFever = false; }
-      } else if (fever > 0) {
-        fever = Math.max(0, fever - 0.8);
-      }
-      save();
-      render();
-    }, 100);
+    box.querySelector('#do-hard-reset').addEventListener('click', () => {
+      localStorage.removeItem(SAVE_KEY);
+      state = createDefaultState();
+      feverValue = 0;
+      feverActive = false;
+      showToast('СБРОС', 'Прогресс полностью очищен', '#e76f51');
+      uiDirty = true;
+    });
+  }
+}
 
-    document.getElementById("resetBtn").onclick = () => {
-      if (!confirm("Сбросить весь прогресс?")) return;
-      localStorage.removeItem("sviattiClicker");
-      state = JSON.parse(JSON.stringify(defaultState));
-      fever = 0;
-      isFever = false;
-      render();
-    };
+// --- Event Listeners for UI ---
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('pixel-btn-active'));
+    btn.classList.add('pixel-btn-active');
+    activeTab = btn.dataset.tab;
+    uiDirty = true;
+  });
+});
 
-    render();
-  </script>
+document.getElementById('btn-prestige-tab').addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('pixel-btn-active'));
+  activeTab = 'prestige';
+  uiDirty = true;
+});
+
+document.getElementById('btn-sound').addEventListener('click', (e) => {
+  sfx.muted = !sfx.muted;
+  e.target.textContent = sfx.muted ? '🔇 ТИХО' : '🔊 ЗВУК';
+});
+
+document.getElementById('btn-save').addEventListener('click', () => {
+  saveGame();
+  showToast('СОХРАНЕНО', 'Прогресс записан в браузер', '#06d6a0');
+});
+
+// Periodically refresh shop affordance without resetting scroll
+setInterval(() => {
+  if (activeTab === 'pickaxes' || activeTab === 'mine' || activeTab === 'lab') {
+    const sc = document.getElementById('tab-content');
+    const top = sc.scrollTop;
+    renderActiveTab();
+    sc.scrollTop = top;
+  }
+}, 500);
+
+// --- Initialize & Start ---
+window.onload = function () {
+  loadGame();
+  resizeCanvas();
+  renderActiveTab();
+  requestAnimationFrame(loop);
+};
+</script>
 </body>
 </html>
