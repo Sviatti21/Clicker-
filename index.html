@@ -125,6 +125,43 @@
           КАМЕННАЯ
         </div>
         <button id="btn-sound" class="pixel-btn px-2 py-1.5 text-[9px]" title="Звук">🔊</button>
+        <button id="btn-settings" class="pixel-btn px-2 py-1.5 text-[9px]" title="Настройки">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
+      <div class="pixel-panel p-4 max-w-sm w-full flex flex-col gap-3 border-cyan-400">
+        <div class="flex items-center justify-between border-b-2 border-[#2e3554] pb-2">
+          <div id="set-title" class="text-[10px] text-cyan-300">НАСТРОЙКИ</div>
+          <button id="settings-close" class="pixel-btn px-2 py-1 text-[8px] text-rose-300">✕</button>
+        </div>
+
+        <!-- Language -->
+        <div class="flex flex-col gap-1.5">
+          <div id="set-lang-label" class="text-[8px] text-slate-300">ЯЗЫК / LANGUAGE</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-lang="ru" class="lang-btn pixel-btn py-2 text-[8px]">РУС</button>
+            <button data-lang="uk" class="lang-btn pixel-btn py-2 text-[8px]">УКР</button>
+            <button data-lang="en" class="lang-btn pixel-btn py-2 text-[8px]">ENG</button>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="flex items-center justify-between py-1">
+          <span id="set-sound-label" class="text-[8px] text-slate-200">ЗВУК</span>
+          <button id="set-toggle-sound" class="pixel-btn px-3 py-1.5 text-[8px] text-emerald-300">ВКЛ</button>
+        </div>
+        <div class="flex items-center justify-between py-1">
+          <span id="set-fx-label" class="text-[8px] text-slate-200">ЭФФЕКТЫ</span>
+          <button id="set-toggle-fx" class="pixel-btn px-3 py-1.5 text-[8px] text-emerald-300">ВКЛ</button>
+        </div>
+
+        <!-- Actions -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t-2 border-[#2e3554]">
+          <button id="set-save-now" class="pixel-btn py-2 text-[7px] text-cyan-300">СОХРАНИТЬ</button>
+          <button id="set-reset-now" class="pixel-btn py-2 text-[7px] text-rose-300 border-rose-500/50">СБРОС</button>
+        </div>
       </div>
     </div>
 
@@ -434,7 +471,9 @@
       prestiges: 0,
       feverTriggered: 0,
       goldCaught: 0,
-      sound: true
+      sound: true,
+      lang: 'ru',
+      fx: true
     };
   }
 
@@ -457,425 +496,597 @@
   }
 
   /* ========================
-     FORMULAS
+     I18N (RU / UK / EN)
      ======================== */
-  function fmt(n) {
-    if (n < 1000) return Math.floor(n).toString();
-    if (n < 1e6) return (n / 1e3).toFixed(n < 1e4 ? 2 : 1) + 'K';
-    if (n < 1e9) return (n / 1e6).toFixed(2) + 'M';
-    if (n < 1e12) return (n / 1e9).toFixed(2) + 'B';
-    return (n / 1e12).toFixed(2) + 'T';
-  }
-
-  function getAchBonusMult() {
-    let pct = 0;
-    for (const a of ACHIEVEMENTS) {
-      if (state.achievements[a.id]) {
-        pct += parseInt(a.reward.replace(/\D/g, ''), 10) || 0;
-      }
+  const I18N = {
+    ru: {
+      tabs: { pickaxes: 'КИРКИ', mine: 'ШАХТА', lab: 'ЛАБА', skins: 'СКИНЫ', story: 'СЮЖЕТ', goals: 'ЦЕЛИ' },
+      prestige: 'ПЕРЕРОЖДЕНИЕ',
+      reset: 'СБРОС',
+      sure: 'ТОЧНО?',
+      fever: 'ЛИХОРАДКА',
+      settings: 'НАСТРОЙКИ',
+      lang: 'ЯЗЫК / LANGUAGE',
+      sound: 'ЗВУК',
+      fx: 'ЭФФЕКТЫ',
+      on: 'ВКЛ',
+      off: 'ВЫКЛ',
+      save: 'СОХРАНИТЬ',
+      saved: 'СОХРАНЕНО!',
+      sec: 'сек',
+      click: 'клик',
+      exchange: 'ОБМЕННИК МОНЕТОК',
+      exchangeBtn: 'ОБМЕНЯТЬ',
+      bought: 'ИЗУЧЕНО',
+      equipped: 'НАДЕТО',
+      equip: 'НАДЕТЬ',
+      selected: 'ВЫБРАНО',
+      select: 'ВЫБРАТЬ',
+      secCrystal: 'СКИНЫ КРИСТАЛЛА',
+      secPickaxe: 'СКИНЫ КИРКИ',
+      secTheme: 'ТЕМЫ ПЕЩЕРЫ',
+      crit: 'КРИТ!'
+    },
+    uk: {
+      tabs: { pickaxes: 'КИРКИ', mine: 'ШАХТА', lab: 'ЛАБА', skins: 'СКІНИ', story: 'СЮЖЕТ', goals: 'ЦІЛІ' },
+      prestige: 'ПЕРЕРОДЖЕННЯ',
+      reset: 'СКИД',
+      sure: 'ТОЧНО?',
+      fever: 'ЛИХОМАНКА',
+      settings: 'НАЛАШТУВАННЯ',
+      lang: 'МОВА / LANGUAGE',
+      sound: 'ЗВУК',
+      fx: 'ЕФЕКТИ',
+      on: 'УВІМК',
+      off: 'ВИМК',
+      save: 'ЗБЕРЕГТИ',
+      saved: 'ЗБЕРЕЖЕНО!',
+      sec: 'сек',
+      click: 'клік',
+      exchange: 'ОБМІННИК МОНЕТОК',
+      exchangeBtn: 'ОБМІНЯТИ',
+      bought: 'ВИВЧЕНО',
+      equipped: 'ОДЯГНЕНО',
+      equip: 'ОДЯГТИ',
+      selected: 'ОБРАНО',
+      select: 'ОБРАТИ',
+      secCrystal: 'СКІНИ КРИСТАЛА',
+      secPickaxe: 'СКІНИ КИРКИ',
+      secTheme: 'ТЕМИ ПЕЧЕРИ',
+      crit: 'КРИТ!'
+    },
+    en: {
+      tabs: { pickaxes: 'PICKS', mine: 'MINE', lab: 'LAB', skins: 'SKINS', story: 'STORY', goals: 'GOALS' },
+      prestige: 'PRESTIGE',
+      reset: 'RESET',
+      sure: 'SURE?',
+      fever: 'FEVER',
+      settings: 'SETTINGS',
+      lang: 'LANGUAGE',
+      sound: 'SOUND',
+      fx: 'EFFECTS',
+      on: 'ON',
+      off: 'OFF',
+      save: 'SAVE',
+      saved: 'SAVED!',
+      sec: 'sec',
+      click: 'click',
+      exchange: 'COIN EXCHANGE',
+      exchangeBtn: 'SWAP',
+      bought: 'OWNED',
+      equipped: 'EQUIPPED',
+      equip: 'EQUIP',
+      selected: 'ACTIVE',
+      select: 'USE',
+      secCrystal: 'CRYSTAL SKINS',
+      secPickaxe: 'PICKAXE SKINS',
+      secTheme: 'CAVE THEMES',
+      crit: 'CRIT!'
     }
-    return 1 + pct / 100;
+  };
+
+  function tr(key) {
+    const lang = state.lang || 'ru';
+    return (I18N[lang] && I18N[lang][key]) || I18N.ru[key] || key;
   }
 
-  function getRuneMult() {
-    return 1 + state.runes * 0.25;
+  function applyLanguage() {
+    const lang = state.lang || 'ru';
+    const d = I18N[lang] || I18N.ru;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const k = btn.dataset.tab;
+      if (d.tabs[k]) btn.textContent = d.tabs[k];
+    });
+    const st = document.getElementById('set-title');
+    if (st) st.textContent = d.settings;
+    const sl = document.getElementById('set-lang-label');
+    if (sl) sl.textContent = d.lang;
+    const sSound = document.getElementById('set-sound-label');
+    if (sSound) sSound.textContent = d.sound;
+    const sFx = document.getElementById('set-fx-label');
+    if (sFx) sFx.textContent = d.fx;
+    const sSave = document.getElementById('set-save-now');
+    if (sSave) sSave.textContent = d.save;
+    const sReset = document.getElementById('set-reset-now');
+    if (sReset) sReset.textContent = d.reset;
+    const fReset = document.getElementById('btn-reset');
+    if (fReset) fReset.textContent = d.reset;
+    const btnP = document.getElementById('btn-prestige');
+    if (btnP) {
+      btnP.innerHTML = `🔮 ${d.prestige} (<span id="prestige-gain">${getPrestigeGain()}</span>)`;
+    }
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('tab-active', b.dataset.lang === lang);
+    });
+    const ts = document.getElementById('set-toggle-sound');
+    if (ts) {
+      ts.textContent = sfx.enabled ? d.on : d.off;
+      ts.classList.toggle('text-emerald-300', sfx.enabled);
+      ts.classList.toggle('text-rose-300', !sfx.enabled);
+    }
+    const tf = document.getElementById('set-toggle-fx');
+    if (tf) {
+      const fxOn = state.fx !== false;
+      tf.textContent = fxOn ? d.on : d.off;
+      tf.classList.toggle('text-emerald-300', fxOn);
+      tf.classList.toggle('text-rose-300', !fxOn);
+    }
+    updateHUD();
+    renderTab();
   }
 
+  /* ========================
+     SETTINGS MODAL HANDLERS
+     ======================== */
+  const settingsModal = document.getElementById('settings-modal');
+  document.getElementById('btn-settings').addEventListener('click', () => {
+    applyLanguage();
+    settingsModal.classList.remove('hidden');
+    settingsModal.classList.add('flex');
+  });
+  document.getElementById('settings-close').addEventListener('click', () => {
+    settingsModal.classList.add('hidden');
+    settingsModal.classList.remove('flex');
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lang = btn.dataset.lang;
+      sfx.buy();
+      applyLanguage();
+      saveState();
+    });
+  });
+  document.getElementById('set-toggle-sound').addEventListener('click', () => {
+    sfx.enabled = !sfx.enabled;
+    applyLanguage();
+    saveState();
+  });
+  document.getElementById('set-toggle-fx').addEventListener('click', () => {
+    state.fx = state.fx === false;
+    sfx.buy();
+    applyLanguage();
+    saveState();
+  });
+  document.getElementById('set-save-now').addEventListener('click', () => {
+    saveState();
+    sfx.buy();
+    showToast(tr('saved'), '', '#4ade80');
+  });
+  document.getElementById('set-reset-now').addEventListener('click', () => {
+    document.getElementById('btn-reset').click();
+    settingsModal.classList.add('hidden');
+    settingsModal.classList.remove('flex');
+  });
+
+  /* ========================
+     CANVAS, HELPERS & STATE
+     ======================== */
+  const canvas = document.getElementById('game-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = 320;
+  let H = 240;
+
+  let animTime = 0;
+  let squash = 0;
+  let hitFlash = 0;
+  let shake = 0;
+  let pickaxeSwing = 0;
   let fever = 0;
   let feverActive = false;
-  function getFeverMult() {
-    if (!feverActive) return 1;
-    return state.lab['fever_boost'] ? 3 : 2;
+  let goldenCrystal = null;
+  let goldenTimer = 24 + Math.random() * 18;
+
+  const particles = [];
+  const floatTexts = [];
+  const dust = Array.from({ length: 28 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    sp: 0.015 + Math.random() * 0.03,
+    ph: Math.random() * Math.PI * 2
+  }));
+
+  let activeTab = 'pickaxes';
+
+  function resizeCanvas() {
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    const rect = parent.getBoundingClientRect();
+    const scale = 2.4;
+    W = Math.max(160, Math.floor(rect.width / scale));
+    H = Math.max(120, Math.floor(rect.height / scale));
+    canvas.width = W;
+    canvas.height = H;
+    ctx.imageSmoothingEnabled = false;
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function fmt(n) {
+    if (!Number.isFinite(n)) return '0';
+    if (n >= 1e12) return (n / 1e12).toFixed(2) + 'T';
+    if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+    if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+    return Math.floor(n).toString();
   }
 
-  function getCritChance() {
-    let c = 0.05;
-    for (const p of PICKAXE_UPGRADES) {
-      if (p.critChance) c += (state.pickaxes[p.id] || 0) * p.critChance;
-    }
-    if (state.lab['crit_edge']) c += 0.1;
-    return Math.min(0.65, c);
+  function showToast(title, sub = '', color = '#79e2ff') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const el = document.createElement('div');
+    el.className = 'pixel-panel p-2.5 toast-enter text-center';
+    el.style.borderColor = color;
+    el.innerHTML = `<div class="text-[8px]" style="color:${color}">${title}</div>${sub ? `<div class="text-[7px] text-slate-200 mt-1">${sub}</div>` : ''}`;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s';
+      setTimeout(() => el.remove(), 260);
+    }, 2400);
   }
 
-  function getCritMult() {
-    let m = 2.0;
-    for (const p of PICKAXE_UPGRADES) {
-      if (p.critMult) m += (state.pickaxes[p.id] || 0) * p.critMult;
-    }
+  function getGlobalMult() {
+    let m = 1 + (state.runes || 0) * 0.15;
+    const achCount = Object.keys(state.achievements || {}).length;
+    m *= 1 + achCount * 0.05;
+    if (state.lab && state.lab['rune_echo']) m *= 1.5;
+    const cSkin = CRYSTAL_SKINS.find(s => s.id === state.activeCrystalSkin);
+    if (cSkin && cSkin.bonusAll) m *= (1 + cSkin.bonusAll);
+    if (feverActive) m *= (state.lab && state.lab['fever_boost']) ? 3 : 2;
     return m;
   }
 
   function getCPC() {
     let base = 1;
-    for (const p of PICKAXE_UPGRADES) {
+    PICKAXE_UPGRADES.forEach(p => {
       base += (state.pickaxes[p.id] || 0) * p.cpc;
-    }
-    const cSkin = CRYSTAL_SKINS.find(s => s.id === state.activeCrystalSkin) || CRYSTAL_SKINS[0];
-    let skinMult = 1 + (cSkin.bonusCpc || 0) + (cSkin.bonusAll || 0);
-    let mult = getAchBonusMult() * getRuneMult() * getFeverMult() * skinMult;
-    if (state.lab['click_boost1']) mult *= 2;
-    if (state.lab['dbl_click']) mult *= 2.5;
-    if (state.lab['rune_echo']) mult *= 1.5;
-    if (state.lab['quantum_core']) mult *= 2;
-    if (state.lab['star_forge']) mult *= 3;
-    return base * mult;
+    });
+    if (state.lab && state.lab['click_boost1']) base *= 2;
+    if (state.lab && state.lab['dbl_click']) base *= 2.5;
+    if (state.lab && state.lab['quantum_core']) base *= 2;
+    if (state.lab && state.lab['star_forge']) base *= 3;
+    const cSkin = CRYSTAL_SKINS.find(s => s.id === state.activeCrystalSkin);
+    if (cSkin && cSkin.bonusCpc) base *= (1 + cSkin.bonusCpc);
+    return Math.max(1, Math.floor(base * getGlobalMult()));
   }
 
   function getCPS() {
     let base = 0;
-    for (const b of MINE_BUILDINGS) {
+    MINE_BUILDINGS.forEach(b => {
       base += (state.buildings[b.id] || 0) * b.cps;
-    }
-    const cSkin = CRYSTAL_SKINS.find(s => s.id === state.activeCrystalSkin) || CRYSTAL_SKINS[0];
-    let skinMult = 1 + (cSkin.bonusCps || 0) + (cSkin.bonusAll || 0);
-    let mult = getAchBonusMult() * getRuneMult() * getFeverMult() * skinMult;
-    if (state.lab['cps_boost1']) mult *= 1.5;
-    if (state.lab['dbl_cps']) mult *= 2;
-    if (state.lab['rune_echo']) mult *= 1.5;
-    if (state.lab['quantum_core']) mult *= 2.5;
-    return base * mult;
+    });
+    if (state.lab && state.lab['cps_boost1']) base *= 1.5;
+    if (state.lab && state.lab['dbl_cps']) base *= 2;
+    if (state.lab && state.lab['quantum_core']) base *= 2.5;
+    const cSkin = CRYSTAL_SKINS.find(s => s.id === state.activeCrystalSkin);
+    if (cSkin && cSkin.bonusCps) base *= (1 + cSkin.bonusCps);
+    return base * getGlobalMult();
   }
 
-  function getUpgradeCost(item, owned) {
-    return Math.floor(item.baseCost * Math.pow(item.costMult, owned));
+  function getCritChance() {
+    let c = 0.05;
+    PICKAXE_UPGRADES.forEach(p => {
+      if (p.critChance) c += Math.min(state.pickaxes[p.id] || 0, 5) * p.critChance;
+    });
+    if (state.lab && state.lab['crit_edge']) c += 0.1;
+    return Math.min(0.65, c);
+  }
+
+  function getCritMult() {
+    let m = 2.0;
+    PICKAXE_UPGRADES.forEach(p => {
+      if (p.critMult) m += Math.min(state.pickaxes[p.id] || 0, 5) * p.critMult;
+    });
+    return m;
+  }
+
+  function getCost(item, count) {
+    return Math.floor(item.baseCost * Math.pow(item.costMult, count));
+  }
+
+  function getCurrentTierIndex() {
+    let idx = 0;
+    for (let i = 0; i < CRYSTAL_TIERS.length; i++) {
+      if (state.totalEarned >= CRYSTAL_TIERS[i].min) idx = i;
+    }
+    return idx;
   }
 
   function getCurrentTier() {
-    let tier = CRYSTAL_TIERS[0];
-    for (const t of CRYSTAL_TIERS) {
-      if (state.totalEarned >= t.min) tier = t;
-    }
-    return tier;
-  }
-
-  function getNextTier() {
-    for (const t of CRYSTAL_TIERS) {
-      if (state.totalEarned < t.min) return t;
-    }
-    return null;
+    return CRYSTAL_TIERS[getCurrentTierIndex()];
   }
 
   function getPrestigeGain() {
-    if (state.totalEarned < 250000) return 0;
-    return Math.floor(Math.pow(state.totalEarned / 250000, 0.5) * 3);
+    return Math.max(0, Math.floor(Math.sqrt(state.totalEarned / 100000)));
   }
-
-  /* ========================
-     UI HELPERS
-     ======================== */
-  function showToast(title, subtitle, color = '#79e2ff') {
-    const container = document.getElementById('toast-container');
-    const el = document.createElement('div');
-    el.className = 'pixel-panel px-3 py-2 text-center toast-enter';
-    el.style.borderColor = color;
-    el.innerHTML = `<div class="text-[9px]" style="color:${color}">${title}</div><div class="text-[7px] text-slate-200 mt-1">${subtitle}</div>`;
-    container.appendChild(el);
-    setTimeout(() => {
-      el.style.transition = 'opacity 0.3s';
-      el.style.opacity = '0';
-      setTimeout(() => el.remove(), 300);
-    }, 2800);
-  }
-
-  function showStoryModal(ch) {
-    document.getElementById('story-modal-title').textContent = ch.title;
-    document.getElementById('story-modal-text').textContent = ch.text;
-    const modal = document.getElementById('story-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
-
-  document.getElementById('story-modal-close').addEventListener('click', () => {
-    const modal = document.getElementById('story-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  });
 
   function checkAchievementsAndStory() {
-    for (const a of ACHIEVEMENTS) {
+    ACHIEVEMENTS.forEach(a => {
       if (!state.achievements[a.id] && a.check(state)) {
         state.achievements[a.id] = true;
         sfx.achieve();
         showToast('ЦЕЛЬ ВЫПОЛНЕНА!', `${a.name} (${a.reward})`, '#4ade80');
       }
-    }
-    for (const ch of STORY_CHAPTERS) {
+    });
+    STORY_CHAPTERS.forEach(ch => {
       if (!state.storySeen[ch.id] && state.totalEarned >= ch.req) {
         state.storySeen[ch.id] = true;
-        if (ch.id !== 'ch1' || state.totalClicks >= 1) {
-          showStoryModal(ch);
+        const modal = document.getElementById('story-modal');
+        if (modal && state.totalClicks > 0) {
+          document.getElementById('story-modal-title').textContent = ch.title;
+          document.getElementById('story-modal-text').textContent = ch.text;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
         }
       }
-    }
+    });
   }
 
-  let currentTab = 'pickaxes';
-  function renderTab() {
-    const box = document.getElementById('tab-content');
-    box.innerHTML = '';
+  function updateHUD() {
+    const elCrystals = document.getElementById('hud-crystals');
+    if (elCrystals) elCrystals.textContent = fmt(state.crystals);
+    const elCoins = document.getElementById('hud-coins');
+    if (elCoins) elCoins.textContent = fmt(state.coins || 0);
+    const elCps = document.getElementById('hud-cps');
+    if (elCps) elCps.textContent = fmt(getCPS());
+    const elCpc = document.getElementById('hud-cpc');
+    if (elCpc) elCpc.textContent = fmt(getCPC());
 
-    if (currentTab === 'pickaxes') {
-      PICKAXE_UPGRADES.forEach(item => {
-        const owned = state.pickaxes[item.id] || 0;
-        const cost = getUpgradeCost(item, owned);
-        const can = state.crystals >= cost;
-        const card = document.createElement('button');
-        card.dataset.cost = cost;
-        card.dataset.kind = 'pickaxe';
-        card.className = `pixel-btn upgrade-card w-full p-2.5 flex items-center justify-between text-left ${can ? 'border-cyan-400/70' : ''}`;
-        card.disabled = !can;
-        card.innerHTML = `
-          <div>
-            <div class="text-[9px] text-white">${item.name} <span class="text-cyan-300">x${owned}</span></div>
-            <div class="text-[7px] text-slate-400 mt-1">${item.desc}</div>
+    const rWrap = document.getElementById('hud-runes-wrap');
+    if (rWrap) {
+      if ((state.runes || 0) > 0) {
+        rWrap.classList.remove('hidden');
+        document.getElementById('hud-runes').textContent = fmt(state.runes);
+      } else {
+        rWrap.classList.add('hidden');
+      }
+    }
+
+    const tIdx = getCurrentTierIndex();
+    const curTier = CRYSTAL_TIERS[tIdx];
+    const nextTier = CRYSTAL_TIERS[tIdx + 1];
+    const elTier = document.getElementById('hud-tier');
+    if (elTier) {
+      elTier.textContent = curTier.name;
+      elTier.style.color = curTier.main;
+    }
+
+    const tpLabel = document.getElementById('tier-progress-label');
+    const tpPct = document.getElementById('tier-progress-pct');
+    const tpFill = document.getElementById('tier-progress-fill');
+    if (tpLabel && tpPct && tpFill) {
+      if (nextTier) {
+        const pct = Math.max(0, Math.min(100, ((state.totalEarned - curTier.min) / (nextTier.min - curTier.min)) * 100));
+        tpLabel.textContent = `${curTier.name} → ${nextTier.name}`;
+        tpPct.textContent = `${Math.floor(pct)}%`;
+        tpFill.style.width = `${pct}%`;
+      } else {
+        tpLabel.textContent = `${curTier.name} (МАКС)`;
+        tpPct.textContent = '100%';
+        tpFill.style.width = '100%';
+      }
+    }
+
+    const fLabel = document.getElementById('fever-label');
+    const fPct = document.getElementById('fever-pct');
+    const fFill = document.getElementById('fever-fill');
+    if (fLabel && fPct && fFill) {
+      fLabel.textContent = feverActive ? `${tr('fever')} x${state.lab['fever_boost'] ? 3 : 2}!` : tr('fever');
+      fPct.textContent = `${Math.floor(fever)}%`;
+      fFill.style.width = `${Math.max(0, Math.min(100, fever))}%`;
+    }
+
+    const pg = document.getElementById('prestige-gain');
+    if (pg) pg.textContent = getPrestigeGain();
+
+    updateAffordability();
+  }
+
+  function updateAffordability() {
+    document.querySelectorAll('[data-cost-crystals]').forEach(btn => {
+      const cost = Number(btn.dataset.costCrystals);
+      btn.disabled = state.crystals < cost;
+    });
+    document.querySelectorAll('[data-cost-coins]').forEach(btn => {
+      const cost = Number(btn.dataset.costCoins);
+      btn.disabled = (state.coins || 0) < cost;
+    });
+  }
+
+  function renderTab() {
+    const container = document.getElementById('tab-content');
+    if (!container) return;
+    container.innerHTML = '';
+
+    if (activeTab === 'pickaxes') {
+      PICKAXE_UPGRADES.forEach(p => {
+        const cnt = state.pickaxes[p.id] || 0;
+        const cost = getCost(p, cnt);
+        const row = document.createElement('div');
+        row.className = 'pixel-panel p-2.5 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-[8px] sm:text-[9px] text-white">${p.name} <span class="text-cyan-300">x${cnt}</span></div>
+            <div class="text-[7px] text-slate-400 mt-1">${p.desc}</div>
           </div>
-          <div class="text-right shrink-0 ml-2">
-            <div class="cost-label text-[8px] ${can ? 'text-amber-300' : 'text-rose-400'}">${fmt(cost)} 💎</div>
-          </div>
+          <button data-cost-crystals="${cost}" class="pixel-btn px-2.5 py-2 text-[7px] text-amber-300 shrink-0">${fmt(cost)} 💎</button>
         `;
-        card.addEventListener('click', () => {
+        row.querySelector('button').addEventListener('click', () => {
           if (state.crystals < cost) return;
           state.crystals -= cost;
-          state.pickaxes[item.id] = owned + 1;
+          state.pickaxes[p.id] = cnt + 1;
           sfx.buy();
           updateHUD();
           renderTab();
         });
-        box.appendChild(card);
+        container.appendChild(row);
       });
-    } else if (currentTab === 'mine') {
-      MINE_BUILDINGS.forEach(item => {
-        const owned = state.buildings[item.id] || 0;
-        const cost = getUpgradeCost(item, owned);
-        const can = state.crystals >= cost;
-        const card = document.createElement('button');
-        card.dataset.cost = cost;
-        card.dataset.kind = 'mine';
-        card.className = `pixel-btn upgrade-card w-full p-2.5 flex items-center justify-between text-left ${can ? 'border-emerald-400/70' : ''}`;
-        card.disabled = !can;
-        card.innerHTML = `
-          <div>
-            <div class="text-[9px] text-white">${item.name} <span class="text-emerald-300">x${owned}</span></div>
-            <div class="text-[7px] text-slate-400 mt-1">${item.desc}</div>
+    } else if (activeTab === 'mine') {
+      MINE_BUILDINGS.forEach(b => {
+        const cnt = state.buildings[b.id] || 0;
+        const cost = getCost(b, cnt);
+        const row = document.createElement('div');
+        row.className = 'pixel-panel p-2.5 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-[8px] sm:text-[9px] text-white">${b.name} <span class="text-emerald-300">x${cnt}</span></div>
+            <div class="text-[7px] text-slate-400 mt-1">${b.desc}</div>
           </div>
-          <div class="text-right shrink-0 ml-2">
-            <div class="cost-label text-[8px] ${can ? 'text-amber-300' : 'text-rose-400'}">${fmt(cost)} 💎</div>
-          </div>
+          <button data-cost-crystals="${cost}" class="pixel-btn px-2.5 py-2 text-[7px] text-amber-300 shrink-0">${fmt(cost)} 💎</button>
         `;
-        card.addEventListener('click', () => {
+        row.querySelector('button').addEventListener('click', () => {
           if (state.crystals < cost) return;
           state.crystals -= cost;
-          state.buildings[item.id] = owned + 1;
+          state.buildings[b.id] = cnt + 1;
           sfx.buy();
           updateHUD();
           renderTab();
         });
-        box.appendChild(card);
+        container.appendChild(row);
       });
-    } else if (currentTab === 'lab') {
-      LAB_TECHS.forEach(tech => {
-        const bought = !!state.lab[tech.id];
-        const can = !bought && state.crystals >= tech.cost;
-        const card = document.createElement('button');
-        card.dataset.cost = tech.cost;
-        card.dataset.kind = 'lab';
-        card.dataset.bought = bought ? '1' : '0';
-        card.className = `pixel-btn upgrade-card w-full p-2.5 flex items-center justify-between text-left ${bought ? 'border-emerald-500 bg-emerald-950/40' : can ? 'border-purple-400' : ''}`;
-        card.disabled = bought || !can;
-        card.innerHTML = `
-          <div>
-            <div class="text-[9px] ${bought ? 'text-emerald-300' : 'text-white'}">${tech.name}</div>
-            <div class="text-[7px] text-slate-300 mt-1">${tech.desc}</div>
+    } else if (activeTab === 'lab') {
+      LAB_TECHS.forEach(t => {
+        const bought = !!state.lab[t.id];
+        const row = document.createElement('div');
+        row.className = 'pixel-panel p-2.5 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-[8px] sm:text-[9px] ${bought ? 'text-emerald-300' : 'text-white'}">${t.name}</div>
+            <div class="text-[7px] text-slate-400 mt-1">${t.desc}</div>
           </div>
-          <div class="text-right shrink-0 ml-2">
-            <div class="cost-label text-[8px] ${bought ? 'text-emerald-400' : can ? 'text-amber-300' : 'text-rose-400'}">
-              ${bought ? 'ИЗУЧЕНО' : fmt(tech.cost) + ' 💎'}
-            </div>
-          </div>
+          ${bought
+            ? `<span class="text-[7px] text-emerald-300 px-2">${tr('bought')}</span>`
+            : `<button data-cost-crystals="${t.cost}" class="pixel-btn px-2.5 py-2 text-[7px] text-cyan-300 shrink-0">${fmt(t.cost)} 💎</button>`}
         `;
-        card.addEventListener('click', () => {
-          if (bought || state.crystals < tech.cost) return;
-          state.crystals -= tech.cost;
-          state.lab[tech.id] = true;
-          sfx.achieve();
-          updateHUD();
-          renderTab();
-        });
-        box.appendChild(card);
+        if (!bought) {
+          row.querySelector('button').addEventListener('click', () => {
+            if (state.crystals < t.cost) return;
+            state.crystals -= t.cost;
+            state.lab[t.id] = true;
+            sfx.buy();
+            updateHUD();
+            renderTab();
+          });
+        }
+        container.appendChild(row);
       });
-    } else if (currentTab === 'skins') {
-      // Exchange block: crystals -> coins
-      const exchangeCost = 2500;
-      const exCard = document.createElement('div');
-      exCard.className = 'pixel-panel p-2.5 flex items-center justify-between border-amber-400/70 mb-1';
-      exCard.innerHTML = `
+    } else if (activeTab === 'skins') {
+      const exchCost = Math.max(500, Math.floor((getCPC() * 50 + getCPS() * 20) * 2));
+      const exch = document.createElement('div');
+      exch.className = 'pixel-panel p-2.5 flex items-center justify-between gap-2 border-amber-500/60';
+      exch.innerHTML = `
         <div>
-          <div class="text-[8px] text-amber-300">ОБМЕННИК МОНЕТОК</div>
-          <div class="text-[7px] text-slate-300 mt-1">${fmt(exchangeCost)} 💎 → 10 🪙</div>
+          <div class="text-[8px] text-amber-300">${tr('exchange')}</div>
+          <div class="text-[7px] text-slate-300 mt-1">${fmt(exchCost)} 💎 → +5 🪙</div>
         </div>
-        <button id="btn-exchange-coins" class="pixel-btn px-2.5 py-2 text-[7px] text-amber-300" ${state.crystals < exchangeCost ? 'disabled' : ''}>ОБМЕНЯТЬ</button>
+        <button data-cost-crystals="${exchCost}" class="pixel-btn px-2.5 py-2 text-[7px] text-amber-300">${tr('exchangeBtn')}</button>
       `;
-      box.appendChild(exCard);
-      exCard.querySelector('#btn-exchange-coins').addEventListener('click', () => {
-        if (state.crystals < exchangeCost) return;
-        state.crystals -= exchangeCost;
-        state.coins = (state.coins || 0) + 10;
-        state.totalCoins = (state.totalCoins || 0) + 10;
+      exch.querySelector('button').addEventListener('click', () => {
+        if (state.crystals < exchCost) return;
+        state.crystals -= exchCost;
+        state.coins = (state.coins || 0) + 5;
+        state.totalCoins = (state.totalCoins || 0) + 5;
         sfx.coin();
-        showToast('ОБМЕН УСПЕШЕН', '+10 🪙 монеток', '#facc15');
         updateHUD();
         renderTab();
       });
+      container.appendChild(exch);
 
-      const addSection = (title) => {
+      const addSection = (title, items, ownedKey, activeKey) => {
         const h = document.createElement('div');
-        h.className = 'text-[8px] text-cyan-200 mt-2 mb-0.5 px-0.5';
+        h.className = 'text-[8px] text-cyan-300 mt-2 mb-1';
         h.textContent = title;
-        box.appendChild(h);
+        container.appendChild(h);
+        items.forEach(item => {
+          const owned = !!(state[ownedKey] && state[ownedKey][item.id]);
+          const active = state[activeKey] === item.id;
+          const row = document.createElement('div');
+          row.className = `pixel-panel p-2 flex items-center justify-between gap-2 ${active ? 'border-cyan-400' : ''}`;
+          row.innerHTML = `
+            <div>
+              <div class="text-[8px] text-white">${item.name}</div>
+              ${item.desc ? `<div class="text-[7px] text-slate-400 mt-1">${item.desc}</div>` : ''}
+            </div>
+            ${owned
+              ? `<button class="pixel-btn px-2 py-1.5 text-[7px] ${active ? 'text-cyan-300 border-cyan-400' : 'text-emerald-300'}">${active ? tr('equipped') : tr('equip')}</button>`
+              : `<button data-cost-coins="${item.cost}" class="pixel-btn px-2 py-1.5 text-[7px] text-amber-300">${item.cost} 🪙</button>`}
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            if (owned) {
+              state[activeKey] = item.id;
+              sfx.buy();
+              renderTab();
+            } else if ((state.coins || 0) >= item.cost) {
+              state.coins -= item.cost;
+              state[ownedKey] = state[ownedKey] || {};
+              state[ownedKey][item.id] = true;
+              state[activeKey] = item.id;
+              sfx.coin();
+              updateHUD();
+              renderTab();
+            }
+          });
+          container.appendChild(row);
+        });
       };
 
-      addSection('СКИНЫ КРИСТАЛЛА');
-      CRYSTAL_SKINS.forEach(s => {
-        const owned = !!(state.ownedCrystalSkins && state.ownedCrystalSkins[s.id]);
-        const active = state.activeCrystalSkin === s.id;
-        const can = !owned && (state.coins || 0) >= s.cost;
-        const el = document.createElement('button');
-        el.className = `pixel-btn w-full p-2 flex items-center justify-between text-left ${active ? 'border-emerald-400 bg-emerald-950/40' : ''}`;
-        el.disabled = !owned && !can;
-        el.innerHTML = `
-          <div>
-            <div class="text-[8px] ${active ? 'text-emerald-300' : 'text-white'}">${s.name}</div>
-            <div class="text-[7px] text-slate-400 mt-1">${s.desc}</div>
-          </div>
-          <div class="text-[7px] shrink-0 ml-2 ${active ? 'text-emerald-300' : owned ? 'text-cyan-300' : can ? 'text-amber-300' : 'text-rose-400'}">
-            ${active ? 'НАДЕТО' : owned ? 'НАДЕТЬ' : s.cost + ' 🪙'}
-          </div>
-        `;
-        el.addEventListener('click', () => {
-          if (owned) {
-            state.activeCrystalSkin = s.id;
-            sfx.buy();
-          } else if ((state.coins || 0) >= s.cost) {
-            state.coins -= s.cost;
-            state.ownedCrystalSkins = state.ownedCrystalSkins || {};
-            state.ownedCrystalSkins[s.id] = true;
-            state.activeCrystalSkin = s.id;
-            sfx.achieve();
-            showToast('НОВЫЙ СКИН!', s.name, '#facc15');
-          }
-          checkAchievementsAndStory();
-          updateHUD();
-          renderTab();
-        });
-        box.appendChild(el);
-      });
-
-      addSection('СКИНЫ КИРКИ');
-      PICKAXE_SKINS.forEach(s => {
-        const owned = !!(state.ownedPickaxeSkins && state.ownedPickaxeSkins[s.id]);
-        const active = state.activePickaxeSkin === s.id;
-        const can = !owned && (state.coins || 0) >= s.cost;
-        const el = document.createElement('button');
-        el.className = `pixel-btn w-full p-2 flex items-center justify-between text-left ${active ? 'border-emerald-400 bg-emerald-950/40' : ''}`;
-        el.disabled = !owned && !can;
-        el.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 inline-block border border-white/40" style="background:${s.head}"></span>
-            <div class="text-[8px] ${active ? 'text-emerald-300' : 'text-white'}">${s.name}</div>
-          </div>
-          <div class="text-[7px] shrink-0 ml-2 ${active ? 'text-emerald-300' : owned ? 'text-cyan-300' : can ? 'text-amber-300' : 'text-rose-400'}">
-            ${active ? 'НАДЕТО' : owned ? 'НАДЕТЬ' : s.cost + ' 🪙'}
-          </div>
-        `;
-        el.addEventListener('click', () => {
-          if (owned) {
-            state.activePickaxeSkin = s.id;
-            sfx.buy();
-          } else if ((state.coins || 0) >= s.cost) {
-            state.coins -= s.cost;
-            state.ownedPickaxeSkins = state.ownedPickaxeSkins || {};
-            state.ownedPickaxeSkins[s.id] = true;
-            state.activePickaxeSkin = s.id;
-            sfx.achieve();
-            showToast('НОВАЯ КИРКА!', s.name, '#facc15');
-          }
-          checkAchievementsAndStory();
-          updateHUD();
-          renderTab();
-        });
-        box.appendChild(el);
-      });
-
-      addSection('ТЕМЫ ПЕЩЕРЫ');
-      CAVE_THEMES.forEach(s => {
-        const owned = !!(state.ownedThemes && state.ownedThemes[s.id]);
-        const active = state.activeTheme === s.id;
-        const can = !owned && (state.coins || 0) >= s.cost;
-        const el = document.createElement('button');
-        el.className = `pixel-btn w-full p-2 flex items-center justify-between text-left ${active ? 'border-emerald-400 bg-emerald-950/40' : ''}`;
-        el.disabled = !owned && !can;
-        el.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 inline-block border border-white/40" style="background:${s.floorTop}"></span>
-            <div class="text-[8px] ${active ? 'text-emerald-300' : 'text-white'}">${s.name}</div>
-          </div>
-          <div class="text-[7px] shrink-0 ml-2 ${active ? 'text-emerald-300' : owned ? 'text-cyan-300' : can ? 'text-amber-300' : 'text-rose-400'}">
-            ${active ? 'ВЫБРАНО' : owned ? 'ВЫБРАТЬ' : s.cost + ' 🪙'}
-          </div>
-        `;
-        el.addEventListener('click', () => {
-          if (owned) {
-            state.activeTheme = s.id;
-            sfx.buy();
-          } else if ((state.coins || 0) >= s.cost) {
-            state.coins -= s.cost;
-            state.ownedThemes = state.ownedThemes || {};
-            state.ownedThemes[s.id] = true;
-            state.activeTheme = s.id;
-            sfx.achieve();
-            showToast('НОВАЯ ТЕМА!', s.name, '#facc15');
-          }
-          checkAchievementsAndStory();
-          updateHUD();
-          renderTab();
-        });
-        box.appendChild(el);
-      });
-    } else if (currentTab === 'story') {
+      addSection(tr('secCrystal'), CRYSTAL_SKINS, 'ownedCrystalSkins', 'activeCrystalSkin');
+      addSection(tr('secPickaxe'), PICKAXE_SKINS, 'ownedPickaxeSkins', 'activePickaxeSkin');
+      addSection(tr('secTheme'), CAVE_THEMES, 'ownedThemes', 'activeTheme');
+    } else if (activeTab === 'story') {
       STORY_CHAPTERS.forEach(ch => {
-        const unlocked = !!state.storySeen[ch.id] || state.totalEarned >= ch.req;
-        const el = document.createElement('div');
-        el.className = `pixel-panel p-3 ${unlocked ? 'border-amber-400/70' : 'opacity-50'}`;
-        el.innerHTML = `
-          <div class="text-[9px] ${unlocked ? 'text-amber-300' : 'text-slate-400'}">${unlocked ? ch.title : '🔒 ' + ch.title}</div>
-          <p class="text-[8px] leading-4 text-slate-200 mt-2">
-            ${unlocked ? ch.text : 'Добудь ' + fmt(ch.req) + ' 💎, чтобы открыть эту главу.'}
-          </p>
+        const unlocked = state.totalEarned >= ch.req;
+        const card = document.createElement('div');
+        card.className = `pixel-panel p-3 ${unlocked ? 'border-amber-400/70' : 'opacity-50'}`;
+        card.innerHTML = `
+          <div class="text-[8px] ${unlocked ? 'text-amber-300' : 'text-slate-400'}">${ch.title}</div>
+          <div class="text-[7px] leading-4 text-slate-200 mt-1.5">${unlocked ? ch.text : `🔒 ${fmt(ch.req)} 💎`}</div>
         `;
-        box.appendChild(el);
+        container.appendChild(card);
       });
-    } else if (currentTab === 'goals') {
+    } else if (activeTab === 'goals') {
       ACHIEVEMENTS.forEach(a => {
         const done = !!state.achievements[a.id];
-        const el = document.createElement('div');
-        el.className = `pixel-panel p-2.5 flex items-center justify-between ${done ? 'border-emerald-400/80 bg-emerald-950/30' : ''}`;
-        el.innerHTML = `
+        const card = document.createElement('div');
+        card.className = `pixel-panel p-2.5 flex items-center justify-between gap-2 ${done ? 'border-emerald-400/80' : ''}`;
+        card.innerHTML = `
           <div>
-            <div class="text-[9px] ${done ? 'text-emerald-300' : 'text-slate-200'}">${done ? '✅ ' : '⬜ '}${a.name}</div>
+            <div class="text-[8px] ${done ? 'text-emerald-300' : 'text-white'}">${done ? '✓ ' : ''}${a.name}</div>
             <div class="text-[7px] text-slate-400 mt-1">${a.desc}</div>
           </div>
-          <div class="text-[8px] text-amber-300 shrink-0 ml-2">${a.reward}</div>
+          <div class="text-[7px] text-amber-300 shrink-0">${a.reward}</div>
         `;
-        box.appendChild(el);
+        container.appendChild(card);
       });
     }
+
+    updateAffordability();
   }
 
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
-      btn.classList.add('tab-active');
-      currentTab = btn.dataset.tab;
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('tab-active', b === btn));
+      sfx.click();
       renderTab();
     });
   });
@@ -886,14 +1097,20 @@
     saveState();
   });
 
+  document.getElementById('story-modal-close').addEventListener('click', () => {
+    const m = document.getElementById('story-modal');
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  });
+
   document.getElementById('btn-prestige').addEventListener('click', () => {
     const gain = getPrestigeGain();
     if (gain <= 0) {
-      showToast('МАЛО ОСКОЛКОВ', 'Нужно 250K 💎 за забег', '#fb7185');
+      showToast('МАЛО КРИСТАЛЛОВ', 'Нужно 100K 💎 всего', '#fb7185');
       return;
     }
-    state.runes += gain;
-    state.prestiges++;
+    state.runes = (state.runes || 0) + gain;
+    state.prestiges = (state.prestiges || 0) + 1;
     state.crystals = 0;
     state.totalEarned = 0;
     state.pickaxes = {};
@@ -902,143 +1119,35 @@
     fever = 0;
     feverActive = false;
     sfx.fever();
-    showToast('ПЕРЕРОЖДЕНИЕ!', `Получено +${gain} 🔮 Рун`, '#c084fc');
-    checkAchievementsAndStory();
+    showToast('ПЕРЕРОЖДЕНИЕ!', `+${gain} 🔮 Древних Рун`, '#c084fc');
+    saveState();
     updateHUD();
     renderTab();
-    saveState();
   });
 
+  let resetArmed = false;
   document.getElementById('btn-reset').addEventListener('click', () => {
-    if (window.btnResetArm) {
-      localStorage.removeItem(SAVE_KEY);
-      state = defaultState();
-      fever = 0;
-      feverActive = false;
-      window.btnResetArm = false;
-      document.getElementById('btn-reset').textContent = 'СБРОС';
-      showToast('ПРОГРЕСС СБРОШЕН', 'Начинаем заново!', '#fb7185');
-      updateHUD();
-      renderTab();
-    } else {
-      window.btnResetArm = true;
-      document.getElementById('btn-reset').textContent = 'ТОЧНО?';
+    const btn = document.getElementById('btn-reset');
+    if (!resetArmed) {
+      resetArmed = true;
+      btn.textContent = tr('sure');
       setTimeout(() => {
-        window.btnResetArm = false;
-        document.getElementById('btn-reset').textContent = 'СБРОС';
+        resetArmed = false;
+        btn.textContent = tr('reset');
       }, 3000);
+      return;
     }
+    localStorage.removeItem(SAVE_KEY);
+    state = defaultState();
+    fever = 0;
+    feverActive = false;
+    resetArmed = false;
+    applyLanguage();
+    showToast('СБРОС ВЫПОЛНЕН', '', '#fb7185');
   });
-
-  function updateHUD() {
-    document.getElementById('hud-crystals').textContent = fmt(state.crystals);
-    const coinsEl = document.getElementById('hud-coins');
-    if (coinsEl) coinsEl.textContent = fmt(state.coins || 0);
-    document.getElementById('hud-cps').textContent = fmt(getCPS());
-    document.getElementById('hud-cpc').textContent = fmt(getCPC());
-    document.getElementById('hud-tier').textContent = getCurrentTier().name;
-    document.getElementById('prestige-gain').textContent = getPrestigeGain();
-    document.getElementById('btn-sound').textContent = sfx.enabled ? '🔊' : '🔇';
-
-    // Update Tier Progress Bar
-    const curTier = getCurrentTier();
-    const nextTier = getNextTier();
-    const tpLabel = document.getElementById('tier-progress-label');
-    const tpPct = document.getElementById('tier-progress-pct');
-    const tpFill = document.getElementById('tier-progress-fill');
-    if (tpLabel && tpPct && tpFill) {
-      if (nextTier) {
-        const span = Math.max(1, nextTier.min - curTier.min);
-        const pct = Math.max(0, Math.min(100, ((state.totalEarned - curTier.min) / span) * 100));
-        tpLabel.textContent = `${curTier.name} → ${nextTier.name}`;
-        tpPct.textContent = `${Math.floor(pct)}%`;
-        tpFill.style.width = `${pct}%`;
-      } else {
-        tpLabel.textContent = `${curTier.name} (МАКС.)`;
-        tpPct.textContent = '100%';
-        tpFill.style.width = '100%';
-      }
-    }
-
-    const rw = document.getElementById('hud-runes-wrap');
-    if (state.runes > 0) {
-      rw.classList.remove('hidden');
-      document.getElementById('hud-runes').textContent = state.runes;
-    } else {
-      rw.classList.add('hidden');
-    }
-
-    document.getElementById('fever-fill').style.width = `${Math.max(0, Math.min(100, fever))}%`;
-    document.getElementById('fever-pct').textContent = `${Math.floor(fever)}%`;
-    document.getElementById('fever-label').textContent = feverActive
-      ? (state.lab['fever_boost'] ? 'ЛИХОРАДКА x3!' : 'ЛИХОРАДКА x2!')
-      : 'ЛИХОРАДКА';
-
-    updateAffordability();
-  }
-
-  function updateAffordability() {
-    const cards = document.querySelectorAll('.upgrade-card');
-    cards.forEach(card => {
-      if (card.dataset.bought === '1') return;
-      const cost = Number(card.dataset.cost);
-      const can = state.crystals >= cost;
-      card.disabled = !can;
-
-      const label = card.querySelector('.cost-label');
-      if (label) {
-        label.classList.toggle('text-amber-300', can);
-        label.classList.toggle('text-rose-400', !can);
-      }
-
-      const kind = card.dataset.kind;
-      if (kind === 'pickaxe') {
-        card.classList.toggle('border-cyan-400/70', can);
-      } else if (kind === 'mine') {
-        card.classList.toggle('border-emerald-400/70', can);
-      } else if (kind === 'lab') {
-        card.classList.toggle('border-purple-400', can);
-      }
-    });
-  }
-
-  /* ========================
-     PIXEL CANVAS & RENDERER
-     ======================== */
-  const canvas = document.getElementById('game-canvas');
-  const ctx = canvas.getContext('2d');
-  let W = 320, H = 240;
-
-  function resizeCanvas() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const scale = 3; // True crisp pixel-art scale
-    W = Math.max(180, Math.floor(rect.width / scale));
-    H = Math.max(150, Math.floor(rect.height / scale));
-    canvas.width = W;
-    canvas.height = H;
-    ctx.imageSmoothingEnabled = false;
-  }
-  window.addEventListener('resize', resizeCanvas);
-
-  let animTime = 0;
-  let squash = 0;
-  let hitFlash = 0;
-  let shake = 0;
-  let pickaxeSwing = 0;
-
-  const particles = [];
-  const floatTexts = [];
-  const dust = Array.from({ length: 24 }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    sp: 0.015 + Math.random() * 0.025,
-    ph: Math.random() * Math.PI * 2
-  }));
-
-  let goldenCrystal = null;
-  let goldenTimer = 18;
 
   function spawnParticles(cx, cy, count, color, isGold = false) {
+    if (state.fx === false) return;
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI * 2;
       const spd = 25 + Math.random() * 65;
@@ -1055,6 +1164,7 @@
   }
 
   function spawnFloatText(x, y, text, color, scale = 1) {
+    if (state.fx === false) return;
     floatTexts.push({ x, y, text, color, life: 0.85, scale });
   }
 
@@ -1475,8 +1585,7 @@
   window.addEventListener('load', () => {
     loadState();
     resizeCanvas();
-    updateHUD();
-    renderTab();
+    applyLanguage();
     requestAnimationFrame(loop);
   });
 })();
