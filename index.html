@@ -1,0 +1,305 @@
+[19.12.2026 12:25] -: <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sviatti-clicker</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #12121e;
+      color: #f8f8f2;
+      font-family: "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin: 10px 0 6px;
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: #ffdd57;
+      text-shadow: 3px 3px 0 #7a1c1c;
+    }
+    .records {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .badge {
+      background: #1f1f33;
+      border: 3px solid #3c3c63;
+      padding: 6px 12px;
+      box-shadow: 3px 3px 0 #090910;
+    }
+    .score {
+      font-size: 46px;
+      font-weight: bold;
+      color: #50fa7b;
+      text-shadow: 3px 3px 0 #0b3d1e;
+      margin: 8px 0;
+    }
+    .sub {
+      font-size: 14px;
+      color: #a6accd;
+      margin-bottom: 16px;
+    }
+    .fever-bar-wrap {
+      width: 260px;
+      height: 16px;
+      background: #23233a;
+      border: 3px solid #585b70;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .fever-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9f43, #ff3838);
+      transition: width 0.08s linear;
+    }
+    .btn-area {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0 24px;
+    }
+    #clickBtn {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 6px solid #7a0e0e;
+      background: radial-gradient(circle at 35% 30%, #ff6b6b, #d91e18 65%, #96100c);
+      color: #fff;
+      font-family: "Courier New", monospace;
+      font-size: 20px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 0 #5c0909, 0 16px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.05s, box-shadow 0.05s;
+      text-shadow: 2px 2px 0 #5c0909;
+    }
+    #clickBtn:active {
+      transform: translateY(7px) scale(0.96);
+      box-shadow: 0 3px 0 #5c0909, 0 6px 10px rgba(0, 0, 0, 0.5);
+    }
+    #clickBtn.fever {
+      border-color: #ffdd57;
+      box-shadow: 0 10px 0 #8a5a00, 0 0 30px rgba(255, 200, 50, 0.8);
+    }
+    .float {
+      position: fixed;
+      pointer-events: none;
+      font-weight: bold;
+      font-size: 20px;
+      color: #ffdd57;
+      text-shadow: 2px 2px 0 #000;
+      animation: flyUp 0.7s ease-out forwards;
+    }
+    @keyframes flyUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -65px) scale(1.3); }
+    }
+    .shop {
+      width: 100%;
+      max-width: 480px;
+      display: grid;
+      gap: 10px;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1f1f33;
+      border: 3px solid #3c3c63;
+      padding: 10px 14px;
+      box-shadow: 4px 4px 0 #090910;
+      text-align: left;
+    }
+    .item button {
+      background: #4caf50;
+      color: #0b1f0d;
+      border: 3px solid #1b5e20;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .item button:disabled {
+      background: #44475a;
+      border-color: #282a36;
+      color: #888;
+      cursor: not-allowed;
+    }
+    .reset {
+      margin-top: 24px;
+      background: transparent;
+      border: 2px solid #555;
+      color: #aaa;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-family: "Courier New", monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>SVIATTI-CLICKER</h1>
+  <div class="records">
+    <div class="badge">Рекорд: <span id="best">0</span></div>
+    <div class="badge">Кликов: <span id="clicks">0</span></div>
+    <div class="badge">Комбо: <span id="combo">x1</span></div>
+  </div>
+[19.12.2026 12:25] -: <div class="score" id="score">0</div>
+  <div class="sub">
+    За клик: +<span id="cpc">1</span> | В сек: +<span id="cps">0</span>
+  </div>
+
+  <div class="fever-bar-wrap">
+    <div class="fever-bar" id="feverBar"></div>
+  </div>
+
+  <div class="btn-area">
+    <button id="clickBtn">НАЖМИ<br>МЕНЯ</button>
+  </div>
+
+  <div class="shop" id="shop"></div>
+  <button class="reset" id="resetBtn">Сбросить прогресс</button>
+
+  <script>
+    const defaultState = {
+      score: 0,
+      best: 0,
+      clicks: 0,
+      cpc: 1,
+      cps: 0,
+      upgrades: [
+        { id: "c1", name: "Железный палец", desc: "+1 к клику", type: "cpc", val: 1, cost: 15, lvl: 0 },
+        { id: "c2", name: "Турбо-мышь", desc: "+5 к клику", type: "cpc", val: 5, cost: 120, lvl: 0 },
+        { id: "a1", name: "Авто-кликер", desc: "+1 в сек", type: "cps", val: 1, cost: 50, lvl: 0 },
+        { id: "a2", name: "Мини-бот", desc: "+10 в сек", type: "cps", val: 10, cost: 400, lvl: 0 },
+        { id: "a3", name: "Кликер-ферма", desc: "+50 в сек", type: "cps", val: 50, cost: 2000, lvl: 0 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem("sviattiClicker")) || defaultState;
+    let fever = 0;
+    let isFever = false;
+    let audioCtx = null;
+
+    function playBeep(freq = 320, dur = 0.05) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function save() {
+      if (state.score > state.best) state.best = Math.floor(state.score);
+      localStorage.setItem("sviattiClicker", JSON.stringify(state));
+    }
+
+    function spawnFloat(x, y, text) {
+      const el = document.createElement("div");
+      el.className = "float";
+      el.textContent = text;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 700);
+    }
+
+    function render() {
+      document.getElementById("score").textContent = Math.floor(state.score);
+      document.getElementById("best").textContent = Math.floor(state.best);
+      document.getElementById("clicks").textContent = state.clicks;
+      document.getElementById("cpc").textContent = isFever ? state.cpc * 3 : state.cpc;
+      document.getElementById("cps").textContent = state.cps;
+      document.getElementById("combo").textContent = isFever ? "x3 FEVER!" : "x1";
+      document.getElementById("feverBar").style.width = Math.min(100, fever) + "%";
+      document.getElementById("clickBtn").classList.toggle("fever", isFever);
+
+      const shop = document.getElementById("shop");
+      shop.innerHTML = "";
+      state.upgrades.forEach(u => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div>
+            <strong>${u.name} (ур. ${u.lvl})</strong><br>
+            <small style="color:#a6accd">${u.desc}</small>
+          </div>
+          <button ${state.score < u.cost ? "disabled" : ""}>${u.cost}</button>
+        `;
+        div.querySelector("button").onclick = () => {
+          if (state.score < u.cost) return;
+          state.score -= u.cost;
+          u.lvl++;
+          if (u.type === "cpc") state.cpc += u.val;
+          if (u.type === "cps") state.cps += u.val;
+          u.cost = Math.ceil(u.cost * 1.55);
+          playBeep(520, 0.08);
+          save();
+          render();
+        };
+        shop.appendChild(div);
+      });
+    }
+
+    document.getElementById("clickBtn").addEventListener("click", (e) => {
+      const mult = isFever ? 3 : 1;
+      const gain = state.cpc * mult;
+      state.score += gain;
+      state.clicks++;
+[19.12.2026 12:25] -: if (!isFever) {
+        fever = Math.min(100, fever + 8);
+        if (fever >= 100) isFever = true;
+      }
+      playBeep(isFever ? 640 : 280 + Math.random() * 60, 0.05);
+      spawnFloat(e.clientX, e.clientY, "+" + gain);
+      save();
+      render();
+    });
+
+    setInterval(() => {
+      if (state.cps > 0) state.score += state.cps / 10;
+      if (isFever) {
+        fever -= 2.2;
+        if (fever <= 0) { fever = 0; isFever = false; }
+      } else if (fever > 0) {
+        fever = Math.max(0, fever - 0.8);
+      }
+      save();
+      render();
+    }, 100);
+
+    document.getElementById("resetBtn").onclick = () => {
+      if (!confirm("Сбросить весь прогресс?")) return;
+      localStorage.removeItem("sviattiClicker");
+      state = JSON.parse(JSON.stringify(defaultState));
+      fever = 0;
+      isFever = false;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
