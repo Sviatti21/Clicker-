@@ -102,9 +102,15 @@
     <!-- Top HUD -->
     <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 bg-[#121526]/90 border-b-2 border-[#2a3150]">
       <div class="flex flex-col">
-        <div class="flex items-center gap-2">
-          <span class="text-cyan-300 text-sm sm:text-lg" id="hud-crystals">0</span>
-          <span class="text-[8px] sm:text-[9px] text-cyan-200/80">💎</span>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-cyan-300 text-sm sm:text-lg" id="hud-crystals">0</span>
+            <span class="text-[8px] sm:text-[9px] text-cyan-200/80">💎</span>
+          </div>
+          <div class="flex items-center gap-1 px-2 py-0.5 bg-amber-950/70 border border-amber-500/60">
+            <span class="text-amber-300 text-[10px] sm:text-xs" id="hud-coins">0</span>
+            <span class="text-[9px]">🪙</span>
+          </div>
         </div>
         <div class="text-[8px] text-slate-400 mt-1">
           +<span id="hud-cps" class="text-emerald-300">0</span>/сек | <span id="hud-cpc" class="text-amber-300">1</span>/клик
@@ -153,12 +159,13 @@
   <!-- RIGHT: Upgrades & Tabs -->
   <div class="flex flex-col flex-1 h-[50vh] md:h-full bg-[#111424] overflow-hidden">
     <!-- Tabs -->
-    <div class="grid grid-cols-5 gap-1 p-1.5 bg-[#0d0f1a] border-b-2 border-[#2a3150] shrink-0">
-      <button data-tab="pickaxes" class="tab-btn tab-active pixel-btn py-2 text-[7px] sm:text-[8px] truncate">КИРКИ</button>
-      <button data-tab="mine" class="tab-btn pixel-btn py-2 text-[7px] sm:text-[8px] truncate">ШАХТА</button>
-      <button data-tab="lab" class="tab-btn pixel-btn py-2 text-[7px] sm:text-[8px] truncate">ЛАБА</button>
-      <button data-tab="story" class="tab-btn pixel-btn py-2 text-[7px] sm:text-[8px] truncate">СЮЖЕТ</button>
-      <button data-tab="goals" class="tab-btn pixel-btn py-2 text-[7px] sm:text-[8px] truncate">ЦЕЛИ</button>
+    <div class="grid grid-cols-6 gap-1 p-1.5 bg-[#0d0f1a] border-b-2 border-[#2a3150] shrink-0">
+      <button data-tab="pickaxes" class="tab-btn tab-active pixel-btn py-2 text-[6px] sm:text-[7.5px] truncate">КИРКИ</button>
+      <button data-tab="mine" class="tab-btn pixel-btn py-2 text-[6px] sm:text-[7.5px] truncate">ШАХТА</button>
+      <button data-tab="lab" class="tab-btn pixel-btn py-2 text-[6px] sm:text-[7.5px] truncate">ЛАБА</button>
+      <button data-tab="skins" class="tab-btn pixel-btn py-2 text-[6px] sm:text-[7.5px] truncate text-amber-200">СКИНЫ</button>
+      <button data-tab="story" class="tab-btn pixel-btn py-2 text-[6px] sm:text-[7.5px] truncate">СЮЖЕТ</button>
+      <button data-tab="goals" class="tab-btn pixel-btn py-2 text-[6px] sm:text-[7.5px] truncate">ЦЕЛИ</button>
     </div>
 
     <!-- Tab Content -->
@@ -250,6 +257,11 @@
         setTimeout(() => this.playSoftTone(n, n, 0.11, 0.07, 'sine'), i * 55);
       });
     }
+    coin() {
+      this.init();
+      this.playSoftTone(720, 960, 0.07, 0.055, 'sine');
+      setTimeout(() => this.playSoftTone(960, 1180, 0.08, 0.04, 'triangle'), 45);
+    }
     achieve() {
       this.init();
       [440, 554, 659].forEach((n, i) => {
@@ -262,6 +274,31 @@
   /* ========================
      GAME DATA & CONFIG
      ======================== */
+  const CRYSTAL_SKINS = [
+    { id: 'default', name: 'Классика', cost: 0, desc: 'Живой цвет текущей жилы', override: null },
+    { id: 'fire', name: 'Огненный Феникс', cost: 45, desc: '+5% к клику', bonusCpc: 0.05, palette: { main: '#f97316', dark: '#9a3412', light: '#fef08a', core: '#ef4444', glow: 'rgba(249,115,22,0.45)' } },
+    { id: 'ice', name: 'Ледяной Астрал', cost: 110, desc: '+8% к шахте', bonusCps: 0.08, palette: { main: '#38bdf8', dark: '#0369a1', light: '#f0f9ff', core: '#bae6fd', glow: 'rgba(56,189,248,0.45)' } },
+    { id: 'cyber', name: 'Неоновый Кибер', cost: 220, desc: '+10% ко всему', bonusAll: 0.10, palette: { main: '#ec4899', dark: '#6d28d9', light: '#67e8f9', core: '#f472b6', glow: 'rgba(236,72,153,0.45)' } },
+    { id: 'void', name: 'Звёздная Пустота', cost: 450, desc: '+15% ко всему', bonusAll: 0.15, palette: { main: '#818cf8', dark: '#1e1b4b', light: '#e0e7ff', core: '#c084fc', glow: 'rgba(129,140,248,0.45)' } },
+    { id: 'emperor', name: 'Золотой Император', cost: 900, desc: '+25% ко всему', bonusAll: 0.25, palette: { main: '#facc15', dark: '#854d0e', light: '#ffffff', core: '#fde047', glow: 'rgba(250,204,21,0.52)' } }
+  ];
+
+  const PICKAXE_SKINS = [
+    { id: 'iron', name: 'Стальная', cost: 0, handle: '#784c2a', head: '#cbd5e1', trim: '#94a3b8' },
+    { id: 'gold', name: 'Золотая', cost: 55, handle: '#5c3416', head: '#facc15', trim: '#fef08a' },
+    { id: 'ruby', name: 'Рубиновая', cost: 140, handle: '#3f1d2e', head: '#fb7185', trim: '#fecdd3' },
+    { id: 'plasma', name: 'Плазменная', cost: 320, handle: '#1e293b', head: '#22d3ee', trim: '#a5f3fc' },
+    { id: 'shadow', name: 'Теневая', cost: 650, handle: '#0f172a', head: '#a855f7', trim: '#e9d5ff' }
+  ];
+
+  const CAVE_THEMES = [
+    { id: 'cave', name: 'Классическая пещера', cost: 0, bgTop: '#090b14', bgMid: '#13172b', bgBot: '#0b0d17', floor: '#181c30', floorTop: '#242a47', mote: 'rgba(220,240,255,0.38)', torch: '#f97316' },
+    { id: 'magma', name: 'Магмовые глубины', cost: 95, bgTop: '#160709', bgMid: '#2a0f12', bgBot: '#120608', floor: '#2b1315', floorTop: '#5c1d1d', mote: 'rgba(251,146,60,0.6)', torch: '#ef4444' },
+    { id: 'frost', name: 'Ледяной грот', cost: 185, bgTop: '#061421', bgMid: '#0e283d', bgBot: '#081926', floor: '#102e45', floorTop: '#38bdf8', mote: 'rgba(224,242,254,0.7)', torch: '#38bdf8' },
+    { id: 'cyber_cave', name: 'Кибер-шахта', cost: 380, bgTop: '#0c0519', bgMid: '#190b30', bgBot: '#090314', floor: '#1c0f38', floorTop: '#ec4899', mote: 'rgba(103,232,249,0.65)', torch: '#ec4899' },
+    { id: 'cosmos', name: 'Космический разлом', cost: 750, bgTop: '#03030d', bgMid: '#0c0a26', bgBot: '#050412', floor: '#121036', floorTop: '#818cf8', mote: 'rgba(255,255,255,0.8)', torch: '#a855f7' }
+  ];
+
   const CRYSTAL_TIERS = [
     { name: 'КАМЕННАЯ', min: 0, main: '#94a3b8', dark: '#475569', light: '#e2e8f0', core: '#cbd5e1', glow: 'rgba(148,163,184,0.28)' },
     { name: 'МЕДНАЯ', min: 1500, main: '#fb923c', dark: '#9a3412', light: '#ffedd5', core: '#fdba74', glow: 'rgba(251,146,60,0.32)' },
@@ -283,7 +320,9 @@
     { id: 'ruby', name: 'Рубиновая кирка', desc: '+75 к клику, +0.2x крит', baseCost: 15000, costMult: 1.62, cpc: 75, critMult: 0.2 },
     { id: 'obsidian', name: 'Обсидиановая кирка', desc: '+210 к клику, +2% крит', baseCost: 68000, costMult: 1.65, cpc: 210, critChance: 0.02 },
     { id: 'mythril', name: 'Мифриловая кирка', desc: '+600 к клику, +0.3x крит', baseCost: 320000, costMult: 1.68, cpc: 600, critMult: 0.3 },
-    { id: 'astral', name: 'Астральная кирка', desc: '+1800 к клику, +2% крит', baseCost: 1500000, costMult: 1.72, cpc: 1800, critChance: 0.02 }
+    { id: 'astral', name: 'Астральная кирка', desc: '+1800 к клику, +2% крит', baseCost: 1500000, costMult: 1.72, cpc: 1800, critChance: 0.02 },
+    { id: 'chrono', name: 'Хроно-кирка', desc: '+5200 к клику, +0.4x крит', baseCost: 7800000, costMult: 1.74, cpc: 5200, critMult: 0.4 },
+    { id: 'cosmic', name: 'Звёздный крушитель', desc: '+16000 к клику, +3% крит', baseCost: 42000000, costMult: 1.76, cpc: 16000, critChance: 0.03 }
   ];
 
   const MINE_BUILDINGS = [
@@ -294,7 +333,9 @@
     { id: 'laser', name: 'Лазерный резак', desc: '520 💎/сек', baseCost: 65000, costMult: 1.52, cps: 520 },
     { id: 'golem', name: 'Рунический голем', desc: '1900 💎/сек', baseCost: 340000, costMult: 1.55, cps: 1900 },
     { id: 'orbit', name: 'Орбитальная станция', desc: '7200 💎/сек', baseCost: 1800000, costMult: 1.58, cps: 7200 },
-    { id: 'portal', name: 'Квантовый портал', desc: '28000 💎/сек', baseCost: 9500000, costMult: 1.62, cps: 28000 }
+    { id: 'portal', name: 'Квантовый портал', desc: '28000 💎/сек', baseCost: 9500000, costMult: 1.62, cps: 28000 },
+    { id: 'dyson', name: 'Сфера Дайсона', desc: '110000 💎/сек', baseCost: 52000000, costMult: 1.65, cps: 110000 },
+    { id: 'rift', name: 'Разлом Миров', desc: '420000 💎/сек', baseCost: 280000000, costMult: 1.68, cps: 420000 }
   ];
 
   const LAB_TECHS = [
@@ -302,11 +343,13 @@
     { id: 'cps_boost1', name: 'Смазка шестерёнок', desc: 'x1.5 к доходу шахты', cost: 1200 },
     { id: 'fever_boost', name: 'Горячий пыл', desc: 'Лихорадка даёт x3 вместо x2', cost: 4500 },
     { id: 'crit_edge', name: 'Острый глаз', desc: '+10% шанс крита', cost: 11000 },
+    { id: 'coin_magnet', name: 'Магнит монеток', desc: 'Монетки падают в 2 раза чаще', cost: 18000 },
     { id: 'gold_sense', name: 'Золотое чутьё', desc: 'Золотой кристалл чаще и x2 богаче', cost: 28000 },
     { id: 'dbl_click', name: 'Алмазное напыление', desc: 'x2.5 к силе клика', cost: 85000 },
     { id: 'dbl_cps', name: 'Автоматизация II', desc: 'x2 к доходу шахты', cost: 240000 },
     { id: 'rune_echo', name: 'Эхо древних', desc: '+50% ко всему доходу', cost: 750000 },
-    { id: 'quantum_core', name: 'Квантовое ядро', desc: 'x2.5 к доходу шахты и x2 к клику', cost: 3200000 }
+    { id: 'quantum_core', name: 'Квантовое ядро', desc: 'x2.5 к доходу шахты и x2 к клику', cost: 3200000 },
+    { id: 'star_forge', name: 'Звёздная кузня', desc: 'x3 к силе клика', cost: 18000000 }
   ];
 
   const STORY_CHAPTERS = [
@@ -356,7 +399,11 @@
     { id: 'gd50', name: 'Золотая лихорадка', desc: 'Поймай 50 Золотых Кристаллов', check: s => s.goldCaught >= 50, reward: '+25%' },
     { id: 'pr1', name: 'Новое начало', desc: 'Сделай Перерождение', check: s => s.prestiges >= 1, reward: '+20%' },
     { id: 'pr5', name: 'Хранитель рун', desc: 'Сделай 5 Перерождений', check: s => s.prestiges >= 5, reward: '+35%' },
-    { id: 'pr15', name: 'Вечный искатель', desc: 'Сделай 15 Перерождений', check: s => s.prestiges >= 15, reward: '+50%' }
+    { id: 'pr15', name: 'Вечный искатель', desc: 'Сделай 15 Перерождений', check: s => s.prestiges >= 15, reward: '+50%' },
+    { id: 'co50', name: 'Первые монетки', desc: 'Накопи 50 🪙 всего', check: s => (s.totalCoins || 0) >= 50, reward: '+5%' },
+    { id: 'co300', name: 'Нумизмат', desc: 'Накопи 300 🪙 всего', check: s => (s.totalCoins || 0) >= 300, reward: '+10%' },
+    { id: 'co1000', name: 'Казначей', desc: 'Накопи 1 000 🪙 всего', check: s => (s.totalCoins || 0) >= 1000, reward: '+20%' },
+    { id: 'sk2', name: 'Модник шахты', desc: 'Купи 2 любых скина', check: s => (Object.keys(s.ownedCrystalSkins || {}).length + Object.keys(s.ownedPickaxeSkins || {}).length + Object.keys(s.ownedThemes || {}).length) >= 5, reward: '+10%' }
   ];
 
   /* ========================
@@ -367,6 +414,8 @@
   function defaultState() {
     return {
       crystals: 0,
+      coins: 0,
+      totalCoins: 0,
       totalEarned: 0,
       lifetimeEarned: 0,
       totalClicks: 0,
@@ -375,6 +424,12 @@
       lab: {},
       achievements: {},
       storySeen: {},
+      ownedCrystalSkins: { default: true },
+      ownedPickaxeSkins: { iron: true },
+      ownedThemes: { cave: true },
+      activeCrystalSkin: 'default',
+      activePickaxeSkin: 'iron',
+      activeTheme: 'cave',
       runes: 0,
       prestiges: 0,
       feverTriggered: 0,
@@ -455,11 +510,14 @@
     for (const p of PICKAXE_UPGRADES) {
       base += (state.pickaxes[p.id] || 0) * p.cpc;
     }
-    let mult = getAchBonusMult() * getRuneMult() * getFeverMult();
+    const cSkin = CRYSTAL_SKINS.find(s => s.id === state.activeCrystalSkin) || CRYSTAL_SKINS[0];
+    let skinMult = 1 + (cSkin.bonusCpc || 0) + (cSkin.bonusAll || 0);
+    let mult = getAchBonusMult() * getRuneMult() * getFeverMult() * skinMult;
     if (state.lab['click_boost1']) mult *= 2;
     if (state.lab['dbl_click']) mult *= 2.5;
     if (state.lab['rune_echo']) mult *= 1.5;
     if (state.lab['quantum_core']) mult *= 2;
+    if (state.lab['star_forge']) mult *= 3;
     return base * mult;
   }
 
@@ -468,7 +526,9 @@
     for (const b of MINE_BUILDINGS) {
       base += (state.buildings[b.id] || 0) * b.cps;
     }
-    let mult = getAchBonusMult() * getRuneMult() * getFeverMult();
+    const cSkin = CRYSTAL_SKINS.find(s => s.id === state.activeCrystalSkin) || CRYSTAL_SKINS[0];
+    let skinMult = 1 + (cSkin.bonusCps || 0) + (cSkin.bonusAll || 0);
+    let mult = getAchBonusMult() * getRuneMult() * getFeverMult() * skinMult;
     if (state.lab['cps_boost1']) mult *= 1.5;
     if (state.lab['dbl_cps']) mult *= 2;
     if (state.lab['rune_echo']) mult *= 1.5;
@@ -643,6 +703,144 @@
         });
         box.appendChild(card);
       });
+    } else if (currentTab === 'skins') {
+      // Exchange block: crystals -> coins
+      const exchangeCost = 2500;
+      const exCard = document.createElement('div');
+      exCard.className = 'pixel-panel p-2.5 flex items-center justify-between border-amber-400/70 mb-1';
+      exCard.innerHTML = `
+        <div>
+          <div class="text-[8px] text-amber-300">ОБМЕННИК МОНЕТОК</div>
+          <div class="text-[7px] text-slate-300 mt-1">${fmt(exchangeCost)} 💎 → 10 🪙</div>
+        </div>
+        <button id="btn-exchange-coins" class="pixel-btn px-2.5 py-2 text-[7px] text-amber-300" ${state.crystals < exchangeCost ? 'disabled' : ''}>ОБМЕНЯТЬ</button>
+      `;
+      box.appendChild(exCard);
+      exCard.querySelector('#btn-exchange-coins').addEventListener('click', () => {
+        if (state.crystals < exchangeCost) return;
+        state.crystals -= exchangeCost;
+        state.coins = (state.coins || 0) + 10;
+        state.totalCoins = (state.totalCoins || 0) + 10;
+        sfx.coin();
+        showToast('ОБМЕН УСПЕШЕН', '+10 🪙 монеток', '#facc15');
+        updateHUD();
+        renderTab();
+      });
+
+      const addSection = (title) => {
+        const h = document.createElement('div');
+        h.className = 'text-[8px] text-cyan-200 mt-2 mb-0.5 px-0.5';
+        h.textContent = title;
+        box.appendChild(h);
+      };
+
+      addSection('СКИНЫ КРИСТАЛЛА');
+      CRYSTAL_SKINS.forEach(s => {
+        const owned = !!(state.ownedCrystalSkins && state.ownedCrystalSkins[s.id]);
+        const active = state.activeCrystalSkin === s.id;
+        const can = !owned && (state.coins || 0) >= s.cost;
+        const el = document.createElement('button');
+        el.className = `pixel-btn w-full p-2 flex items-center justify-between text-left ${active ? 'border-emerald-400 bg-emerald-950/40' : ''}`;
+        el.disabled = !owned && !can;
+        el.innerHTML = `
+          <div>
+            <div class="text-[8px] ${active ? 'text-emerald-300' : 'text-white'}">${s.name}</div>
+            <div class="text-[7px] text-slate-400 mt-1">${s.desc}</div>
+          </div>
+          <div class="text-[7px] shrink-0 ml-2 ${active ? 'text-emerald-300' : owned ? 'text-cyan-300' : can ? 'text-amber-300' : 'text-rose-400'}">
+            ${active ? 'НАДЕТО' : owned ? 'НАДЕТЬ' : s.cost + ' 🪙'}
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          if (owned) {
+            state.activeCrystalSkin = s.id;
+            sfx.buy();
+          } else if ((state.coins || 0) >= s.cost) {
+            state.coins -= s.cost;
+            state.ownedCrystalSkins = state.ownedCrystalSkins || {};
+            state.ownedCrystalSkins[s.id] = true;
+            state.activeCrystalSkin = s.id;
+            sfx.achieve();
+            showToast('НОВЫЙ СКИН!', s.name, '#facc15');
+          }
+          checkAchievementsAndStory();
+          updateHUD();
+          renderTab();
+        });
+        box.appendChild(el);
+      });
+
+      addSection('СКИНЫ КИРКИ');
+      PICKAXE_SKINS.forEach(s => {
+        const owned = !!(state.ownedPickaxeSkins && state.ownedPickaxeSkins[s.id]);
+        const active = state.activePickaxeSkin === s.id;
+        const can = !owned && (state.coins || 0) >= s.cost;
+        const el = document.createElement('button');
+        el.className = `pixel-btn w-full p-2 flex items-center justify-between text-left ${active ? 'border-emerald-400 bg-emerald-950/40' : ''}`;
+        el.disabled = !owned && !can;
+        el.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 inline-block border border-white/40" style="background:${s.head}"></span>
+            <div class="text-[8px] ${active ? 'text-emerald-300' : 'text-white'}">${s.name}</div>
+          </div>
+          <div class="text-[7px] shrink-0 ml-2 ${active ? 'text-emerald-300' : owned ? 'text-cyan-300' : can ? 'text-amber-300' : 'text-rose-400'}">
+            ${active ? 'НАДЕТО' : owned ? 'НАДЕТЬ' : s.cost + ' 🪙'}
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          if (owned) {
+            state.activePickaxeSkin = s.id;
+            sfx.buy();
+          } else if ((state.coins || 0) >= s.cost) {
+            state.coins -= s.cost;
+            state.ownedPickaxeSkins = state.ownedPickaxeSkins || {};
+            state.ownedPickaxeSkins[s.id] = true;
+            state.activePickaxeSkin = s.id;
+            sfx.achieve();
+            showToast('НОВАЯ КИРКА!', s.name, '#facc15');
+          }
+          checkAchievementsAndStory();
+          updateHUD();
+          renderTab();
+        });
+        box.appendChild(el);
+      });
+
+      addSection('ТЕМЫ ПЕЩЕРЫ');
+      CAVE_THEMES.forEach(s => {
+        const owned = !!(state.ownedThemes && state.ownedThemes[s.id]);
+        const active = state.activeTheme === s.id;
+        const can = !owned && (state.coins || 0) >= s.cost;
+        const el = document.createElement('button');
+        el.className = `pixel-btn w-full p-2 flex items-center justify-between text-left ${active ? 'border-emerald-400 bg-emerald-950/40' : ''}`;
+        el.disabled = !owned && !can;
+        el.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 inline-block border border-white/40" style="background:${s.floorTop}"></span>
+            <div class="text-[8px] ${active ? 'text-emerald-300' : 'text-white'}">${s.name}</div>
+          </div>
+          <div class="text-[7px] shrink-0 ml-2 ${active ? 'text-emerald-300' : owned ? 'text-cyan-300' : can ? 'text-amber-300' : 'text-rose-400'}">
+            ${active ? 'ВЫБРАНО' : owned ? 'ВЫБРАТЬ' : s.cost + ' 🪙'}
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          if (owned) {
+            state.activeTheme = s.id;
+            sfx.buy();
+          } else if ((state.coins || 0) >= s.cost) {
+            state.coins -= s.cost;
+            state.ownedThemes = state.ownedThemes || {};
+            state.ownedThemes[s.id] = true;
+            state.activeTheme = s.id;
+            sfx.achieve();
+            showToast('НОВАЯ ТЕМА!', s.name, '#facc15');
+          }
+          checkAchievementsAndStory();
+          updateHUD();
+          renderTab();
+        });
+        box.appendChild(el);
+      });
     } else if (currentTab === 'story') {
       STORY_CHAPTERS.forEach(ch => {
         const unlocked = !!state.storySeen[ch.id] || state.totalEarned >= ch.req;
@@ -734,6 +932,8 @@
 
   function updateHUD() {
     document.getElementById('hud-crystals').textContent = fmt(state.crystals);
+    const coinsEl = document.getElementById('hud-coins');
+    if (coinsEl) coinsEl.textContent = fmt(state.coins || 0);
     document.getElementById('hud-cps').textContent = fmt(getCPS());
     document.getElementById('hud-cpc').textContent = fmt(getCPC());
     document.getElementById('hud-tier').textContent = getCurrentTier().name;
@@ -869,14 +1069,17 @@
       const dy = py - goldenCrystal.y;
       if (dx * dx + dy * dy < 16 * 16) {
         const bonus = Math.max(50, Math.floor((getCPC() * 18 + getCPS() * 12) * (state.lab['gold_sense'] ? 2 : 1)));
+        const coinBonus = 5 + Math.floor(Math.random() * 6);
         state.crystals += bonus;
         state.totalEarned += bonus;
         state.lifetimeEarned += bonus;
+        state.coins = (state.coins || 0) + coinBonus;
+        state.totalCoins = (state.totalCoins || 0) + coinBonus;
         state.goldCaught++;
         sfx.gold();
         spawnParticles(goldenCrystal.x, goldenCrystal.y, 18, '#fde047', true);
-        spawnFloatText(goldenCrystal.x, goldenCrystal.y - 6, `+${fmt(bonus)}`, '#fde047', 1.2);
-        showToast('ЗОЛОТОЙ КРИСТАЛЛ!', `+${fmt(bonus)} 💎`, '#facc15');
+        spawnFloatText(goldenCrystal.x, goldenCrystal.y - 6, `+${fmt(bonus)} +${coinBonus}🪙`, '#fde047', 1.1);
+        showToast('ЗОЛОТОЙ КРИСТАЛЛ!', `+${fmt(bonus)} 💎 и +${coinBonus} 🪙`, '#facc15');
         goldenCrystal = null;
         checkAchievementsAndStory();
         updateHUD();
@@ -891,6 +1094,16 @@
     state.totalEarned += gain;
     state.lifetimeEarned += gain;
     state.totalClicks++;
+
+    // Coin drops (12% normal, 24% with Coin Magnet, guaranteed on crit)
+    const coinChance = state.lab['coin_magnet'] ? 0.24 : 0.12;
+    if (isCrit || Math.random() < coinChance) {
+      const cg = isCrit ? 2 : 1;
+      state.coins = (state.coins || 0) + cg;
+      state.totalCoins = (state.totalCoins || 0) + cg;
+      if (!isCrit) sfx.coin();
+      spawnFloatText(px + 10, py - 14, `+${cg}🪙`, '#facc15', 0.85);
+    }
 
     squash = isCrit ? 0.24 : 0.16;
     hitFlash = isCrit ? 1 : 0.7;
@@ -932,19 +1145,19 @@
 
   function drawScene() {
     ctx.save();
-    if (shake > 0) {
-      ctx.translate((Math.random() - 0.5) * shake * 2, (Math.random() - 0.5) * shake * 2);
-    }
-
-    const tier = getCurrentTier();
+    const tierBase = getCurrentTier();
+    const cSkin = CRYSTAL_SKINS.find(s => s.id === state.activeCrystalSkin);
+    const tier = (cSkin && cSkin.palette) ? Object.assign({}, tierBase, cSkin.palette) : tierBase;
+    const theme = CAVE_THEMES.find(t => t.id === state.activeTheme) || CAVE_THEMES[0];
+    const pSkin = PICKAXE_SKINS.find(p => p.id === state.activePickaxeSkin) || PICKAXE_SKINS[0];
     const cx = Math.floor(W / 2);
     const cy = Math.floor(H * 0.50);
 
     // 1. Background cave gradient
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#090b14');
-    bg.addColorStop(0.55, '#13172b');
-    bg.addColorStop(1, '#0b0d17');
+    bg.addColorStop(0, theme.bgTop);
+    bg.addColorStop(0.55, theme.bgMid);
+    bg.addColorStop(1, theme.bgBot);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -982,9 +1195,9 @@
 
     // 4. Floor & small crystal clusters
     const floorY = Math.floor(H * 0.78);
-    ctx.fillStyle = '#181c30';
+    ctx.fillStyle = theme.floor;
     ctx.fillRect(0, floorY, W, H - floorY);
-    ctx.fillStyle = '#242a47';
+    ctx.fillStyle = theme.floorTop;
     ctx.fillRect(0, floorY, W, 3);
     // Floor tile highlights
     ctx.fillStyle = 'rgba(255,255,255,0.04)';
@@ -1023,7 +1236,7 @@
 
       ctx.fillStyle = '#5c3b21';
       ctx.fillRect(tx - 1, ty + 2, 3, 12);
-      ctx.fillStyle = '#f97316';
+      ctx.fillStyle = theme.torch;
       ctx.fillRect(tx - 2, ty - 3 + Math.round(flicker * 0.4), 5, 5);
       ctx.fillStyle = '#fef08a';
       ctx.fillRect(tx - 1, ty - 1, 3, 3);
@@ -1033,7 +1246,7 @@
     dust.forEach(d => {
       const dx = Math.floor(((d.x + Math.sin(animTime * 0.7 + d.ph) * 0.02 + 1) % 1) * W);
       const dy = Math.floor(((d.y - animTime * d.sp) % 1 + 1) % 1 * H);
-      ctx.fillStyle = feverActive ? 'rgba(253,224,71,0.65)' : 'rgba(220,240,255,0.35)';
+      ctx.fillStyle = feverActive ? 'rgba(253,224,71,0.65)' : theme.mote;
       ctx.fillRect(dx, dy, 1, 1);
     });
 
@@ -1124,10 +1337,11 @@
       ctx.translate(cx + 22, cy + 4);
       const ang = -0.6 + (1 - pickaxeSwing) * 1.15;
       ctx.rotate(ang);
-      ctx.fillStyle = '#784c2a';
+      ctx.fillStyle = pSkin.handle;
       ctx.fillRect(-2, -16, 3, 20);
-      ctx.fillStyle = '#cbd5e1';
+      ctx.fillStyle = pSkin.head;
       ctx.fillRect(-10, -18, 14, 3);
+      ctx.fillStyle = pSkin.trim;
       ctx.fillRect(-12, -15, 3, 3);
       ctx.fillRect(2, -15, 3, 3);
       ctx.restore();
