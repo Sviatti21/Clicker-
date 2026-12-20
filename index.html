@@ -191,6 +191,69 @@
   }
   .fever-active .fever-bar-bg { border-color: #fde047; box-shadow: 0 0 12px rgba(250,204,21,0.7); }
 
+  /* КОМБО И ЗОЛОТАЯ ЖИЛА */
+  .combo-pill {
+    position: absolute;
+    top: 44px;
+    left: 12px;
+    padding: 4px 8px;
+    background: rgba(13,16,32,0.88);
+    border: 2px solid #f59e0b;
+    color: #fde047;
+    font-size: 7px;
+    pointer-events: none;
+    z-index: 6;
+    display: none;
+  }
+  .combo-pill.show { display: block; }
+  .gold-vein-pill {
+    position: absolute;
+    top: 44px;
+    right: 12px;
+    padding: 4px 8px;
+    background: rgba(66,32,6,0.92);
+    border: 2px solid #fde047;
+    color: #fef08a;
+    font-size: 7px;
+    pointer-events: none;
+    z-index: 6;
+    display: none;
+    box-shadow: 0 0 10px rgba(250,204,21,0.6);
+  }
+  .gold-vein-pill.show { display: block; }
+  .buy-mult-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .buy-mult-btn {
+    flex: 1;
+    padding: 6px 4px;
+    background: #12162b;
+    border: 2px solid var(--border);
+    color: #94a3b8;
+    font-family: inherit;
+    font-size: 7px;
+    cursor: pointer;
+  }
+  .buy-mult-btn.active { border-color: var(--accent); color: #fff; background: #172554; }
+  .save-io {
+    width: 100%;
+    height: 46px;
+    background: #070912;
+    border: 2px solid var(--border);
+    color: #cbd5e1;
+    font-family: monospace;
+    font-size: 9px;
+    padding: 4px;
+    resize: none;
+  }
+  .vol-slider {
+    width: 120px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+
   /* ПРАВАЯ ЧАСТЬ: ВКЛАДКИ И ПРОКАЧКА */
   .side-panel {
     flex: 0.95;
@@ -375,8 +438,10 @@
     align-items: center;
     font-size: 8px;
     color: #cbd5e1;
+    gap: 8px;
+    flex-wrap: wrap;
   }
-  .lang-group { display: flex; gap: 4px; }
+  .lang-group { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
   .lang-btn {
     padding: 5px 7px;
     background: #12162b;
@@ -450,6 +515,9 @@
         </div>
       </div>
 
+      <div class="combo-pill" id="combo-pill">COMBO x1.0</div>
+      <div class="gold-vein-pill" id="gold-vein-pill">✨ x3 · 10s</div>
+
       <div class="fever-wrap" id="fever-wrap">
         <div class="fever-labels">
           <span id="lbl-fever">ЛИХОРАДКА</span>
@@ -492,6 +560,11 @@
         <button class="lang-btn active" data-lang="ru">РУС</button>
         <button class="lang-btn" data-lang="uk">УКР</button>
         <button class="lang-btn" data-lang="en">ENG</button>
+        <button class="lang-btn" data-lang="es">ESP</button>
+        <button class="lang-btn" data-lang="pl">POL</button>
+        <button class="lang-btn" data-lang="hi">HIN</button>
+        <button class="lang-btn" data-lang="de">DEU</button>
+        <button class="lang-btn" data-lang="fr">FRA</button>
       </div>
     </div>
     <div class="setting-row">
@@ -499,8 +572,29 @@
       <button class="lang-btn active" id="toggle-sound">ВКЛ</button>
     </div>
     <div class="setting-row">
+      <span>ГРОМКОСТЬ</span>
+      <input type="range" min="0" max="100" value="70" class="vol-slider" id="vol-slider">
+    </div>
+    <div class="setting-row">
       <span id="lbl-fx">ЧАСТИЦЫ</span>
       <button class="lang-btn active" id="toggle-fx">ВКЛ</button>
+    </div>
+    <div class="setting-row">
+      <span>ТРЯСКА</span>
+      <button class="lang-btn active" id="toggle-shake">ВКЛ</button>
+    </div>
+    <div class="setting-row">
+      <span>ЦИФРЫ УРОНА</span>
+      <button class="lang-btn active" id="toggle-nums">ВКЛ</button>
+    </div>
+    <div class="setting-row">
+      <span>ФОН-АНИМАЦИИ</span>
+      <button class="lang-btn active" id="toggle-bganim">ВКЛ</button>
+    </div>
+    <textarea class="save-io" id="save-io" placeholder="Код сохранения..."></textarea>
+    <div style="display:flex;gap:6px;">
+      <button class="lang-btn" style="flex:1" id="btn-export-save">ЭКСПОРТ</button>
+      <button class="lang-btn" style="flex:1" id="btn-import-save">ИМПОРТ</button>
     </div>
     <button class="buy-btn can-buy" id="btn-close-settings">ЗАКРЫТЬ</button>
   </div>
@@ -522,7 +616,13 @@
       coinTip: 'Монетки нужны для покупки скинов кристалла, кирки и тем пещеры во вкладке «СКИНЫ». Падают с кликов (5.5%), критов (30%) и в обменнике!',
       exchange: 'Обменник кристаллов', exchangeDesc: 'Обменяй 2 200 ♦ на 5 🪙',
       crystalSkins: 'СКИНЫ КРИСТАЛЛА', pickaxeSkins: 'СКИНЫ КИРКИ', themes: 'ТЕМЫ ПЕЩЕРЫ',
-      buy: 'КУПИТЬ', equip: 'НАДЕТЬ', equipped: 'НАДЕТО', done: 'ГОТОВО', maxTier: 'МАКС. ЖИЛА'
+      buy: 'КУПИТЬ', equip: 'НАДЕТЬ', equipped: 'НАДЕТО', done: 'ГОТОВО', maxTier: 'МАКС. ЖИЛА',
+      runeShop: 'МАГАЗИН РУН', youHave: 'У тебя', relicsTitle: 'ДРЕВНИЕ РЕЛИКВИИ',
+      relicHint: 'Выпадает из крота, босс-жилы и кликов', opensAt: 'Откроется на',
+      bossLabel: 'БОСС', bossSpawn: '⚔ Босс-жила! Разбей за 16с!', bossWin: '👑 Босс-жила разбита! +8 🪙',
+      moleSpawn: '🐹 Появился Золотой крот! Кликни 25 раз за 13.5с!', moleWin: '🐹 Крот пойман!',
+      relicGot: 'Реликвия', resetDone: 'Прогресс сброшен', runesGot: 'рун',
+      tiers: ['КАМЕННАЯ','МЕДНАЯ','ЖЕЛЕЗНАЯ','АМЕТИСТОВАЯ','ИЗУМРУДНАЯ','РУБИНОВАЯ','ЗОЛОТАЯ','АЛМАЗНАЯ','МИФРИЛОВАЯ','КВАНТОВАЯ','НЕЙТРОННАЯ','ЗВЁЗДНАЯ','ЭФИРНАЯ']
     },
     uk: {
       sec: '/сек', click: '/клік', fever: 'ЛИХОМАНКА',
@@ -532,7 +632,13 @@
       coinTip: 'Монетки потрібні для купівлі скінів кристала, кирки та тем печери у вкладці «СКІНИ». Падають з кліків (5.5%), критів (30%) та в обміннику!',
       exchange: 'Обмінник кристалів', exchangeDesc: 'Обміняй 2 200 ♦ на 5 🪙',
       crystalSkins: 'СКІНИ КРИСТАЛА', pickaxeSkins: 'СКІНИ КИРКИ', themes: 'ТЕМИ ПЕЧЕРИ',
-      buy: 'КУПИТИ', equip: 'ОДЯГТИ', equipped: 'ОДЯГНЕНО', done: 'ГОТОВО', maxTier: 'МАКС. ЖИЛА'
+      buy: 'КУПИТИ', equip: 'ОДЯГТИ', equipped: 'ОДЯГНЕНО', done: 'ГОТОВО', maxTier: 'МАКС. ЖИЛА',
+      runeShop: 'МАГАЗИН РУН', youHave: 'У тебе', relicsTitle: 'СТАРОДАВНІ РЕЛІКВІЇ',
+      relicHint: 'Випадає з крота, бос-жили та кліків', opensAt: 'Відкриється на',
+      bossLabel: 'БОС', bossSpawn: '⚔ Бос-жила! Розбий за 16с!', bossWin: '👑 Бос-жила розбита! +8 🪙',
+      moleSpawn: '🐹 Зʼявився Золотий кріт! Клікни 25 разів за 13.5с!', moleWin: '🐹 Крота спіймано!',
+      relicGot: 'Реліквія', resetDone: 'Прогрес скинуто', runesGot: 'рун',
+      tiers: ['КАМʼЯНА','МІДНА','ЗАЛІЗНА','АМЕТИСТОВА','СМАРАГДОВА','РУБІНОВА','ЗОЛОТА','АЛМАЗНА','МІФРИЛОВА','КВАНТОВА','НЕЙТРОННА','ЗОРЯНА','ЕФІРНА']
     },
     en: {
       sec: '/s', click: '/click', fever: 'FEVER',
@@ -542,149 +648,333 @@
       coinTip: 'Coins are used to buy crystal skins, pickaxe skins, and cave themes in the SKINS tab. Drop from clicks (5.5%), crits (30%), and the exchanger!',
       exchange: 'Crystal Exchanger', exchangeDesc: 'Trade 2,200 ♦ for 5 🪙',
       crystalSkins: 'CRYSTAL SKINS', pickaxeSkins: 'PICKAXE SKINS', themes: 'CAVE THEMES',
-      buy: 'BUY', equip: 'EQUIP', equipped: 'ON', done: 'DONE', maxTier: 'MAX VEIN'
+      buy: 'BUY', equip: 'EQUIP', equipped: 'ON', done: 'DONE', maxTier: 'MAX VEIN',
+      runeShop: 'RUNE SHOP', youHave: 'You have', relicsTitle: 'ANCIENT RELICS',
+      relicHint: 'Drops from mole, boss vein & clicks', opensAt: 'Unlocks at',
+      bossLabel: 'BOSS', bossSpawn: '⚔ Boss vein! Break in 16s!', bossWin: '👑 Boss vein broken! +8 🪙',
+      moleSpawn: '🐹 Golden mole! Tap 25 times in 13.5s!', moleWin: '🐹 Mole caught!',
+      relicGot: 'Relic', resetDone: 'Progress reset', runesGot: 'runes',
+      tiers: ['STONE','COPPER','IRON','AMETHYST','EMERALD','RUBY','GOLD','DIAMOND','MITHRIL','QUANTUM','NEUTRON','STAR','AETHER']
+    },
+    es: {
+      sec: '/s', click: '/clic', fever: 'FIEBRE',
+      tabs: { pickaxes: 'PICOS', mine: 'MINA', lab: 'LAB', skins: 'SKINS', story: 'HISTORIA', goals: 'METAS' },
+      prestige: 'RENACER', reset: 'REINICIAR', settings: 'AJUSTES',
+      lang: 'IDIOMA', sfx: 'SONIDO', fx: 'FX', on: 'SÍ', off: 'NO', close: 'CERRAR',
+      coinTip: 'Las monedas sirven para comprar skins y temas en la pestaña SKINS. Caen con clics (5.5%), críticos (30%) y en el intercambiador.',
+      exchange: 'Intercambiador', exchangeDesc: 'Cambia 2,200 ♦ por 5 🪙',
+      crystalSkins: 'SKINS DE CRISTAL', pickaxeSkins: 'SKINS DE PICO', themes: 'TEMAS DE CUEVA',
+      buy: 'COMPRAR', equip: 'USAR', equipped: 'EN USO', done: 'LISTO', maxTier: 'VETA MÁX.',
+      runeShop: 'TIENDA DE RUNAS', youHave: 'Tienes', relicsTitle: 'RELIQUIAS',
+      relicHint: 'Cae del topo, jefe y clics', opensAt: 'Se abre en',
+      bossLabel: 'JEFE', bossSpawn: '⚔ ¡Veta jefe! ¡Rómpela en 16s!', bossWin: '👑 ¡Jefe vencido! +8 🪙',
+      moleSpawn: '🐹 ¡Topo dorado! ¡25 clics en 13.5s!', moleWin: '🐹 ¡Topo atrapado!',
+      relicGot: 'Reliquia', resetDone: 'Progreso reiniciado', runesGot: 'runas',
+      tiers: ['PIEDRA','COBRE','HIERRO','AMATISTA','ESMERALDA','RUBÍ','ORO','DIAMANTE','MITRIL','CUÁNTICA','NEUTRÓN','ESTELAR','ÉTER']
+    },
+    pl: {
+      sec: '/s', click: '/klik', fever: 'GORĄCZKA',
+      tabs: { pickaxes: 'KILOFY', mine: 'KOPALNIA', lab: 'LAB', skins: 'SKINY', story: 'FABUŁA', goals: 'CELE' },
+      prestige: 'ODRODZENIE', reset: 'RESET', settings: 'USTAWIENIA',
+      lang: 'JĘZYK', sfx: 'DŹWIĘK', fx: 'FX', on: 'WŁ', off: 'WYŁ', close: 'ZAMKNIJ',
+      coinTip: 'Monety służą do kupowania skinów kryształu, kilofa i motywów jaskini w zakładce SKINY.',
+      exchange: 'Wymiana kryształów', exchangeDesc: 'Wymień 2 200 ♦ na 5 🪙',
+      crystalSkins: 'SKINY KRYSZTAŁU', pickaxeSkins: 'SKINY KILOFA', themes: 'MOTYWY JASKINI',
+      buy: 'KUP', equip: 'ZAŁÓŻ', equipped: 'ZAŁOŻONO', done: 'GOTOWE', maxTier: 'MAKS. ŻYŁA',
+      runeShop: 'SKLEP RUN', youHave: 'Masz', relicsTitle: 'RELIKWIE',
+      relicHint: 'Wypada z kreta, bossa i klików', opensAt: 'Odblokuje się przy',
+      bossLabel: 'BOSS', bossSpawn: '⚔ Żyła boss! Rozbij w 16s!', bossWin: '👑 Boss pokonany! +8 🪙',
+      moleSpawn: '🐹 Złoty kret! 25 klików w 13.5s!', moleWin: '🐹 Kret złapany!',
+      relicGot: 'Relikwia', resetDone: 'Postęp zresetowany', runesGot: 'run',
+      tiers: ['KAMIENNA','MIEDZIANA','ŻELAZNA','AMETYSTOWA','SZMARAGDOWA','RUBINOWA','ZŁOTA','DIAMENTOWA','MITRYLOWA','KWANTOWA','NEUTRONOWA','GWIEZDNA','ETERYCZNA']
+    },
+    hi: {
+      sec: '/से', click: '/क्लिक', fever: 'फीवर',
+      tabs: { pickaxes: 'गैंती', mine: 'खदान', lab: 'लैब', skins: 'स्किन', story: 'कहानी', goals: 'लक्ष्य' },
+      prestige: 'पुनर्जन्म', reset: 'रीसेट', settings: 'सेटिंग्स',
+      lang: 'भाषा', sfx: 'ध्वनि', fx: 'FX', on: 'चालू', off: 'बंद', close: 'बंद करें',
+      coinTip: 'सिक्कों का उपयोग स्किन और गुफा थीम खरीदने के लिए किया जाता है।',
+      exchange: 'क्रिस्टल एक्सचेंज', exchangeDesc: '2,200 ♦ को 5 🪙 में बदलें',
+      crystalSkins: 'क्रिस्टल स्किन', pickaxeSkins: 'गैंती स्किन', themes: 'गुफा थीम',
+      buy: 'खरीदें', equip: 'लगाएं', equipped: 'लगा है', done: 'पूर्ण', maxTier: 'अधिकतम',
+      runeShop: 'रून दुकान', youHave: 'आपके पास', relicsTitle: 'प्राचीन अवशेष',
+      relicHint: 'मोल, बॉस और क्लिक से मिलता है', opensAt: 'खुलता है',
+      bossLabel: 'बॉस', bossSpawn: '⚔ बॉस वेन! 16s में तोड़ें!', bossWin: '👑 बॉस टूटा! +8 🪙',
+      moleSpawn: '🐹 गोल्डन मोल! 13.5s में 25 बार क्लिक करें!', moleWin: '🐹 मोल पकड़ा गया!',
+      relicGot: 'अवशेष', resetDone: 'प्रगति रीसेट', runesGot: 'रून',
+      tiers: ['पत्थर','तांबा','लोहा','अमेथिस्ट','पन्ना','रूबी','सोना','हीरा','मिथ्रिल','क्वांटम','न्यूट्रॉन','तारा','ईथर']
+    },
+    de: {
+      sec: '/s', click: '/klick', fever: 'FIEBER',
+      tabs: { pickaxes: 'SPITZH.', mine: 'MINE', lab: 'LAB', skins: 'SKINS', story: 'STORY', goals: 'ZIELE' },
+      prestige: 'WIEDERGEB.', reset: 'RESET', settings: 'OPTIONEN',
+      lang: 'SPRACHE', sfx: 'TON', fx: 'FX', on: 'AN', off: 'AUS', close: 'ZU',
+      coinTip: 'Münzen werden für Kristall-Skins, Spitzhacken-Skins und Höhlen-Themen im Tab SKINS verwendet.',
+      exchange: 'Tauschbüro', exchangeDesc: 'Tausche 2.200 ♦ gegen 5 🪙',
+      crystalSkins: 'KRISTALL-SKINS', pickaxeSkins: 'HACKEN-SKINS', themes: 'HÖHLEN-THEMEN',
+      buy: 'KAUFEN', equip: 'ANLEG.', equipped: 'AKTIV', done: 'FERTIG', maxTier: 'MAX. ADER',
+      runeShop: 'RUNEN-SHOP', youHave: 'Du hast', relicsTitle: 'RELIKTE',
+      relicHint: 'Vom Maulwurf, Boss & Klicks', opensAt: 'Ab',
+      bossLabel: 'BOSS', bossSpawn: '⚔ Boss-Ader! 16s Zeit!', bossWin: '👑 Boss besiegt! +8 🪙',
+      moleSpawn: '🐹 Gold-Maulwurf! 25 Klicks in 13.5s!', moleWin: '🐹 Maulwurf gefangen!',
+      relicGot: 'Relikt', resetDone: 'Zurückgesetzt', runesGot: 'Runen',
+      tiers: ['STEIN','KUPFER','EISEN','AMETHYST','SMARAGD','RUBIN','GOLD','DIAMANT','MITHRIL','QUANTEN','NEUTRON','STERN','ÄTHER']
+    },
+    fr: {
+      sec: '/s', click: '/clic', fever: 'FIÈVRE',
+      tabs: { pickaxes: 'PIOCHES', mine: 'MINE', lab: 'LABO', skins: 'SKINS', story: 'HIST.', goals: 'BUTS' },
+      prestige: 'RENAITRE', reset: 'RESET', settings: 'OPTIONS',
+      lang: 'LANGUE', sfx: 'SON', fx: 'FX', on: 'OUI', off: 'NON', close: 'FERMER',
+      coinTip: 'Les pièces servent à acheter des skins et des thèmes de grotte dans l’onglet SKINS.',
+      exchange: 'Échangeur', exchangeDesc: 'Échange 2 200 ♦ contre 5 🪙',
+      crystalSkins: 'SKINS CRISTAL', pickaxeSkins: 'SKINS PIOCHE', themes: 'THÈMES GROTTE',
+      buy: 'ACHETER', equip: 'METTRE', equipped: 'MIS', done: 'FAIT', maxTier: 'MAX',
+      runeShop: 'BOUTIQUE RUNES', youHave: 'Tu as', relicsTitle: 'RELIQUES',
+      relicHint: 'Sur la taupe, boss et clics', opensAt: 'Débloqué à',
+      bossLabel: 'BOSS', bossSpawn: '⚔ Veine boss ! Casse en 16s !', bossWin: '👑 Boss battu ! +8 🪙',
+      moleSpawn: '🐹 Taupe dorée ! 25 clics en 13.5s !', moleWin: '🐹 Taupe attrapée !',
+      relicGot: 'Relique', resetDone: 'Réinitialisé', runesGot: 'runes',
+      tiers: ['PIERRE','CUIVRE','FER','AMÉTHYSTE','ÉMERAUDE','RUBIS','OR','DIAMANT','MITHRIL','QUANTIQUE','NEUTRON','ÉTOILE','ÉTHER']
     }
   };
+  function getTierName(i) {
+    const t = I18N[state.lang] || I18N.ru;
+    return (t.tiers && t.tiers[i]) ? t.tiers[i] : CRYSTAL_TIERS[i].name;
+  }
+
+  // Полные переводы названий и описаний предметов, зданий, лабы, рун и реликвий
+  const ITEM_TEXT = {
+    ru: {
+      p: { p1:['Деревянная кирка','+0.5 к клику'], p2:['Каменная кирка','+2 к клику'], p3:['Железная кирка','+6 к клику'], p4:['Серебряная кирка','+16 к клику, +1% крит'], p5:['Рубиновая кирка','+42 к клику, +0.2x крит'], p6:['Обсидиановая кирка','+120 к клику, +2% крит'], p7:['Мифриловая кирка','+360 к клику, +0.3x крит'], p8:['Астральная кирка','+1100 к клику, +2% крит'], p9:['Хроно-кирка','+3400 к клику, +0.4x крит'], p10:['Звёздный крушитель','+11000 к клику, +3% крит'] },
+      b: { b1:['Рудокоп','+0.6 ♦/сек'], b2:['Вагонетка','+3 ♦/сек'], b3:['Бур-машина','+12 ♦/сек'], b4:['Шахтный лифт','+48 ♦/сек'], b5:['Плазма-резак','+180 ♦/сек'], b6:['Кристалл-реактор','+720 ♦/сек'], b7:['Квантовый экскаватор','+3100 ♦/сек'] },
+      l: { l1:['Горячий пыл','Лихорадка даёт x2.5 вместо x2'], l2:['Магнит монеток','Шанс 🪙 на клик: 11% вместо 5.5%'], l3:['Точный удар','+2% к шансу крита за ур.'], l4:['Алмазная заточка','+15% ко всему доходу за ур.'], l5:['Свет факелов','Лихорадка копится на 20% быстрее'] },
+      rp: { rp1:['Стартовый капитал','+3 деревянные кирки после перерождения'], rp2:['Вечный жар','Лихорадка остывает на 25% медленнее'], rp3:['Глубокая память','+15% ко всему доходу за ур. (навсегда)'], rp4:['Счастливая жила','+2% к шансу монетки (навсегда)'] },
+      rel: { rel1:['Осколок кометы','+0.4x к крит. множителю'], rel2:['Счастливая кирка','+1.5% к шансу монетки'], rel3:['Кристальный глаз','+3% к шансу крита'], rel4:['Сердце голема','+25% ко всему доходу'] }
+    },
+    uk: {
+      p: { p1:['Деревʼяна кирка','+0.5 до кліку'], p2:['Камʼяна кирка','+2 до кліку'], p3:['Залізна кирка','+6 до кліку'], p4:['Срібна кирка','+16 до кліку, +1% крит'], p5:['Рубінова кирка','+42 до кліку, +0.2x крит'], p6:['Обсидіанова кирка','+120 до кліку, +2% крит'], p7:['Міфрилова кирка','+360 до кліку, +0.3x крит'], p8:['Астральна кирка','+1100 до кліку, +2% крит'], p9:['Хроно-кирка','+3400 до кліку, +0.4x крит'], p10:['Зоряний крушитель','+11000 до кліку, +3% крит'] },
+      b: { b1:['Рудокоп','+0.6 ♦/сек'], b2:['Вагонетка','+3 ♦/сек'], b3:['Бур-машина','+12 ♦/сек'], b4:['Шахтний ліфт','+48 ♦/сек'], b5:['Плазма-різак','+180 ♦/сек'], b6:['Кристал-реактор','+720 ♦/сек'], b7:['Квантовий екскаватор','+3100 ♦/сек'] },
+      l: { l1:['Гарячий запал','Лихоманка дає x2.5 замість x2'], l2:['Магніт монеток','Шанс 🪙 на клік: 11% замість 5.5%'], l3:['Точний удар','+2% до шансу крита за рів.'], l4:['Алмазне заточення','+15% до всього доходу за рів.'], l5:['Світло смолоскипів','Лихоманка накопичується на 20% швидше'] },
+      rp: { rp1:['Стартовий капітал','+3 деревʼяні кирки після переродження'], rp2:['Вічний жар','Лихоманка остигає на 25% повільніше'], rp3:['Глибока памʼять','+15% до всього доходу за рів. (назавжди)'], rp4:['Щаслива жила','+2% до шансу монетки (назавжди)'] },
+      rel: { rel1:['Уламок комети','+0.4x до крит. множника'], rel2:['Щаслива кирка','+1.5% до шансу монетки'], rel3:['Кришталеве око','+3% до шансу крита'], rel4:['Серце голема','+25% до всього доходу'] }
+    },
+    en: {
+      p: { p1:['Wooden Pickaxe','+0.5 per click'], p2:['Stone Pickaxe','+2 per click'], p3:['Iron Pickaxe','+6 per click'], p4:['Silver Pickaxe','+16/click, +1% crit'], p5:['Ruby Pickaxe','+42/click, +0.2x crit'], p6:['Obsidian Pickaxe','+120/click, +2% crit'], p7:['Mithril Pickaxe','+360/click, +0.3x crit'], p8:['Astral Pickaxe','+1100/click, +2% crit'], p9:['Chrono Pickaxe','+3400/click, +0.4x crit'], p10:['Star Breaker','+11000/click, +3% crit'] },
+      b: { b1:['Miner','+0.6 ♦/s'], b2:['Minecart','+3 ♦/s'], b3:['Drill Machine','+12 ♦/s'], b4:['Mine Lift','+48 ♦/s'], b5:['Plasma Cutter','+180 ♦/s'], b6:['Crystal Reactor','+720 ♦/s'], b7:['Quantum Excavator','+3100 ♦/s'] },
+      l: { l1:['Hot Zeal','Fever gives x2.5 instead of x2'], l2:['Coin Magnet','Coin chance: 11% instead of 5.5%'], l3:['Precise Strike','+2% crit chance per lvl'], l4:['Diamond Edge','+15% total income per lvl'], l5:['Torch Light','Fever charges 20% faster'] },
+      rp: { rp1:['Start Capital','+3 wooden pickaxes after rebirth'], rp2:['Eternal Heat','Fever cools 25% slower'], rp3:['Deep Memory','+15% total income per lvl (forever)'], rp4:['Lucky Vein','+2% coin chance (forever)'] },
+      rel: { rel1:['Comet Shard','+0.4x crit multiplier'], rel2:['Lucky Pickaxe','+1.5% coin chance'], rel3:['Crystal Eye','+3% crit chance'], rel4:['Golem Heart','+25% total income'] }
+    },
+    es: {
+      p: { p1:['Pico de madera','+0.5 por clic'], p2:['Pico de piedra','+2 por clic'], p3:['Pico de hierro','+6 por clic'], p4:['Pico de plata','+16/clic, +1% crít.'], p5:['Pico de rubí','+42/clic, +0.2x crít.'], p6:['Pico de obsidiana','+120/clic, +2% crít.'], p7:['Pico de mitril','+360/clic, +0.3x crít.'], p8:['Pico astral','+1100/clic, +2% crít.'], p9:['Crono-pico','+3400/clic, +0.4x crít.'], p10:['Rompeestrellas','+11000/clic, +3% crít.'] },
+      b: { b1:['Minero','+0.6 ♦/s'], b2:['Vagoneta','+3 ♦/s'], b3:['Taladro','+12 ♦/s'], b4:['Elevador','+48 ♦/s'], b5:['Cortador plasma','+180 ♦/s'], b6:['Reactor cristal','+720 ♦/s'], b7:['Excavador cuántico','+3100 ♦/s'] },
+      l: { l1:['Fervor ardiente','Fiebre da x2.5 en vez de x2'], l2:['Imán monedas','Prob. 🪙: 11% en vez de 5.5%'], l3:['Golpe preciso','+2% prob. crít. por niv.'], l4:['Filo diamante','+15% ingresos totales por niv.'], l5:['Luz antorchas','Fiebre carga 20% más rápido'] },
+      rp: { rp1:['Capital inicial','+3 picos de madera tras renacer'], rp2:['Calor eterno','Fiebre enfría 25% más lento'], rp3:['Memoria profunda','+15% ingresos por niv. (siempre)'], rp4:['Veta afortunada','+2% prob. moneda (siempre)'] },
+      rel: { rel1:['Fragmento cometa','+0.4x mult. crít.'], rel2:['Pico afortunado','+1.5% prob. moneda'], rel3:['Ojo cristal','+3% prob. crít.'], rel4:['Corazón gólem','+25% ingresos totales'] }
+    },
+    pl: {
+      p: { p1:['Drewniany kilof','+0.5 na klik'], p2:['Kamienny kilof','+2 na klik'], p3:['Żelazny kilof','+6 na klik'], p4:['Srebrny kilof','+16/klik, +1% kryt.'], p5:['Rubinowy kilof','+42/klik, +0.2x kryt.'], p6:['Obsydianowy kilof','+120/klik, +2% kryt.'], p7:['Mitrylowy kilof','+360/klik, +0.3x kryt.'], p8:['Astralny kilof','+1100/klik, +2% kryt.'], p9:['Chrono-kilof','+3400/klik, +0.4x kryt.'], p10:['Gwiezdny niszczyciel','+11000/klik, +3% kryt.'] },
+      b: { b1:['Górnik','+0.6 ♦/s'], b2:['Wagonik','+3 ♦/s'], b3:['Wiertło','+12 ♦/s'], b4:['Winda','+48 ♦/s'], b5:['Przecinak plazm.','+180 ♦/s'], b6:['Reaktor kryształu','+720 ♦/s'], b7:['Koparka kwantowa','+3100 ♦/s'] },
+      l: { l1:['Gorący zapał','Gorączka daje x2.5 zamiast x2'], l2:['Magnes monet','Szansa 🪙: 11% zamiast 5.5%'], l3:['Celny cios','+2% szansy kryt. na poz.'], l4:['Diamentowe ostrze','+15% dochodu na poz.'], l5:['Światło pochodni','Gorączka ładuje się 20% szybciej'] },
+      rp: { rp1:['Kapitał startowy','+3 drewniane kilofy po odrodzeniu'], rp2:['Wieczny żar','Gorączka stygnie 25% wolniej'], rp3:['Głęboka pamięć','+15% dochodu na poz. (na zawsze)'], rp4:['Szczęśliwa żyła','+2% szansy monety (na zawsze)'] },
+      rel: { rel1:['Odłamek komety','+0.4x mnoż. kryt.'], rel2:['Szczęśliwy kilof','+1.5% szansy monety'], rel3:['Kryształowe oko','+3% szansy kryt.'], rel4:['Serce golema','+25% dochodu'] }
+    },
+    hi: {
+      p: { p1:['लकड़ी की गैंती','+0.5 प्रति क्लिक'], p2:['पत्थर की गैंती','+2 प्रति क्लिक'], p3:['लोहे की गैंती','+6 प्रति क्लिक'], p4:['चांदी की गैंती','+16/क्लिक, +1% क्रिट'], p5:['रूबी गैंती','+42/क्लिक, +0.2x क्रिट'], p6:['ओब्सीडियन गैंती','+120/क्लिक, +2% क्रिट'], p7:['मिथ्रिल गैंती','+360/क्लिक, +0.3x क्रिट'], p8:['एस्ट्रल गैंती','+1100/क्लिक, +2% क्रिट'], p9:['क्रोनो गैंती','+3400/क्लिक, +0.4x क्रिट'], p10:['स्टार ब्रेकर','+11000/क्लिक, +3% क्रिट'] },
+      b: { b1:['खनिक','+0.6 ♦/से'], b2:['माइनकार्ट','+3 ♦/से'], b3:['ड्रिल मशीन','+12 ♦/से'], b4:['खदान लिफ्ट','+48 ♦/से'], b5:['प्लाज़्मा कटर','+180 ♦/से'], b6:['क्रिस्टल रिएक्टर','+720 ♦/से'], b7:['क्वांटम खुदाई','+3100 ♦/से'] },
+      l: { l1:['गर्म जोश','फीवर x2 की जगह x2.5 देता है'], l2:['सिक्का चुंबक','सिक्का मौका: 5.5% की जगह 11%'], l3:['सटीक वार','+2% क्रिट मौका प्रति स्तर'], l4:['हीरे की धार','+15% कुल आय प्रति स्तर'], l5:['मशाल की रोशनी','फीवर 20% तेज़ भरता है'] },
+      rp: { rp1:['शुरुआती पूंजी','पुनर्जन्म के बाद +3 लकड़ी की गैंती'], rp2:['अनंत गर्मी','फीवर 25% धीरे ठंडा होता है'], rp3:['गहरी स्मृति','+15% कुल आय प्रति स्तर (हमेशा)'], rp4:['भाग्यशाली नस','+2% सिक्का मौका (हमेशा)'] },
+      rel: { rel1:['धूमकेतु का टुकड़ा','+0.4x क्रिट गुणक'], rel2:['भाग्यशाली गैंती','+1.5% सिक्का मौका'], rel3:['क्रिस्टल आंख','+3% क्रिट मौका'], rel4:['गोलेम का दिल','+25% कुल आय'] }
+    },
+    de: {
+      p: { p1:['Holz-Spitzhacke','+0.5 pro Klick'], p2:['Stein-Spitzhacke','+2 pro Klick'], p3:['Eisen-Spitzhacke','+6 pro Klick'], p4:['Silber-Spitzhacke','+16/Klick, +1% Krit'], p5:['Rubin-Spitzhacke','+42/Klick, +0.2x Krit'], p6:['Obsidian-Spitzhacke','+120/Klick, +2% Krit'], p7:['Mithril-Spitzhacke','+360/Klick, +0.3x Krit'], p8:['Astral-Spitzhacke','+1100/Klick, +2% Krit'], p9:['Chrono-Spitzhacke','+3400/Klick, +0.4x Krit'], p10:['Sternenbrecher','+11000/Klick, +3% Krit'] },
+      b: { b1:['Bergmann','+0.6 ♦/s'], b2:['Lore','+3 ♦/s'], b3:['Bohrer','+12 ♦/s'], b4:['Aufzug','+48 ♦/s'], b5:['Plasmacutter','+180 ♦/s'], b6:['Kristallreaktor','+720 ♦/s'], b7:['Quantenbagger','+3100 ♦/s'] },
+      l: { l1:['Heißer Eifer','Fieber gibt x2.5 statt x2'], l2:['Münzmagnet','Münzchance: 11% statt 5.5%'], l3:['Präziser Schlag','+2% Krit-Chance pro St.'], l4:['Diamantschliff','+15% Einkommen pro St.'], l5:['Fackellicht','Fieber lädt 20% schneller'] },
+      rp: { rp1:['Startkapital','+3 Holz-Spitzhacken nach Wiedergeb.'], rp2:['Ewige Hitze','Fieber kühlt 25% langsamer ab'], rp3:['Tiefes Gedächtnis','+15% Einkommen pro St. (immer)'], rp4:['Glücksader','+2% Münzchance (immer)'] },
+      rel: { rel1:['Kometensplitter','+0.4x Krit-Multiplikator'], rel2:['Glückshacke','+1.5% Münzchance'], rel3:['Kristallauge','+3% Krit-Chance'], rel4:['Golemherz','+25% Gesamteinkommen'] }
+    },
+    fr: {
+      p: { p1:['Pioche en bois','+0.5 par clic'], p2:['Pioche en pierre','+2 par clic'], p3:['Pioche en fer','+6 par clic'], p4:['Pioche en argent','+16/clic, +1% crit'], p5:['Pioche en rubis','+42/clic, +0.2x crit'], p6:['Pioche obsidienne','+120/clic, +2% crit'], p7:['Pioche mithril','+360/clic, +0.3x crit'], p8:['Pioche astrale','+1100/clic, +2% crit'], p9:['Chrono-pioche','+3400/clic, +0.4x crit'], p10:['Brise-étoile','+11000/clic, +3% crit'] },
+      b: { b1:['Mineur','+0.6 ♦/s'], b2:['Wagonnet','+3 ♦/s'], b3:['Foreuse','+12 ♦/s'], b4:['Ascenseur','+48 ♦/s'], b5:['Coupe-plasma','+180 ♦/s'], b6:['Réacteur cristal','+720 ♦/s'], b7:['Excavatrice quant.','+3100 ♦/s'] },
+      l: { l1:['Ardeur','La fièvre donne x2.5 au lieu de x2'], l2:['Aimant à pièces','Chance 🪙: 11% au lieu de 5.5%'], l3:['Coup précis','+2% chance crit par niv.'], l4:['Lame diamant','+15% revenus par niv.'], l5:['Lumière torche','Fièvre charge 20% plus vite'] },
+      rp: { rp1:['Capital départ','+3 pioches en bois après renaissance'], rp2:['Chaleur éternelle','Fièvre refroidit 25% moins vite'], rp3:['Mémoire profonde','+15% revenus par niv. (toujours)'], rp4:['Veine chanceuse','+2% chance pièce (toujours)'] },
+      rel: { rel1:['Éclat comète','+0.4x mult. crit'], rel2:['Pioche chanceuse','+1.5% chance pièce'], rel3:['Œil de cristal','+3% chance crit'], rel4:['Cœur golem','+25% revenus totaux'] }
+    }
+  };
+  function trItem(group, item) {
+    const langPack = ITEM_TEXT[state.lang] || ITEM_TEXT.ru;
+    const pair = langPack && langPack[group] && langPack[group][item.id];
+    return pair ? { name: pair[0], desc: pair[1] } : { name: item.name, desc: item.desc };
+  }
 
   // ==================== ДАННЫЕ ИГРЫ ====================
+  const SAVE_KEY = 'crystal_mine_save_v1';
+
   const CRYSTAL_TIERS = [
-    { name: 'КАМЕННАЯ', req: 0, pal: { dark: '#334155', main: '#94a3b8', light: '#e2e8f0', core: '#cbd5e1', glow: 'rgba(148,163,184,0.35)' } },
-    { name: 'МЕДНАЯ', req: 5785, pal: { dark: '#7c2d12', main: '#ea580c', light: '#fed7aa', core: '#fb923c', glow: 'rgba(234,88,12,0.4)' } },
-    { name: 'ЖЕЛЕЗНАЯ', req: 32539, pal: { dark: '#374151', main: '#9ca3af', light: '#f3f4f6', core: '#d1d5db', glow: 'rgba(209,213,219,0.4)' } },
-    { name: 'АМЕТИСТОВАЯ', req: 159107, pal: { dark: '#581c87', main: '#a855f7', light: '#e9d5ff', core: '#c084fc', glow: 'rgba(168,85,247,0.45)' } },
-    { name: 'ИЗУМРУДНАЯ', req: 793000, pal: { dark: '#065f46', main: '#10b981', light: '#a7f3d0', core: '#34d399', glow: 'rgba(16,185,129,0.45)' } },
-    { name: 'РУБИНОВАЯ', req: 4030000, pal: { dark: '#881337', main: '#e11d48', light: '#fecdd3', core: '#fb7185', glow: 'rgba(225,29,72,0.45)' } },
-    { name: 'ЗОЛОТАЯ', req: 21450000, pal: { dark: '#78350f', main: '#f59e0b', light: '#fef08a', core: '#fbbf24', glow: 'rgba(245,158,11,0.5)' } },
-    { name: 'АЛМАЗНАЯ', req: 110500000, pal: { dark: '#0369a1', main: '#38bdf8', light: '#e0f2fe', core: '#7dd3fc', glow: 'rgba(56,189,248,0.55)' } },
-    { name: 'МИФРИЛОВАЯ', req: 585000000, pal: { dark: '#1e3a8a', main: '#60a5fa', light: '#dbeafe', core: '#93c5fd', glow: 'rgba(96,165,250,0.55)' } },
-    { name: 'КВАНТОВАЯ', req: 3640000000, pal: { dark: '#312e81', main: '#818cf8', light: '#e0e7ff', core: '#a5b4fc', glow: 'rgba(129,140,248,0.6)' } },
-    { name: 'НЕЙТРОННАЯ', req: 23400000000, pal: { dark: '#0f766e', main: '#2dd4bf', light: '#ccfbf1', core: '#5eead4', glow: 'rgba(45,212,191,0.6)' } },
-    { name: 'ЗВЁЗДНАЯ', req: 156000000000, pal: { dark: '#701a75', main: '#e879f9', light: '#fae8ff', core: '#f0abfc', glow: 'rgba(232,121,249,0.65)' } },
-    { name: 'ЭФИРНАЯ', req: 1105000000000, pal: { dark: '#1e1b4b', main: '#c4b5fd', light: '#ffffff', core: '#ddd6fe', glow: 'rgba(196,181,253,0.75)' } }
+    { name: 'КАМЕННАЯ',    req: 0,           pal: { light: '#f1f5f9', main: '#94a3b8', dark: '#334155', core: '#cbd5e1', glow: 'rgba(148,163,184,0.35)' } },
+    { name: 'МЕДНАЯ',      req: 5785,        pal: { light: '#ffedd5', main: '#f97316', dark: '#7c2d12', core: '#fdba74', glow: 'rgba(249,115,22,0.4)' } },
+    { name: 'ЖЕЛЕЗНАЯ',    req: 32539,       pal: { light: '#e2e8f0', main: '#64748b', dark: '#1e293b', core: '#94a3b8', glow: 'rgba(100,116,139,0.4)' } },
+    { name: 'АМЕТИСТОВАЯ', req: 159107,      pal: { light: '#f3e8ff', main: '#a855f7', dark: '#4c1d95', core: '#c084fc', glow: 'rgba(168,85,247,0.45)' } },
+    { name: 'ИЗУМРУДНАЯ',  req: 680000,      pal: { light: '#d1fae5', main: '#10b981', dark: '#064e3b', core: '#34d399', glow: 'rgba(16,185,129,0.45)' } },
+    { name: 'РУБИНОВАЯ',   req: 2800000,     pal: { light: '#ffe4e6', main: '#f43f5e', dark: '#881337', core: '#fb7185', glow: 'rgba(244,63,94,0.45)' } },
+    { name: 'ЗОЛОТАЯ',     req: 11500000,    pal: { light: '#fef9c3', main: '#eab308', dark: '#713f12', core: '#fde047', glow: 'rgba(234,179,8,0.5)' } },
+    { name: 'АЛМАЗНАЯ',    req: 46000000,    pal: { light: '#e0f2fe', main: '#38bdf8', dark: '#0c4a6e', core: '#7dd3fc', glow: 'rgba(56,189,248,0.5)' } },
+    { name: 'МИФРИЛОВАЯ',  req: 185000000,   pal: { light: '#cffafe', main: '#06b6d4', dark: '#164e63', core: '#22d3ee', glow: 'rgba(6,182,212,0.5)' } },
+    { name: 'КВАНТОВАЯ',   req: 740000000,   pal: { light: '#ede9fe', main: '#8b5cf6', dark: '#2e1065', core: '#a78bfa', glow: 'rgba(139,92,246,0.55)' } },
+    { name: 'НЕЙТРОННАЯ',  req: 3000000000,  pal: { light: '#e0e7ff', main: '#6366f1', dark: '#1e1b4b', core: '#818cf8', glow: 'rgba(99,102,241,0.55)' } },
+    { name: 'ЗВЁЗДНАЯ',    req: 12000000000, pal: { light: '#fef08a', main: '#f59e0b', dark: '#78350f', core: '#fde047', glow: 'rgba(245,158,11,0.6)' } },
+    { name: 'ЭФИРНАЯ',     req: 50000000000, pal: { light: '#fdf4ff', main: '#e879f9', dark: '#701a75', core: '#f0abfc', glow: 'rgba(232,121,249,0.6)' } }
   ];
 
   const PICKAXE_UPGRADES = [
-    { id: 'p1', name: 'Деревянная кирка', desc: '+0.5 к клику', cpc: 0.5, baseCost: 50, costMult: 1.32 },
-    { id: 'p2', name: 'Каменная кирка', desc: '+2 к клику', cpc: 2, baseCost: 380, costMult: 1.33 },
-    { id: 'p3', name: 'Железная кирка', desc: '+6 к клику', cpc: 6, baseCost: 2100, costMult: 1.34 },
-    { id: 'p4', name: 'Серебряная кирка', desc: '+16 к клику, +1% крит', cpc: 16, crit: 0.01, baseCost: 9800, costMult: 1.35 },
-    { id: 'p5', name: 'Рубиновая кирка', desc: '+42 к клику, +0.2x крит', cpc: 42, critMult: 0.2, baseCost: 44000, costMult: 1.36 },
-    { id: 'p6', name: 'Обсидиановая кирка', desc: '+120 к клику, +2% крит', cpc: 120, crit: 0.02, baseCost: 205000, costMult: 1.37 },
-    { id: 'p7', name: 'Мифриловая кирка', desc: '+360 к клику, +0.3x крит', cpc: 360, critMult: 0.3, baseCost: 980000, costMult: 1.38 },
-    { id: 'p8', name: 'Астральная кирка', desc: '+1100 к клику, +2% крит', cpc: 1100, crit: 0.02, baseCost: 4700000, costMult: 1.39 },
-    { id: 'p9', name: 'Хроно-кирка', desc: '+3400 к клику, +0.4x крит', cpc: 3400, critMult: 0.4, baseCost: 25000000, costMult: 1.40 },
-    { id: 'p10', name: 'Звёздный крушитель', desc: '+11000 к клику, +3% крит', cpc: 11000, crit: 0.03, baseCost: 140000000, costMult: 1.42 }
+    { id: 'p1',  name: 'Деревянная кирка',    desc: '+0.5 к клику',               baseCost: 20,       costMult: 1.18, cpc: 0.5 },
+    { id: 'p2',  name: 'Каменная кирка',      desc: '+2 к клику',                 baseCost: 140,      costMult: 1.20, cpc: 2 },
+    { id: 'p3',  name: 'Железная кирка',      desc: '+6 к клику',                 baseCost: 750,      costMult: 1.21, cpc: 6 },
+    { id: 'p4',  name: 'Серебряная кирка',    desc: '+16 к клику, +1% крит',      baseCost: 3400,     costMult: 1.22, cpc: 16, crit: 0.01 },
+    { id: 'p5',  name: 'Рубиновая кирка',     desc: '+42 к клику, +0.2x крит',    baseCost: 15000,    costMult: 1.23, cpc: 42, critMult: 0.2 },
+    { id: 'p6',  name: 'Обсидиановая кирка',  desc: '+120 к клику, +2% крит',     baseCost: 68000,    costMult: 1.24, cpc: 120, crit: 0.02 },
+    { id: 'p7',  name: 'Мифриловая кирка',    desc: '+360 к клику, +0.3x крит',   baseCost: 320000,   costMult: 1.25, cpc: 360, critMult: 0.3 },
+    { id: 'p8',  name: 'Астральная кирка',    desc: '+1100 к клику, +2% крит',    baseCost: 1500000,  costMult: 1.26, cpc: 1100, crit: 0.02 },
+    { id: 'p9',  name: 'Хроно-кирка',         desc: '+3400 к клику, +0.4x крит',  baseCost: 7800000,  costMult: 1.27, cpc: 3400, critMult: 0.4 },
+    { id: 'p10', name: 'Звёздный крушитель',  desc: '+11000 к клику, +3% крит',   baseCost: 42000000, costMult: 1.28, cpc: 11000, crit: 0.03 }
   ];
 
   const MINE_BUILDINGS = [
-    { id: 'b1', name: 'Рудокоп', desc: '+0.6 ♦/сек', cps: 0.6, baseCost: 145, costMult: 1.32 },
-    { id: 'b2', name: 'Вагонетка', desc: '+3 ♦/сек', cps: 3, baseCost: 920, costMult: 1.33 },
-    { id: 'b3', name: 'Бур-машина', desc: '+12 ♦/сек', cps: 12, baseCost: 5100, costMult: 1.34 },
-    { id: 'b4', name: 'Шахтный лифт', desc: '+48 ♦/сек', cps: 48, baseCost: 27000, costMult: 1.35 },
-    { id: 'b5', name: 'Плазма-резак', desc: '+180 ♦/сек', cps: 180, baseCost: 138000, costMult: 1.36 },
-    { id: 'b6', name: 'Кристалл-реактор', desc: '+720 ♦/сек', cps: 720, baseCost: 740000, costMult: 1.37 },
-    { id: 'b7', name: 'Квантовый экскаватор', desc: '+3100 ♦/сек', cps: 3100, baseCost: 4000000, costMult: 1.38 }
+    { id: 'b1', name: 'Рудокоп',              desc: '+0.6 ♦/сек',    baseCost: 60,       costMult: 1.19, cps: 0.6 },
+    { id: 'b2', name: 'Вагонетка',            desc: '+3 ♦/сек',      baseCost: 380,      costMult: 1.21, cps: 3 },
+    { id: 'b3', name: 'Бур-машина',           desc: '+12 ♦/сек',     baseCost: 1900,     costMult: 1.22, cps: 12 },
+    { id: 'b4', name: 'Шахтный лифт',         desc: '+48 ♦/сек',     baseCost: 9800,     costMult: 1.23, cps: 48 },
+    { id: 'b5', name: 'Плазма-резак',         desc: '+180 ♦/сек',    baseCost: 52000,    costMult: 1.24, cps: 180 },
+    { id: 'b6', name: 'Кристалл-реактор',     desc: '+720 ♦/сек',    baseCost: 260000,   costMult: 1.25, cps: 720 },
+    { id: 'b7', name: 'Квантовый экскаватор', desc: '+3100 ♦/сек',   baseCost: 1400000,  costMult: 1.26, cps: 3100 }
   ];
 
   const LAB_TECHS = [
-    { id: 'l1', name: 'Горячий пыл', desc: 'Лихорадка даёт x2.5 вместо x2', baseCost: 2600, costMult: 2.0, maxLvl: 1 },
-    { id: 'l2', name: 'Магнит монеток', desc: 'Шанс 🪙 на клик: 11% вместо 5.5%', baseCost: 4800, costMult: 2.0, maxLvl: 1 },
-    { id: 'l3', name: 'Точный удар', desc: '+2% к шансу крита за ур.', baseCost: 3400, costMult: 1.85, maxLvl: 10 },
-    { id: 'l4', name: 'Алмазная заточка', desc: '+15% ко всему доходу за ур.', baseCost: 7500, costMult: 1.95, maxLvl: 10 },
-    { id: 'l5', name: 'Свет факелов', desc: 'Лихорадка копится на 20% быстрее', baseCost: 11500, costMult: 2.1, maxLvl: 1 }
+    { id: 'l1', name: 'Горячий пыл',      desc: 'Лихорадка даёт x2.5 вместо x2',      baseCost: 2500,  costMult: 2.5, maxLvl: 1 },
+    { id: 'l2', name: 'Магнит монеток',   desc: 'Шанс 🪙 на клик: 11% вместо 5.5%',   baseCost: 4200,  costMult: 2.5, maxLvl: 1 },
+    { id: 'l3', name: 'Точный удар',      desc: '+2% к шансу крита за ур.',           baseCost: 1800,  costMult: 2.2, maxLvl: 5 },
+    { id: 'l4', name: 'Алмазная заточка', desc: '+15% ко всему доходу за ур.',        baseCost: 3000,  costMult: 2.3, maxLvl: 10 },
+    { id: 'l5', name: 'Свет факелов',     desc: 'Лихорадка копится на 20% быстрее',   baseCost: 5500,  costMult: 2.5, maxLvl: 1 }
+  ];
+
+  const RUNE_PERKS = [
+    { id: 'rp1', name: 'Стартовый капитал', desc: '+3 деревянные кирки после перерождения', cost: 2, maxLvl: 1 },
+    { id: 'rp2', name: 'Вечный жар',        desc: 'Лихорадка остывает на 25% медленнее',    cost: 3, maxLvl: 1 },
+    { id: 'rp3', name: 'Глубокая память',   desc: '+15% ко всему доходу за ур. (навсегда)', cost: 2, maxLvl: 10 },
+    { id: 'rp4', name: 'Счастливая жила',   desc: '+2% к шансу монетки (навсегда)',         cost: 4, maxLvl: 3 }
+  ];
+
+  const RELICS = [
+    { id: 'rel1', icon: '☄️', name: 'Осколок кометы',   desc: '+0.4x к крит. множителю' },
+    { id: 'rel2', icon: '🍀', name: 'Счастливая кирка', desc: '+1.5% к шансу монетки' },
+    { id: 'rel3', icon: '👁️', name: 'Кристальный глаз', desc: '+3% к шансу крита' },
+    { id: 'rel4', icon: '❤️', name: 'Сердце голема',    desc: '+25% ко всему доходу' }
   ];
 
   const CRYSTAL_SKINS = [
-    { id: 'default', name: 'Классика', cost: 0, pal: null },
-    { id: 'amethyst', name: 'Аметист', cost: 20, pal: { dark: '#4c1d95', main: '#a855f7', light: '#f3e8ff', core: '#c084fc', glow: 'rgba(168,85,247,0.55)' } },
-    { id: 'emerald', name: 'Изумруд', cost: 35, pal: { dark: '#064e3b', main: '#10b981', light: '#d1fae5', core: '#34d399', glow: 'rgba(16,185,129,0.55)' } },
-    { id: 'ruby', name: 'Рубин', cost: 50, pal: { dark: '#881337', main: '#f43f5e', light: '#ffe4e6', core: '#fb7185', glow: 'rgba(244,63,94,0.55)' } },
-    { id: 'storm', name: 'Грозовой опал', cost: 75, pal: { dark: '#0c4a6e', main: '#06b6d4', light: '#cffafe', core: '#22d3ee', glow: 'rgba(6,182,212,0.6)' } },
-    { id: 'nova', name: 'Сверхновая', cost: 110, pal: { dark: '#7c2d12', main: '#fb923c', light: '#fef08a', core: '#facc15', glow: 'rgba(251,146,60,0.65)' } },
-    { id: 'void', name: 'Бездна', cost: 150, pal: { dark: '#1e1b4b', main: '#6366f1', light: '#e0e7ff', core: '#a5b4fc', glow: 'rgba(99,102,241,0.7)' } }
+    { id: 'classic',  name: 'Классика',      cost: 0,   pal: null },
+    { id: 'amethyst', name: 'Аметист',       cost: 20,  pal: { light: '#f3e8ff', main: '#a855f7', dark: '#4c1d95', core: '#c084fc', glow: 'rgba(168,85,247,0.48)' } },
+    { id: 'emerald',  name: 'Изумруд',       cost: 35,  pal: { light: '#d1fae5', main: '#10b981', dark: '#064e3b', core: '#34d399', glow: 'rgba(16,185,129,0.48)' } },
+    { id: 'ruby',     name: 'Рубин',         cost: 50,  pal: { light: '#ffe4e6', main: '#f43f5e', dark: '#881337', core: '#fb7185', glow: 'rgba(244,63,94,0.5)' } },
+    { id: 'storm',    name: 'Грозовой опал', cost: 75,  pal: { light: '#cffafe', main: '#06b6d4', dark: '#164e63', core: '#22d3ee', glow: 'rgba(6,182,212,0.55)' } },
+    { id: 'nova',     name: 'Сверхновая',    cost: 110, pal: { light: '#fef9c3', main: '#f59e0b', dark: '#78350f', core: '#fde047', glow: 'rgba(250,204,21,0.6)' } },
+    { id: 'void',     name: 'Бездна',        cost: 150, pal: { light: '#e0e7ff', main: '#6366f1', dark: '#1e1b4b', core: '#818cf8', glow: 'rgba(99,102,241,0.65)' } }
   ];
 
   const PICKAXE_SKINS = [
-    { id: 'default', name: 'Стальная', cost: 0, color: '#94a3b8' },
-    { id: 'gold', name: 'Золотая', cost: 25, color: '#facc15' },
-    { id: 'emerald', name: 'Изумрудная', cost: 45, color: '#10b981' },
-    { id: 'plasma', name: 'Плазменная', cost: 70, color: '#38bdf8' },
-    { id: 'galaxy', name: 'Галактическая', cost: 120, color: '#e879f9' }
+    { id: 'wood',  name: 'Дерево', cost: 0,  color: '#a16207' },
+    { id: 'steel', name: 'Сталь',  cost: 15, color: '#94a3b8' },
+    { id: 'gold',  name: 'Золото', cost: 40, color: '#facc15' },
+    { id: 'neon',  name: 'Неон',   cost: 80, color: '#38bdf8' }
   ];
 
   const THEMES = [
-    { id: 'cave', name: 'Классик пещера', cost: 0, bgTop: '#070912', bgBot: '#0f1428', brick: '#11162b', floorTop: '#242c49', floor: '#101425' },
-    { id: 'magma', name: 'Магмовая шахта', cost: 40, bgTop: '#160908', bgBot: '#29100c', brick: '#22100d', floorTop: '#5c2116', floor: '#1a0b09' },
-    { id: 'ice', name: 'Ледяной грот', cost: 65, bgTop: '#06121d', bgBot: '#0d2538', brick: '#0e2234', floorTop: '#1d4d70', floor: '#0a1826' },
-    { id: 'obsidian', name: 'Обсидиановый зал', cost: 100, bgTop: '#0c0814', bgBot: '#1b112e', brick: '#170f26', floorTop: '#3e2963', floor: '#120b1f' }
+    { id: 'cavern', name: 'Тёмная пещера', cost: 0,  bgTop: '#0b1021', bgBot: '#060810', brick: '#11162b', floor: '#0e1324', floorTop: '#243054' },
+    { id: 'magma',  name: 'Магма',         cost: 30, bgTop: '#1f0c0e', bgBot: '#0d0405', brick: '#2a1114', floor: '#1c0b0d', floorTop: '#7f1d1d' },
+    { id: 'frost',  name: 'Ледник',        cost: 45, bgTop: '#0a1929', bgBot: '#040b14', brick: '#10263d', floor: '#0c1f33', floorTop: '#0284c7' },
+    { id: 'abyss',  name: 'Бездна',        cost: 70, bgTop: '#120b24', bgBot: '#06040f', brick: '#1b1133', floor: '#110a21', floorTop: '#6d28d9' }
   ];
 
   const STORY_CHAPTERS = [
-    { req: 0, title: 'Глава 1: Первый удар', text: 'Ты спускаешься в заброшенную шахту. Впереди — лишь одинокий факел и древний кристалл.' },
-    { req: 4450, title: 'Глава 2: Медная жила', text: 'Кристалл меняет цвет. Стены откликаются гулом — шахта жива.' },
-    { req: 122390, title: 'Глава 3: Шёпот аметиста', text: 'На колоннах проступают руны. Кто-то добывал здесь свет задолго до тебя.' },
-    { req: 3100000, title: 'Глава 4: Сердце пещеры', text: 'Рубиновое сияние согревает камень. Глубина становится бесконечной.' },
-    { req: 85000000, title: 'Глава 5: Эхо алмаза', text: 'Воздух звенит, словно стекло. Ты близок к разгадке Эфирной жилы.' }
+    { title: 'Глава 1: Первый удар',     req: 0,        text: 'Ты спустился в заброшенную шахту со старой киркой. В глубине светится первый кристалл.' },
+    { title: 'Глава 2: Тёплые факелы',   req: 5785,     text: 'Каменная порода уступила место медной жиле. Пещера оживает и отдаёт первые сокровища.' },
+    { title: 'Глава 3: Глубокие жилы',   req: 32539,    text: 'Железный пласт оказался прочнее, но твоя кирка поёт в темноте.' },
+    { title: 'Глава 4: Фиолетовое эхо',  req: 159107,   text: 'Аметистовые кристаллы шепчут древние руны. Скоро откроется путь к перерождению.' },
+    { title: 'Глава 5: Сердце недр',     req: 680000,   text: 'Изумрудный свет озаряет своды. Ты становишься легендой этой шахты.' },
+    { title: 'Глава 6: Звёздная пыль',   req: 11500000, text: 'Золотые и алмазные жилы сияют ярче солнца. Твой путь уходит к самой Эфирной жиле.' }
   ];
 
   const ACHIEVEMENTS = [
-    { id: 'c1', name: 'Первые искры', desc: '100 кликов', reward: 3, check: s => s.totalClicks >= 100, prog: s => [s.totalClicks, 100] },
-    { id: 'c2', name: 'Шахтёр', desc: '1 000 кликов', reward: 8, check: s => s.totalClicks >= 1000, prog: s => [s.totalClicks, 1000] },
-    { id: 'c3', name: 'Стальные пальцы', desc: '5 000 кликов', reward: 15, check: s => s.totalClicks >= 5000, prog: s => [s.totalClicks, 5000] },
-    { id: 'c4', name: 'Мастер кирки', desc: '15 000 кликов', reward: 30, check: s => s.totalClicks >= 15000, prog: s => [s.totalClicks, 15000] },
-    { id: 'k1', name: 'Первая горсть', desc: '2 500 ♦ всего', reward: 4, check: s => s.lifetime >= 2500, prog: s => [s.lifetime, 2500] },
-    { id: 'k2', name: 'Склад кристаллов', desc: '50 000 ♦ всего', reward: 10, check: s => s.lifetime >= 50000, prog: s => [s.lifetime, 50000] },
-    { id: 'k3', name: 'Кристальный барон', desc: '1 000 000 ♦ всего', reward: 20, check: s => s.lifetime >= 1e6, prog: s => [s.lifetime, 1e6] },
-    { id: 'k4', name: 'Повелитель жил', desc: '100 000 000 ♦ всего', reward: 40, check: s => s.lifetime >= 1e8, prog: s => [s.lifetime, 1e8] },
-    { id: 'k5', name: 'Легенда недр', desc: '10B ♦ всего', reward: 75, check: s => s.lifetime >= 1e10, prog: s => [s.lifetime, 1e10] },
-    { id: 'f1', name: 'Первая Лихорадка', desc: 'Активируй 3 Лихорадки', reward: 5, check: s => s.fevers >= 3, prog: s => [s.fevers, 3] },
-    { id: 'f2', name: 'Жар пещеры', desc: 'Активируй 15 Лихорадок', reward: 18, check: s => s.fevers >= 15, prog: s => [s.fevers, 15] },
-    { id: 'f3', name: 'Неудержимый', desc: 'Активируй 40 Лихорадок', reward: 35, check: s => s.fevers >= 40, prog: s => [s.fevers, 40] },
-    { id: 'm1', name: 'Карман звенит', desc: 'Собери 50 🪙 всего', reward: 6, check: s => s.totalCoins >= 50, prog: s => [s.totalCoins, 50] },
-    { id: 'm2', name: 'Коллекционер монет', desc: 'Собери 250 🪙 всего', reward: 20, check: s => s.totalCoins >= 250, prog: s => [s.totalCoins, 250] },
-    { id: 'r1', name: 'Новое дыхание', desc: '1 перерождение', reward: 12, check: s => s.prestiges >= 1, prog: s => [s.prestiges, 1] },
-    { id: 'r2', name: 'Вечный шахтёр', desc: '5 перерождений', reward: 40, check: s => s.prestiges >= 5, prog: s => [s.prestiges, 5] },
-    { id: 'sk1', name: 'Первый стиль', desc: 'Купи 1 любой скин', reward: 5, check: s => countSkins(s) >= 4, prog: s => [Math.max(0, countSkins(s) - 3), 1] },
-    { id: 'sk2', name: 'Модник шахты', desc: 'Купи 5 любых скинов', reward: 25, check: s => countSkins(s) >= 8, prog: s => [Math.max(0, countSkins(s) - 3), 5] }
+    { id: 'a1',  name: 'Первые шаги',       desc: 'Сделай 10 кликов',           reward: 3,  check: s => s.totalClicks >= 10,    prog: s => [s.totalClicks, 10] },
+    { id: 'a2',  name: 'Усердный шахтёр',   desc: 'Сделай 100 кликов',          reward: 5,  check: s => s.totalClicks >= 100,   prog: s => [s.totalClicks, 100] },
+    { id: 'a3',  name: 'Мастер удара',      desc: 'Сделай 500 кликов',          reward: 10, check: s => s.totalClicks >= 500,   prog: s => [s.totalClicks, 500] },
+    { id: 'a4',  name: 'Тысячник',          desc: 'Заработай 1 000 ♦',          reward: 5,  check: s => s.lifetime >= 1000,     prog: s => [s.lifetime, 1000] },
+    { id: 'a5',  name: 'Медная эра',        desc: 'Заработай 6 000 ♦',          reward: 8,  check: s => s.lifetime >= 6000,     prog: s => [s.lifetime, 6000] },
+    { id: 'a6',  name: 'Богатый рудник',    desc: 'Заработай 50 000 ♦',         reward: 15, check: s => s.lifetime >= 50000,    prog: s => [s.lifetime, 50000] },
+    { id: 'a7',  name: 'Магнат глубин',     desc: 'Заработай 500 000 ♦',        reward: 25, check: s => s.lifetime >= 500000,   prog: s => [s.lifetime, 500000] },
+    { id: 'a8',  name: 'Первая монетка',    desc: 'Собери 10 🪙 всего',         reward: 5,  check: s => s.totalCoins >= 10,     prog: s => [s.totalCoins, 10] },
+    { id: 'a9',  name: 'Коллекционер',      desc: 'Собери 50 🪙 всего',         reward: 12, check: s => s.totalCoins >= 50,     prog: s => [s.totalCoins, 50] },
+    { id: 'a10', name: 'Огненная лихорадка',desc: 'Активируй лихорадку 1 раз',  reward: 5,  check: s => s.fevers >= 1,          prog: s => [s.fevers, 1] },
+    { id: 'a11', name: 'Жар пещеры',        desc: 'Активируй лихорадку 5 раз',  reward: 12, check: s => s.fevers >= 5,          prog: s => [s.fevers, 5] },
+    { id: 'a12', name: 'Новое рождение',    desc: 'Сделай 1 перерождение',      reward: 20, check: s => s.prestiges >= 1,       prog: s => [s.prestiges, 1] }
   ];
 
-  // ==================== СОСТОЯНИЕ ====================
-  const SAVE_KEY = 'crystal_mine_save_v4';
-  const defaultState = () => ({
-    crystals: 0,
-    lifetime: 0,
-    coins: 10,
-    totalCoins: 10,
-    runes: 0,
-    prestiges: 0,
-    totalClicks: 0,
-    fevers: 0,
-    pickaxes: {},
-    buildings: {},
-    lab: {},
-    achievements: {},
-    ownedCrystalSkins: { default: true },
-    ownedPickaxeSkins: { default: true },
-    ownedThemes: { cave: true },
-    crystalSkin: 'default',
-    pickaxeSkin: 'default',
-    theme: 'cave',
-    lang: 'ru',
-    soundOn: true,
-    fxOn: true
-  });
+  function defaultState() {
+    return {
+      crystals: 0,
+      lifetime: 0,
+      coins: 0,
+      totalCoins: 0,
+      totalClicks: 0,
+      totalCrits: 0,
+      molesCaught: 0,
+      bossesDefeated: 0,
+      playTime: 0,
+      dailyClaimedAt: 0,
+      fevers: 0,
+      runes: 0,
+      prestiges: 0,
+      pickaxes: {},
+      buildings: {},
+      lab: {},
+      runePerks: {},
+      relics: {},
+      ownedCrystalSkins: { classic: true },
+      ownedPickaxeSkins: { wood: true },
+      ownedThemes: { cavern: true },
+      crystalSkin: 'classic',
+      pickaxeSkin: 'wood',
+      theme: 'cavern',
+      achievements: {},
+      lang: 'ru',
+      soundOn: true,
+      soundVol: 0.7,
+      fxOn: true,
+      shakeOn: true,
+      numsOn: true,
+      bgAnimOn: true
+    };
+  }
 
   function loadState() {
+    const def = defaultState();
     try {
       const raw = localStorage.getItem(SAVE_KEY);
-      if (!raw) return defaultState();
-      const s = Object.assign(defaultState(), JSON.parse(raw));
-      ['pickaxes', 'buildings', 'lab', 'achievements', 'ownedCrystalSkins', 'ownedPickaxeSkins', 'ownedThemes'].forEach(k => {
-        if (!s[k] || typeof s[k] !== 'object') s[k] = defaultState()[k];
+      if (!raw) return def;
+      const parsed = JSON.parse(raw);
+      return Object.assign({}, def, parsed, {
+        pickaxes: parsed.pickaxes || {},
+        buildings: parsed.buildings || {},
+        lab: parsed.lab || {},
+        runePerks: parsed.runePerks || {},
+        relics: parsed.relics || {},
+        ownedCrystalSkins: Object.assign({ classic: true }, parsed.ownedCrystalSkins),
+        ownedPickaxeSkins: Object.assign({ wood: true }, parsed.ownedPickaxeSkins),
+        ownedThemes: Object.assign({ cavern: true }, parsed.ownedThemes),
+        achievements: parsed.achievements || {}
       });
-      return s;
     } catch (e) {
-      return defaultState();
+      return def;
     }
   }
 
@@ -699,14 +989,14 @@
   // ==================== ЗВУК (МЯГКИЙ) ====================
   let audioCtx = null;
   function playTone(freq, dur = 0.06, vol = 0.035, type = 'triangle') {
-    if (!state.soundOn) return;
+    if (!state.soundOn || state.soundVol <= 0) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol * (state.soundVol ?? 0.7), audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -729,13 +1019,41 @@
     return Math.floor(item.baseCost * Math.pow(item.costMult, lvl));
   }
 
+  let buyMult = 1; // 1 | 10 | 'max'
+  function getBulkCost(item, lvl, count) {
+    let total = 0;
+    for (let i = 0; i < count; i++) total += getItemCost(item, lvl + i);
+    return total;
+  }
+  function getMaxAffordable(item, lvl) {
+    let count = 0, total = 0;
+    while (count < 100) {
+      const c = getItemCost(item, lvl + count);
+      if (total + c > state.crystals) break;
+      total += c;
+      count++;
+    }
+    return { count, total };
+  }
+
   let fever = 0;
   let feverActive = false;
   let squash = 0;
   let pickSwing = 0;
+  let shakeTime = 0;
+  let combo = 1.0;
+  let comboTimer = 0;
+  let goldVeinTimer = 0;
+  let goldVeinCooldown = 75;
   let particles = [];
   let floatTexts = [];
   let currentTab = 'pickaxes';
+  // Случайный крот, босс-жила и питомец-висп
+  let moleEvent = null; // { x, y, hp, maxHp, timer, dir }
+  let moleCooldown = 35;
+  let bossVein = null;  // { hp, maxHp, timer, tierIdx }
+  let lastTierIdx = 0;
+  let wispTimer = 0;
 
   function getCurrentTierIndex() {
     let idx = 0;
@@ -746,16 +1064,19 @@
   }
 
   function getGlobalMult() {
-    const runeMult = 1 + state.runes * 0.2;
+    const runeMult = 1 + state.runes * 0.35;
+    const runePerkMult = 1 + (state.runePerks.rp3 || 0) * 0.15;
+    const relicMult = state.relics.rel4 ? 1.25 : 1;
     const labMult = 1 + (state.lab.l4 || 0) * 0.15;
     const feverMult = feverActive ? (state.lab.l1 ? 2.5 : 2) : 1;
-    return runeMult * labMult * feverMult;
+    return runeMult * runePerkMult * relicMult * labMult * feverMult;
   }
 
   function getCPC() {
     let base = 1;
     PICKAXE_UPGRADES.forEach(p => { base += (state.pickaxes[p.id] || 0) * p.cpc; });
-    return base * getGlobalMult();
+    const veinMult = goldVeinTimer > 0 ? 3 : 1;
+    return base * getGlobalMult() * combo * veinMult;
   }
 
   function getCPS() {
@@ -765,20 +1086,32 @@
   }
 
   function getCritChance() {
-    let c = 0.05 + (state.lab.l3 || 0) * 0.02;
+    let c = 0.05 + (state.lab.l3 || 0) * 0.02 + (state.relics.rel3 ? 0.03 : 0);
     PICKAXE_UPGRADES.forEach(p => { if (p.crit) c += (state.pickaxes[p.id] || 0) * p.crit; });
     return Math.min(0.75, c);
   }
 
   function getCritMult() {
-    let m = 2.5;
+    let m = 2.5 + (state.relics.rel1 ? 0.4 : 0);
     PICKAXE_UPGRADES.forEach(p => { if (p.critMult) m += (state.pickaxes[p.id] || 0) * p.critMult; });
     return m;
   }
 
+  function tryDropRelic(x, y) {
+    const unowned = RELICS.filter(r => !state.relics[r.id]);
+    if (unowned.length === 0) return;
+    const t = I18N[state.lang] || I18N.ru;
+    const rel = unowned[Math.floor(Math.random() * unowned.length)];
+    state.relics[rel.id] = true;
+    showToast(`${rel.icon} ${t.relicGot}: ${rel.name}!`);
+    if (x != null && y != null) spawnFloatText(x, y - 20, `${rel.icon} ${rel.name}`, '#e879f9');
+    playTone(780, 0.2, 0.05, 'sine');
+    saveState();
+  }
+
   function getPrestigeGain() {
-    if (state.lifetime < 50000) return 0;
-    return Math.floor(Math.pow(state.lifetime / 50000, 0.45));
+    if (state.lifetime < 68000) return 0;
+    return Math.max(1, Math.floor(Math.pow(state.lifetime / 68000, 0.52) * 1.35));
   }
 
   function showToast(msg) {
@@ -836,36 +1169,23 @@
   }
 
   function spawnFloatText(x, y, text, color) {
+    if (!state.numsOn) return;
     floatTexts.push({ x, y, text, color, life: 0.75, maxLife: 0.75 });
   }
 
   function drawScene(time) {
+    const animT = state.bgAnimOn ? time : 0;
     const tierIdx = getCurrentTierIndex();
     const tier = CRYSTAL_TIERS[tierIdx];
     const skinObj = CRYSTAL_SKINS.find(s => s.id === state.crystalSkin);
-    const pal = (skinObj && skinObj.pal) ? skinObj.pal : tier.pal;
+    const basePal = (skinObj && skinObj.pal) ? skinObj.pal : tier.pal;
+    const pal = goldVeinTimer > 0 ? { light: '#fef9c3', main: '#facc15', dark: '#854d0e', core: '#fde047', glow: 'rgba(250,204,21,0.65)' } : basePal;
     const theme = THEMES.find(t => t.id === state.theme) || THEMES[0];
     const floorY = Math.floor(H * 0.8);
 
-    // Фон пещеры
-    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-    bgGrad.addColorStop(0, theme.bgTop);
-    bgGrad.addColorStop(1, theme.bgBot);
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, W, H);
-
-    // Кирпичная кладка
-    const bw = 22, bh = 12;
-    for (let row = 0; row * bh < floorY; row++) {
-      const off = (row % 2) * (bw / 2);
-      for (let col = -1; col * bw < W + bw; col++) {
-        const bx = Math.floor(col * bw + off);
-        const by = row * bh;
-        ctx.fillStyle = theme.brick;
-        ctx.fillRect(bx + 1, by + 1, bw - 2, bh - 2);
-        ctx.fillStyle = 'rgba(255,255,255,0.025)';
-        ctx.fillRect(bx + 1, by + 1, bw - 2, 1);
-      }
+    ctx.save();
+    if (state.shakeOn && shakeTime > 0) {
+      ctx.translate((Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4);
     }
 
     // Деревянные балки под потолком + покосившаяся отвалившаяся доска
@@ -1114,31 +1434,178 @@
     ];
     drawPoly(lightPts, 0.90, pal.light);
 
-    // Тонкая светлая прожилка внутри кристалла
-    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(-baseR * 0.10, -baseR * 1.12);
-    ctx.lineTo(baseR * 0.04, -baseR * 0.18);
-    ctx.lineTo(-baseR * 0.12, baseR * 0.62);
-    ctx.stroke();
-
-    // Пиксельные блики
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(Math.floor(-baseR * 0.30), Math.floor(-baseR * 0.70), Math.max(2, Math.floor(baseR * 0.14)), Math.max(4, Math.floor(baseR * 0.28)));
-    ctx.fillRect(Math.floor(-baseR * 0.16), Math.floor(-baseR * 0.42), 2, 2);
+    // Уникальные визуальные эффекты для каждого скина кристалла (чем дороже — тем круче!)
+    if (state.crystalSkin === 'amethyst') {
+      for (let i = 0; i < 4; i++) {
+        const a = time * 1.4 + i * Math.PI * 0.5;
+        const sx = Math.cos(a) * baseR * 0.98;
+        const sy = Math.sin(a * 1.2) * baseR * 0.72;
+        ctx.fillStyle = '#f3e8ff';
+        ctx.fillRect(Math.floor(sx - 1), Math.floor(sy - 1), 3, 3);
+      }
+    } else if (state.crystalSkin === 'emerald') {
+      for (let i = 0; i < 4; i++) {
+        const a = time * 2.1 + i * Math.PI * 0.5;
+        const sx = Math.cos(a) * baseR * 1.15;
+        const sy = Math.sin(a) * baseR * 0.42;
+        ctx.fillStyle = '#064e3b';
+        ctx.fillRect(Math.floor(sx - 2), Math.floor(sy - 2), 5, 5);
+        ctx.fillStyle = '#34d399';
+        ctx.fillRect(Math.floor(sx - 1), Math.floor(sy - 1), 3, 3);
+      }
+    } else if (state.crystalSkin === 'ruby') {
+      for (let i = 0; i < 5; i++) {
+        const f = ((time * 1.8 + i * 0.2) % 1);
+        const sx = Math.sin(i * 2.4 + time * 3) * baseR * 0.6;
+        const sy = baseR * 0.85 - f * baseR * 2.1;
+        ctx.globalAlpha = 1 - f;
+        ctx.fillStyle = i % 2 === 0 ? '#fde047' : '#fb7185';
+        ctx.fillRect(Math.floor(sx - 1), Math.floor(sy - 1), 3, 3);
+      }
+      ctx.globalAlpha = 1;
+    } else if (state.crystalSkin === 'storm') {
+      ctx.strokeStyle = '#cffafe';
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < 2; i++) {
+        const ang = time * 4 + i * Math.PI;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * baseR * 0.85, Math.sin(ang) * baseR * 0.85);
+        ctx.lineTo(Math.cos(ang + 0.35) * baseR * 1.25, Math.sin(ang + 0.35) * baseR * 1.1);
+        ctx.lineTo(Math.cos(ang + 0.7) * baseR * 0.9, Math.sin(ang + 0.7) * baseR * 0.95);
+        ctx.stroke();
+      }
+    } else if (state.crystalSkin === 'nova') {
+      ctx.save();
+      ctx.rotate(time * 0.8);
+      ctx.fillStyle = 'rgba(254,240,138,0.65)';
+      for (let i = 0; i < 8; i++) {
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-1, -baseR * 1.65, 2, baseR * 0.38);
+      }
+      ctx.restore();
+    } else if (state.crystalSkin === 'void') {
+      ctx.strokeStyle = 'rgba(165,180,252,0.8)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, baseR * 1.38, baseR * 0.36, time * 0.9, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(99,102,241,0.65)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, baseR * 1.2, baseR * 0.44, -time * 1.1, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     ctx.restore();
 
-    // Анимированная кирка при ударе
-    if (pickSwing > 0.01) {
-      const pSkin = PICKAXE_SKINS.find(s => s.id === state.pickaxeSkin) || PICKAXE_SKINS[0];
+    // Питомец-висп (летает вокруг кристалла)
+    const wx = cx + Math.cos(time * 1.9) * (baseR * 1.45);
+    const wy = cy + Math.sin(time * 3.1) * (baseR * 0.55) - baseR * 0.15;
+    const wg = ctx.createRadialGradient(wx, wy, 1, wx, wy, 12);
+    wg.addColorStop(0, 'rgba(125,211,252,0.7)');
+    wg.addColorStop(1, 'transparent');
+    ctx.fillStyle = wg;
+    ctx.beginPath(); ctx.arc(wx, wy, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#070912';
+    ctx.fillRect(Math.floor(wx - 3), Math.floor(wy - 3), 6, 6);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillRect(Math.floor(wx - 2), Math.floor(wy - 2), 4, 4);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(Math.floor(wx - 1), Math.floor(wy - 1), 2, 2);
+
+    // Полоска HP и таймер Босс-жилы
+    if (bossVein) {
+      const t = I18N[state.lang] || I18N.ru;
+      const bw = Math.min(120, Math.floor(W * 0.52));
+      const bx = Math.floor(cx - bw / 2);
+      const by = Math.max(28, Math.floor(cy - baseR * 2.15));
+      const hpPct = Math.max(0, bossVein.hp / bossVein.maxHp);
+      ctx.fillStyle = 'rgba(7,9,18,0.9)';
+      ctx.fillRect(bx - 2, by - 2, bw + 4, 10);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx - 1.5, by - 1.5, bw + 3, 9);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(bx, by, Math.floor(bw * hpPct), 6);
+      ctx.font = 'bold 6px "Press Start 2P", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#000';
+      ctx.fillText(`${t.bossLabel} ${bossVein.hp}/${bossVein.maxHp} · ${Math.ceil(bossVein.timer)}s`, Math.floor(cx) + 1, by - 4);
+      ctx.fillStyle = '#fca5a5';
+      ctx.fillText(`${t.bossLabel} ${bossVein.hp}/${bossVein.maxHp} · ${Math.ceil(bossVein.timer)}s`, Math.floor(cx), by - 5);
+    }
+
+    // Случайное событие: Золотой крот-шахтёр (улучшенный пиксель-арт)
+    if (moleEvent) {
+      const mx = Math.floor(moleEvent.x);
+      const my = Math.floor(moleEvent.y);
+      const hop = Math.abs(Math.sin(time * 9)) * 2;
+      const d = moleEvent.dir >= 0 ? 1 : -1;
+
       ctx.save();
-      ctx.translate(cx + baseR * 1.1, cy - baseR * 0.3);
-      ctx.rotate(-0.9 + (1 - pickSwing) * 1.15);
+      ctx.translate(mx, Math.floor(my - hop));
+
+      // Мягкая золотая аура вокруг крота
+      const mg = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
+      mg.addColorStop(0, 'rgba(250,204,21,0.55)');
+      mg.addColorStop(1, 'transparent');
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
+
+      // Тень на полу
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(-9, Math.floor(9 + hop), 18, 3);
+
+      // Золотой мешок за спиной
+      ctx.fillStyle = '#070912';
+      ctx.fillRect(-d * 10 - 3, -3, 7, 9);
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(-d * 10 - 2, -2, 5, 7);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(-d * 10 - 1, -1, 3, 2);
+
+      // Тело крота (тёмная обводка + коричнево-золотой мех)
+      ctx.fillStyle = '#070912';
+      ctx.fillRect(-9, -7, 18, 16);
       ctx.fillStyle = '#78350f';
-      ctx.fillRect(-2, -16, 4, 24);
-      ctx.fillStyle = pSkin.color;
-      ctx.fillRect(-12, -18, 24, 5);
+      ctx.fillRect(-8, -6, 16, 14);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(-6, -4, 12, 10);
+      // Светлое пузико
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(-4, 2, 8, 5);
+
+      // Шахтёрская каска с горящим фонариком
+      ctx.fillStyle = '#070912';
+      ctx.fillRect(-8, -11, 16, 6);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-7, -10, 14, 4);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(-5, -9, 10, 2);
+      // Козырёк и фонарик
+      ctx.fillStyle = '#eab308';
+      ctx.fillRect(d > 0 ? 4 : -9, -7, 5, 2);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(d > 0 ? 4 : -6, -10, 3, 3);
+
+      // Глазки и розовый носик
+      ctx.fillStyle = '#070912';
+      ctx.fillRect(d > 0 ? 1 : -4, -3, 2, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(d > 0 ? 1 : -4, -3, 1, 1);
+      ctx.fillStyle = '#fb7185';
+      ctx.fillRect(d > 0 ? 5 : -8, -1, 3, 2);
+
+      // Лапки
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(-7, 7, 4, 2);
+      ctx.fillRect(3, 7, 4, 2);
+
+      // Счётчик HP над каской
+      ctx.font = 'bold 6px "Press Start 2P", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#000';
+      ctx.fillText(`${moleEvent.hp}/${moleEvent.maxHp}`, 1, -14);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillText(`${moleEvent.hp}/${moleEvent.maxHp}`, 0, -15);
       ctx.restore();
     }
 
@@ -1161,6 +1628,7 @@
       ctx.fillText(f.text, Math.floor(f.x), Math.floor(f.y));
     });
     ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
   // ==================== ИНТЕРФЕЙС И ВКЛАДКИ ====================
@@ -1174,14 +1642,14 @@
     const idx = getCurrentTierIndex();
     const cur = CRYSTAL_TIERS[idx];
     const next = CRYSTAL_TIERS[idx + 1];
-    document.getElementById('tier-name').textContent = cur.name;
+    document.getElementById('tier-name').textContent = getTierName(idx);
     if (next) {
       const pct = Math.min(100, Math.max(0, ((state.lifetime - cur.req) / (next.req - cur.req)) * 100));
-      document.getElementById('tier-pair').textContent = `${cur.name} → ${next.name}`;
+      document.getElementById('tier-pair').textContent = `${getTierName(idx)} → ${getTierName(idx + 1)}`;
       document.getElementById('tier-pct').textContent = `${Math.floor(pct)}%`;
       document.getElementById('tier-bar-fill').style.width = `${pct}%`;
     } else {
-      document.getElementById('tier-pair').textContent = `${cur.name} (${t.maxTier})`;
+      document.getElementById('tier-pair').textContent = `${getTierName(idx)} (${t.maxTier})`;
       document.getElementById('tier-pct').textContent = '100%';
       document.getElementById('tier-bar-fill').style.width = '100%';
     }
@@ -1190,9 +1658,26 @@
     document.getElementById('fever-bar-fill').style.width = `${fever}%`;
     document.getElementById('fever-wrap').classList.toggle('fever-active', feverActive);
 
+    const cp = document.getElementById('combo-pill');
+    if (combo > 1.02) { cp.classList.add('show'); cp.textContent = `COMBO x${combo.toFixed(1)}`; }
+    else { cp.classList.remove('show'); }
+
+    const gv = document.getElementById('gold-vein-pill');
+    if (goldVeinTimer > 0) { gv.classList.add('show'); gv.textContent = `✨ x3 · ${Math.ceil(goldVeinTimer)}s`; }
+    else { gv.classList.remove('show'); }
+
     const pGain = getPrestigeGain();
     document.getElementById('prestige-gain').textContent = pGain;
     document.getElementById('btn-prestige').disabled = pGain <= 0;
+
+    // Живое обновление подсветки кнопок покупки (.can-buy) в открытой вкладке
+    document.querySelectorAll('#tab-content .buy-btn[data-cost]').forEach(btn => {
+      const cost = Number(btn.dataset.cost);
+      const curr = btn.dataset.currency || 'crystals';
+      if (btn.disabled) return;
+      const can = curr === 'coins' ? state.coins >= cost : (curr === 'runes' ? state.runes >= cost : state.crystals >= cost);
+      btn.classList.toggle('can-buy', can);
+    });
   }
 
   function applyLanguage() {
@@ -1215,6 +1700,10 @@
     document.getElementById('lbl-fx').textContent = t.fx;
     document.getElementById('toggle-sound').textContent = state.soundOn ? t.on : t.off;
     document.getElementById('toggle-fx').textContent = state.fxOn ? t.on : t.off;
+    document.getElementById('toggle-shake').textContent = state.shakeOn ? t.on : t.off;
+    document.getElementById('toggle-nums').textContent = state.numsOn ? t.on : t.off;
+    document.getElementById('toggle-bganim').textContent = state.bgAnimOn ? t.on : t.off;
+    document.getElementById('vol-slider').value = Math.round((state.soundVol ?? 0.7) * 100);
     document.getElementById('btn-close-settings').textContent = t.close;
     document.getElementById('btn-sound').textContent = state.soundOn ? '🔊' : '🔇';
     document.querySelectorAll('.lang-btn[data-lang]').forEach(b => {
@@ -1230,20 +1719,36 @@
     box.innerHTML = '';
 
     if (currentTab === 'pickaxes') {
+      const mb = document.createElement('div');
+      mb.className = 'buy-mult-bar';
+      [1, 10, 'max'].forEach(m => {
+        const b = document.createElement('button');
+        b.className = 'buy-mult-btn' + (buyMult === m ? ' active' : '');
+        b.textContent = m === 'max' ? 'MAX' : `x${m}`;
+        b.onclick = () => { buyMult = m; renderTab(); };
+        mb.appendChild(b);
+      });
+      box.appendChild(mb);
+
       PICKAXE_UPGRADES.forEach(p => {
         const lvl = state.pickaxes[p.id] || 0;
-        const cost = getItemCost(p, lvl);
+        let qty = buyMult === 'max' ? getMaxAffordable(p, lvl).count : buyMult;
+        if (qty < 1) qty = 1;
+        const cost = getBulkCost(p, lvl, qty);
         const can = state.crystals >= cost;
+        const txt = trItem('p', p);
         const card = document.createElement('div');
         card.className = 'item-card';
-        card.innerHTML = `<div class="item-info"><div class="item-title">${p.name}<span class="lvl">x${lvl}</span></div><div class="item-desc">${p.desc}</div></div>`;
+        card.innerHTML = `<div class="item-info"><div class="item-title">${txt.name}<span class="lvl">x${lvl}</span></div><div class="item-desc">${txt.desc}</div></div>`;
         const btn = document.createElement('button');
         btn.className = 'buy-btn' + (can ? ' can-buy' : '');
-        btn.textContent = `${fmt(cost)} ♦`;
+        btn.dataset.cost = cost;
+        btn.dataset.currency = 'crystals';
+        btn.textContent = qty > 1 ? `+${qty} · ${fmt(cost)} ♦` : `${fmt(cost)} ♦`;
         btn.onclick = () => {
           if (state.crystals >= cost) {
             state.crystals -= cost;
-            state.pickaxes[p.id] = lvl + 1;
+            state.pickaxes[p.id] = lvl + qty;
             playTone(520, 0.08, 0.04);
             renderTab(); updateHUD(); saveState();
           }
@@ -1252,20 +1757,36 @@
         box.appendChild(card);
       });
     } else if (currentTab === 'mine') {
+      const mb = document.createElement('div');
+      mb.className = 'buy-mult-bar';
+      [1, 10, 'max'].forEach(m => {
+        const b = document.createElement('button');
+        b.className = 'buy-mult-btn' + (buyMult === m ? ' active' : '');
+        b.textContent = m === 'max' ? 'MAX' : `x${m}`;
+        b.onclick = () => { buyMult = m; renderTab(); };
+        mb.appendChild(b);
+      });
+      box.appendChild(mb);
+
       MINE_BUILDINGS.forEach(b => {
         const lvl = state.buildings[b.id] || 0;
-        const cost = getItemCost(b, lvl);
+        let qty = buyMult === 'max' ? getMaxAffordable(b, lvl).count : buyMult;
+        if (qty < 1) qty = 1;
+        const cost = getBulkCost(b, lvl, qty);
         const can = state.crystals >= cost;
+        const txt = trItem('b', b);
         const card = document.createElement('div');
         card.className = 'item-card';
-        card.innerHTML = `<div class="item-info"><div class="item-title">${b.name}<span class="lvl">x${lvl}</span></div><div class="item-desc">${b.desc}</div></div>`;
+        card.innerHTML = `<div class="item-info"><div class="item-title">${txt.name}<span class="lvl">x${lvl}</span></div><div class="item-desc">${txt.desc}</div></div>`;
         const btn = document.createElement('button');
         btn.className = 'buy-btn' + (can ? ' can-buy' : '');
-        btn.textContent = `${fmt(cost)} ♦`;
+        btn.dataset.cost = cost;
+        btn.dataset.currency = 'crystals';
+        btn.textContent = qty > 1 ? `+${qty} · ${fmt(cost)} ♦` : `${fmt(cost)} ♦`;
         btn.onclick = () => {
           if (state.crystals >= cost) {
             state.crystals -= cost;
-            state.buildings[b.id] = lvl + 1;
+            state.buildings[b.id] = lvl + qty;
             playTone(460, 0.09, 0.04);
             renderTab(); updateHUD(); saveState();
           }
@@ -1279,12 +1800,14 @@
         const maxed = lvl >= l.maxLvl;
         const cost = getItemCost(l, lvl);
         const can = !maxed && state.crystals >= cost;
+        const txt = trItem('l', l);
         const card = document.createElement('div');
         card.className = 'item-card';
-        card.innerHTML = `<div class="item-info"><div class="item-title">${l.name}<span class="lvl">${lvl}/${l.maxLvl}</span></div><div class="item-desc">${l.desc}</div></div>`;
+        card.innerHTML = `<div class="item-info"><div class="item-title">${txt.name}<span class="lvl">${lvl}/${l.maxLvl}</span></div><div class="item-desc">${txt.desc}</div></div>`;
         const btn = document.createElement('button');
         btn.className = 'buy-btn' + (can ? ' can-buy' : '') + (maxed ? ' equipped' : '');
         btn.disabled = maxed;
+        if (!maxed) { btn.dataset.cost = cost; btn.dataset.currency = 'crystals'; }
         btn.textContent = maxed ? t.done : `${fmt(cost)} ♦`;
         btn.onclick = () => {
           if (!maxed && state.crystals >= cost) {
@@ -1297,6 +1820,51 @@
         card.appendChild(btn);
         box.appendChild(card);
       });
+
+      // Магазин за Руны (перерождение)
+      const rh = document.createElement('div');
+      rh.className = 'section-title';
+      rh.textContent = `${t.runeShop} (${t.youHave}: ${state.runes} 💎)`;
+      box.appendChild(rh);
+      RUNE_PERKS.forEach(rp => {
+        const lvl = state.runePerks[rp.id] || 0;
+        const maxed = lvl >= rp.maxLvl;
+        const can = !maxed && state.runes >= rp.cost;
+        const txt = trItem('rp', rp);
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `<div class="item-info"><div class="item-title">${txt.name}<span class="lvl">${lvl}/${rp.maxLvl}</span></div><div class="item-desc">${txt.desc}</div></div>`;
+        const btn = document.createElement('button');
+        btn.className = 'buy-btn' + (can ? ' can-buy' : '') + (maxed ? ' equipped' : '');
+        btn.disabled = maxed;
+        if (!maxed) { btn.dataset.cost = rp.cost; btn.dataset.currency = 'runes'; }
+        btn.textContent = maxed ? t.done : `${rp.cost} 💎`;
+        btn.onclick = () => {
+          if (!maxed && state.runes >= rp.cost) {
+            state.runes -= rp.cost;
+            state.runePerks[rp.id] = lvl + 1;
+            playTone(720, 0.12, 0.045, 'sine');
+            renderTab(); updateHUD(); saveState();
+          }
+        };
+        card.appendChild(btn);
+        box.appendChild(card);
+      });
+
+      // Древние реликвии
+      const relH = document.createElement('div');
+      relH.className = 'section-title';
+      relH.textContent = t.relicsTitle;
+      box.appendChild(relH);
+      RELICS.forEach(rel => {
+        const owned = !!state.relics[rel.id];
+        const txt = trItem('rel', rel);
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.style.opacity = owned ? '1' : '0.45';
+        card.innerHTML = `<div class="item-info"><div class="item-title">${rel.icon} ${txt.name}</div><div class="item-desc">${owned ? txt.desc : t.relicHint}</div></div>`;
+        box.appendChild(card);
+      });
     } else if (currentTab === 'skins') {
       // Обменник
       const ex = document.createElement('div');
@@ -1305,6 +1873,8 @@
       ex.innerHTML = `<div class="item-info"><div class="item-title">${t.exchange}</div><div class="item-desc">${t.exchangeDesc}</div></div>`;
       const exBtn = document.createElement('button');
       exBtn.className = 'buy-btn coin-buy' + (canEx ? ' can-buy' : '');
+      exBtn.dataset.cost = 2200;
+      exBtn.dataset.currency = 'crystals';
       exBtn.textContent = '2.2K ♦ → 5 🪙';
       exBtn.onclick = () => {
         if (state.crystals >= 2200) {
@@ -1362,10 +1932,40 @@
         const unlocked = state.lifetime >= ch.req;
         const card = document.createElement('div');
         card.className = 'story-card' + (unlocked ? '' : ' locked');
-        card.innerHTML = `<div class="item-title">${ch.title}</div><div class="item-desc">${unlocked ? ch.text : 'Откроется на ' + fmt(ch.req) + ' ♦'}</div>`;
+        card.innerHTML = `<div class="item-title">${ch.title}</div><div class="item-desc">${unlocked ? ch.text : t.opensAt + ' ' + fmt(ch.req) + ' ♦'}</div>`;
         box.appendChild(card);
       });
     } else if (currentTab === 'goals') {
+      // Ежедневный сундук
+      const canDaily = (Date.now() - (state.dailyClaimedAt || 0)) >= 86400000;
+      const dailyCard = document.createElement('div');
+      dailyCard.className = 'item-card';
+      dailyCard.innerHTML = `<div class="item-info"><div class="item-title">🎁 Ежедневный сундук</div><div class="item-desc">${canDaily ? 'Забери +12 🪙 и шанс реликвии!' : 'Доступно раз в 24 часа'}</div></div>`;
+      const dBtn = document.createElement('button');
+      dBtn.className = 'buy-btn coin-buy' + (canDaily ? ' can-buy' : '');
+      dBtn.disabled = !canDaily;
+      dBtn.textContent = canDaily ? 'ОТКРЫТЬ' : 'ЖДИ';
+      dBtn.onclick = () => {
+        if (!canDaily) return;
+        state.dailyClaimedAt = Date.now();
+        state.coins += 12;
+        state.totalCoins += 12;
+        if (Math.random() < 0.35) tryDropRelic(W * 0.5, H * 0.45);
+        showToast('🎁 +12 🪙!');
+        playTone(720, 0.14, 0.05, 'sine');
+        renderTab(); updateHUD(); saveState();
+      };
+      dailyCard.appendChild(dBtn);
+      box.appendChild(dailyCard);
+
+      // Статистика шахты
+      const mins = Math.floor((state.playTime || 0) / 60);
+      const statCard = document.createElement('div');
+      statCard.className = 'goal-card';
+      statCard.innerHTML = `<div class="item-title">📊 Статистика</div>
+        <div class="item-desc">Кликов: ${fmt(state.totalClicks)} · Критов: ${fmt(state.totalCrits || 0)}<br>Кротов: ${state.molesCaught || 0} · Боссов: ${state.bossesDefeated || 0} · Время: ${mins} мин</div>`;
+      box.appendChild(statCard);
+
       ACHIEVEMENTS.forEach(a => {
         const done = !!state.achievements[a.id];
         const [cur, max] = a.prog(state);
@@ -1387,14 +1987,62 @@
     const x = (e.clientX - rect.left) / PIXEL_SCALE;
     const y = (e.clientY - rect.top) / PIXEL_SCALE;
 
+    // Клик по Золотому кроту
+    if (moleEvent && Math.hypot(x - moleEvent.x, y - moleEvent.y) < 22) {
+      const t = I18N[state.lang] || I18N.ru;
+      moleEvent.hp -= 1;
+      spawnParticles(x, y, '#fde047', 12);
+      playTone(620 + (moleEvent.maxHp - moleEvent.hp) * 40, 0.06, 0.04, 'sine');
+      if (moleEvent.hp <= 0) {
+        const bonus = Math.max(getCPC() * 40, getCPS() * 55);
+        state.crystals += bonus;
+        state.lifetime += bonus;
+        state.coins += 10;
+        state.totalCoins += 10;
+        state.molesCaught = (state.molesCaught || 0) + 1;
+        spawnFloatText(x, y - 14, '+10 🪙', '#fde047');
+        showToast(`${t.moleWin} +10 🪙`);
+        if (Math.random() < 0.60) tryDropRelic(x, y);
+        moleEvent = null;
+        moleCooldown = 55;
+      }
+      updateHUD();
+      return;
+    }
+
+    // Комбо-система
+    combo = Math.min(2.0, combo + 0.04);
+    comboTimer = 2.0;
+
     const isCrit = Math.random() < getCritChance();
+    if (isCrit) { state.totalCrits = (state.totalCrits || 0) + 1; shakeTime = 0.09; }
     const gain = getCPC() * (isCrit ? getCritMult() : 1);
     state.crystals += gain;
     state.lifetime += gain;
     state.totalClicks += 1;
 
+    // Урон по босс-жиле
+    if (bossVein) {
+      const t = I18N[state.lang] || I18N.ru;
+      bossVein.hp -= 1;
+      shakeTime = 0.07;
+      if (bossVein.hp <= 0) {
+        state.coins += 8;
+        state.totalCoins += 8;
+        state.bossesDefeated = (state.bossesDefeated || 0) + 1;
+        spawnParticles(W * 0.5, H * 0.5, '#fde047', 22);
+        showToast(t.bossWin);
+        tryDropRelic(W * 0.5, H * 0.45);
+        bossVein = null;
+      }
+    }
+
+    // Редкий шанс реликвии с обычного клика
+    if (Math.random() < 0.0025) tryDropRelic(x, y);
+
     // Шанс монетки
-    const coinChance = isCrit ? 0.30 : (state.lab.l2 ? 0.11 : 0.055);
+    const perkCoin = (state.runePerks.rp4 || 0) * 0.02 + (state.relics.rel2 ? 0.015 : 0);
+    const coinChance = (isCrit ? 0.30 : (state.lab.l2 ? 0.11 : 0.055)) + perkCoin;
     if (Math.random() < coinChance) {
       state.coins += 1;
       state.totalCoins += 1;
@@ -1404,7 +2052,7 @@
     // Лихорадка
     if (!feverActive) {
       const fBoost = state.lab.l5 ? 1.2 : 1;
-      fever = Math.min(100, fever + (isCrit ? 4.2 : 2.25) * fBoost);
+      fever = Math.min(100, fever + (isCrit ? 3.7 : 1.98) * fBoost);
       if (fever >= 100) {
         feverActive = true;
         state.fevers += 1;
@@ -1434,23 +2082,26 @@
   document.getElementById('btn-prestige').addEventListener('click', () => {
     const gain = getPrestigeGain();
     if (gain <= 0) return;
+    const t = I18N[state.lang] || I18N.ru;
     state.runes += gain;
     state.prestiges += 1;
     state.crystals = 0;
-    state.pickaxes = {};
+    state.pickaxes = state.runePerks.rp1 ? { p1: 3 } : {};
     state.buildings = {};
     fever = 0;
     feverActive = false;
     checkAchievements();
-    showToast(`✨ +${gain} рун`);
+    showToast(`✨ +${gain} ${t.runesGot}`);
     renderTab(); updateHUD(); saveState();
   });
 
   document.getElementById('btn-reset').addEventListener('click', () => {
+    const t = I18N[state.lang] || I18N.ru;
     state = defaultState();
     fever = 0; feverActive = false;
+    lastTierIdx = 0; bossVein = null; moleEvent = null; moleCooldown = 35;
     saveState(); applyLanguage();
-    showToast('Прогресс сброшен');
+    showToast(t.resetDone);
   });
 
   // Подсказка монетки на тач-экранах
@@ -1474,6 +2125,37 @@
   document.getElementById('toggle-fx').addEventListener('click', () => {
     state.fxOn = !state.fxOn; applyLanguage(); saveState();
   });
+  document.getElementById('toggle-shake').addEventListener('click', () => {
+    state.shakeOn = !state.shakeOn; applyLanguage(); saveState();
+  });
+  document.getElementById('toggle-nums').addEventListener('click', () => {
+    state.numsOn = !state.numsOn; applyLanguage(); saveState();
+  });
+  document.getElementById('toggle-bganim').addEventListener('click', () => {
+    state.bgAnimOn = !state.bgAnimOn; applyLanguage(); saveState();
+  });
+  document.getElementById('vol-slider').addEventListener('input', (e) => {
+    state.soundVol = Number(e.target.value) / 100; saveState();
+  });
+  document.getElementById('btn-export-save').addEventListener('click', () => {
+    const io = document.getElementById('save-io');
+    io.value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    io.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    showToast('Сохранение скопировано!');
+  });
+  document.getElementById('btn-import-save').addEventListener('click', () => {
+    try {
+      const raw = document.getElementById('save-io').value.trim();
+      if (!raw) return;
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      state = Object.assign(defaultState(), parsed);
+      saveState(); applyLanguage();
+      showToast('Сохранение загружено!');
+    } catch (e) {
+      showToast('Ошибка кода сохранения');
+    }
+  });
   document.querySelectorAll('.lang-btn[data-lang]').forEach(b => {
     b.addEventListener('click', () => { state.lang = b.dataset.lang; applyLanguage(); saveState(); });
   });
@@ -1484,6 +2166,23 @@
   function loop(now) {
     const dt = Math.min(0.1, (now - lastT) / 1000);
     lastT = now;
+    state.playTime = (state.playTime || 0) + dt;
+
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+    if (comboTimer > 0) {
+      comboTimer -= dt;
+      if (comboTimer <= 0) combo = 1.0;
+    }
+    if (goldVeinTimer > 0) {
+      goldVeinTimer = Math.max(0, goldVeinTimer - dt);
+    } else {
+      goldVeinCooldown -= dt;
+      if (goldVeinCooldown <= 0) {
+        goldVeinTimer = 10;
+        goldVeinCooldown = 90 + Math.random() * 45;
+        showToast('✨ Золотая жила! x3 к кликам на 10с!');
+      }
+    }
 
     // Пассивный доход
     const passive = getCPS() * dt;
@@ -1493,11 +2192,49 @@
     }
 
     // Остывание Лихорадки
+    const decayMult = state.runePerks.rp2 ? 0.75 : 1;
     if (feverActive) {
-      fever -= 10.8 * dt;
+      fever -= 10.8 * decayMult * dt;
       if (fever <= 0) { fever = 0; feverActive = false; }
     } else if (fever > 0) {
-      fever = Math.max(0, fever - 5.8 * dt);
+      fever = Math.max(0, fever - 6.26 * decayMult * dt);
+    }
+
+    // Авто-удар питомца-виспа раз в 3 секунды
+    wispTimer += dt;
+    if (wispTimer >= 3) {
+      wispTimer = 0;
+      const wGain = Math.max(1, getCPC() * 0.6);
+      state.crystals += wGain;
+      state.lifetime += wGain;
+      if (!feverActive) fever = Math.min(100, fever + 1.32);
+      spawnFloatText(W * 0.5 + (Math.random() - 0.5) * 30, H * 0.48, `+${fmt(wGain)}`, '#7dd3fc');
+    }
+
+    // Появление босс-жилы при переходе на новую жилу
+    const curTier = getCurrentTierIndex();
+    if (curTier > lastTierIdx) {
+      lastTierIdx = curTier;
+      bossVein = { hp: 18 + curTier * 4, maxHp: 18 + curTier * 4, timer: 16, tierIdx: curTier };
+      showToast((I18N[state.lang] || I18N.ru).bossSpawn);
+    }
+    if (bossVein) {
+      bossVein.timer -= dt;
+      if (bossVein.timer <= 0) bossVein = null;
+    }
+
+    // Случайное событие: Золотой крот
+    if (moleEvent) {
+      moleEvent.timer -= dt;
+      moleEvent.x += moleEvent.dir * 18 * dt;
+      if (moleEvent.x < 24 || moleEvent.x > W - 24) moleEvent.dir *= -1;
+      if (moleEvent.timer <= 0) { moleEvent = null; moleCooldown = 50; }
+    } else {
+      moleCooldown -= dt;
+      if (moleCooldown <= 0 && W > 60) {
+        moleEvent = { x: 40 + Math.random() * (W - 80), y: Math.floor(H * 0.8) - 10, hp: 25, maxHp: 25, timer: 13.5, dir: Math.random() < 0.5 ? 1 : -1 };
+        showToast((I18N[state.lang] || I18N.ru).moleSpawn);
+      }
     }
 
     squash = Math.max(0, squash - dt * 6);
@@ -1520,6 +2257,7 @@
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('load', () => {
     resizeCanvas();
+    lastTierIdx = getCurrentTierIndex();
     applyLanguage();
     requestAnimationFrame(loop);
   });
